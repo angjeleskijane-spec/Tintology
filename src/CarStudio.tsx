@@ -52,7 +52,8 @@ const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
   ARCHIVED_CAR_MODELS.filter((car) => car.id === id),
 );
 
-const VLT_OPTIONS = [30, 50, 65, 85, 95];
+const VLT_OPTIONS = [30, 50, 85, 95];
+const BASE_GLASS_DARKNESS = 18;
 const WRAP_FINISHES = [
   { id: 'gloss', label: 'Gloss / Сјај', roughness: 0.18, metalness: 0.18 },
   { id: 'highGloss', label: 'High Gloss / Висок сјај', roughness: 0.08, metalness: 0.16 },
@@ -162,9 +163,8 @@ function setMaterialTint(original: SketchfabMaterial, color: string, options: { 
   return material;
 }
 function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt' | 'xr88' | 'chameleon' = 'vlt', options: { applyOpacity?: boolean; blendOverride?: number; calibration?: 'audi-a4' | 'nissan-gtr' | 'mercedes-g63' | 'vw-golf-gti-mk2' | 'audi-rs6-avant' | 'vw-passat-pro-2025' } = {}) {
-  // Simulator darkness scale (not physical VLT). The user-facing levels are
-  // 30% (lightest), 50%, 65%, 85%, 95% (darkest). Visual darkness is aligned
-  // to the selected percentage so each step is precise and consistent.
+  // The user-facing percentage is the total darkness of glass + film.
+  // Bare car glass is already 18%; the film adds the difference shown in the UI.
   const standardStops: Record<number, { color: string; opacity: number; blend: number }> = {
     12: { color: '#C2CBD3', opacity: 0.12, blend: 0.10 },
     30: { color: '#8A959F', opacity: 0.30, blend: 0.24 },
@@ -244,7 +244,7 @@ function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt'
   const calibratedBlend = mix(stops[lower].blend, stops[upper].blend);
   const tint = film === 'chameleon' ? '#7187b8' : film === 'xr88' ? '#c5d0da' : color;
   return setMaterialTint(original, tint, {
-    blend: options.blendOverride ?? ((options.calibration === 'nissan-gtr' || options.calibration === 'mercedes-g63' || options.calibration === 'vw-golf-gti-mk2' || options.calibration === 'audi-rs6-avant' || options.calibration === 'vw-passat-pro-2025') ? calibratedBlend : options.calibration === 'audi-a4' ? audiBlend : film === 'chameleon' ? 0.42 : film === 'xr88' ? 0.32 : ({ 12: 0.10, 30: 0.24, 50: 0.42, 65: 0.56, 85: 0.74, 95: 0.86 } as Record<number, number>)[Math.round(value)] ?? 0.42),
+    blend: options.blendOverride ?? ((options.calibration === 'nissan-gtr' || options.calibration === 'mercedes-g63' || options.calibration === 'vw-golf-gti-mk2' || options.calibration === 'audi-rs6-avant' || options.calibration === 'vw-passat-pro-2025') ? calibratedBlend : options.calibration === 'audi-a4' ? audiBlend : film === 'chameleon' ? 0.42 : film === 'xr88' ? 0.32 : calibratedBlend),
     // Keep glazing glossy and non-metallic to avoid a pale, plastic haze.
     roughness: options.calibration === 'nissan-gtr' ? 0.06 : options.calibration === 'audi-a4' ? 0.12 : undefined,
     metalness: (options.calibration === 'audi-a4' || options.calibration === 'nissan-gtr') ? 0 : undefined,
@@ -310,9 +310,16 @@ export default function CarStudio({ content, onBook }: Props) {
   const manualBodyIds = manualBodyByModel[selectedModelId] || [];
   const manualGlassIds = manualGlassByModel[selectedModelId]?.combined || [];
   const [materialRoles, setMaterialRoles] = useState<ReturnType<typeof classifyMaterials>>({ glass: [], windshield: [], frontSide: [], rearSide: [], rearWindshield: [], body: [], headlights: [] });
-  const [glassVlt, setGlassVlt] = useState<number>(50);
-  // Nissan GT-R R35 is fixed at the darkest approved tint setting.
-  const effectiveGlassVlt = selectedModelId === 'nissan-gtr' ? 95 : glassVlt;
+  const [glassVlt, setGlassVlt] = useState<number>(() => {
+    try {
+      const saved = Number(window.localStorage.getItem('tintology-glass-vlt'));
+      if (VLT_OPTIONS.includes(saved)) return saved;
+    } catch {}
+    return 50;
+  });
+  // The selected percentage applies to every car model.
+  const effectiveGlassVlt = glassVlt;
+  useEffect(() => { try { window.localStorage.setItem('tintology-glass-vlt', String(glassVlt)); } catch {} }, [glassVlt]);
   const [wrapBrand, setWrapBrand] = useState('3M');
   const [selectedWrapId, setSelectedWrapId] = useState('3m-gloss-black');
   const selectedWrap = WRAP_PRODUCTS.find((p) => p.id === selectedWrapId) || WRAP_PRODUCTS[0];
@@ -511,7 +518,7 @@ export default function CarStudio({ content, onBook }: Props) {
       <div className="max-w-3xl mb-10">
         <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-400 mb-2"><Sparkles className="h-4 w-4"/><span>Tintology 3D Car Studio</span></div>
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Конфигуратор на автомобили</h2>
-        <p className="mt-3 text-base text-slate-300">Избери автомобил, ротирај го во 3D и испробај Tint и Wrap. Кај затемнувањето, 30% е најсветло, а 95% е најтемно.</p>
+        <p className="mt-3 text-base text-slate-300">Избери автомобил, ротирај го во 3D и испробај Tint и Wrap. Стаклото без фолија е 18%, а избраниот процент е вкупно затемнување: 30%, 50%, 85% или 95%.</p>
       </div>
       <div ref={studioLayoutRef} className={`grid grid-cols-1 lg:grid-cols-12 gap-6 items-start ${isStudioFullscreen ? 'bg-[#080d15] p-4 sm:p-6 overflow-y-auto' : ''}`} style={isStudioFullscreen ? { width: '100vw', height: '100vh', gridTemplateColumns: 'minmax(0, 1.45fr) minmax(340px, .85fr)', alignItems: 'stretch' } : undefined}>
         <div className={`${isStudioFullscreen ? 'lg:col-span-1 min-w-0 min-h-0' : 'lg:col-span-7'} rounded-2xl bg-[#12121a] border border-[#232332] p-4 sm:p-6`}>
@@ -543,17 +550,13 @@ export default function CarStudio({ content, onBook }: Props) {
             <p className="mt-2 text-[10px] text-slate-500">Избери режим, па смени ја нијансата или бојата подолу. Двете поставки остануваат достапни.</p>
           </div>}
           <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">1. Избери марка и модел</label>
-          <select value={selectedModelId} onChange={(e) => { setSelectedModelId(e.target.value); if (['mercedes-g63-2025', 'vw-golf-gti-mk2', 'audi-rs6-avant'].includes(e.target.value)) setGlassVlt(65); else if (e.target.value === 'vw-passat-pro-2025') setGlassVlt(85); }} className="w-full rounded-xl bg-[#181824] border border-[#343449] px-3 py-3 text-sm text-white outline-none focus:border-blue-400 mb-5">
+          <select value={selectedModelId} onChange={(e) => setSelectedModelId(e.target.value)} className="w-full rounded-xl bg-[#181824] border border-[#343449] px-3 py-3 text-sm text-white outline-none focus:border-blue-400 mb-5">
             {CAR_MODELS.map((car) => <option key={car.id} value={car.id}>{car.brand} {car.model}</option>)}
           </select>
           <div className="space-y-3">
           <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
             <div className="mb-3 flex items-center gap-2"><Film className="h-4 w-4 text-blue-300"/><h3 className="text-xs font-extrabold tracking-wider text-white">TINT · ЗАТЕМНУВАЊЕ СТАКЛА</h3><span className="ml-auto text-[9px] font-bold text-emerald-300">СЕКОГАШ АКТИВНО</span></div>
-            {selectedModelId === 'nissan-gtr' ? (
-              <div className="rounded-lg border border-blue-500/40 bg-blue-500/10 px-3 py-3 text-sm font-bold text-blue-100">95% · ФИКСИРАНО ЗАТЕМНУВАЊЕ <p className="mt-1 text-[10px] font-normal text-slate-400">Кај Nissan GT-R R35 затемнувањето е фиксирано. Wrap останува достапен.</p></div>
-            ) : (
-              <div><label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Затемнување стакла</label><div className="grid grid-cols-5 gap-2">{VLT_OPTIONS.map((value) => { const active = glassVlt === value; return <button key={value} type="button" onClick={() => setGlassVlt(value)} className={`rounded-lg border py-3 text-sm font-extrabold ${active ? 'border-blue-400 bg-blue-400 text-black' : 'border-[#303044] bg-[#181824] text-slate-300'}`}>{value}%</button>; })}</div><p className="mt-2 text-[10px] text-slate-500">30% е најсветла нијанса, а 95% е најтемна. Затемнувањето се применува само на страничните и задните стакла.</p></div>
-            )}
+            <div><label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Затемнување стакла</label><div className="grid grid-cols-4 gap-2">{VLT_OPTIONS.map((value) => { const active = glassVlt === value; return <button key={value} type="button" onClick={() => setGlassVlt(value)} className={`rounded-lg border py-3 text-sm font-extrabold ${active ? 'border-blue-400 bg-blue-400 text-black' : 'border-[#303044] bg-[#181824] text-slate-300'}`}><span className="block">{value}%</span><span className={`mt-0.5 block text-[9px] font-semibold ${active ? 'text-black/70' : 'text-slate-500'}`}>фолија {value - BASE_GLASS_DARKNESS}%</span></button>; })}</div><p className="mt-2 text-[10px] text-slate-500">Стаклото без фолија е 18%. Прикажаниот процент е вкупно затемнување (стакло + фолија). Затемнувањето се применува само на страничните и задните стакла.</p></div>
           </div>
 
           <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
