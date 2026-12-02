@@ -336,6 +336,15 @@ async function runGit(command: string, token?: string): Promise<{ stdout: string
   }
 }
 
+app.use('/api/dev', (req, res, next) => {
+  if (!isAdmin(req)) return res.status(401).json({ error: 'Потребна е најава.' });
+  next();
+});
+app.use('/api/git', (req, res, next) => {
+  if (!isAdmin(req)) return res.status(401).json({ error: 'Потребна е најава.' });
+  next();
+});
+
 app.get('/api/dev/info', async (_req, res) => {
   try {
     const [gitVersionRes, nodeVersion, remoteRes] = await Promise.all([
