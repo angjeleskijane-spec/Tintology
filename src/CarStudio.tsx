@@ -52,7 +52,7 @@ const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
   ARCHIVED_CAR_MODELS.filter((car) => car.id === id),
 );
 
-const VLT_OPTIONS = [30, 50, 85, 95];
+const VLT_OPTIONS = [30, 50, 65, 85, 95];
 const BASE_GLASS_DARKNESS = 18;
 const WRAP_FINISHES = [
   { id: 'gloss', label: 'Gloss / Сјај', roughness: 0.18, metalness: 0.18 },
@@ -518,7 +518,7 @@ export default function CarStudio({ content, onBook }: Props) {
       <div className="max-w-3xl mb-10">
         <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-400 mb-2"><Sparkles className="h-4 w-4"/><span>Tintology 3D Car Studio</span></div>
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Конфигуратор на автомобили</h2>
-        <p className="mt-3 text-base text-slate-300">Избери автомобил, ротирај го во 3D и испробај Tint и Wrap. Стаклото без фолија е 18%, а избраниот процент е вкупно затемнување: 30%, 50%, 85% или 95%.</p>
+        <p className="mt-3 text-base text-slate-300">Избери автомобил, ротирај го во 3D и испробај Tint и Wrap. Стаклото без фолија е 18%, а избраниот процент е вкупно затемнување: 30%, 50%, 65%, 85% или 95%.</p>
       </div>
       <div ref={studioLayoutRef} className={`grid grid-cols-1 lg:grid-cols-12 gap-6 items-start ${isStudioFullscreen ? 'bg-[#080d15] p-4 sm:p-6 overflow-y-auto' : ''}`} style={isStudioFullscreen ? { width: '100vw', height: '100vh', gridTemplateColumns: 'minmax(0, 1.45fr) minmax(340px, .85fr)', alignItems: 'stretch' } : undefined}>
         <div className={`${isStudioFullscreen ? 'lg:col-span-1 min-w-0 min-h-0' : 'lg:col-span-7'} rounded-2xl bg-[#12121a] border border-[#232332] p-4 sm:p-6`}>
@@ -556,7 +556,7 @@ export default function CarStudio({ content, onBook }: Props) {
           <div className="space-y-3">
           <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
             <div className="mb-3 flex items-center gap-2"><Film className="h-4 w-4 text-blue-300"/><h3 className="text-xs font-extrabold tracking-wider text-white">TINT · ЗАТЕМНУВАЊЕ СТАКЛА</h3><span className="ml-auto text-[9px] font-bold text-emerald-300">СЕКОГАШ АКТИВНО</span></div>
-            <div><label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Затемнување стакла</label><div className="grid grid-cols-4 gap-2">{VLT_OPTIONS.map((value) => { const active = glassVlt === value; return <button key={value} type="button" onClick={() => setGlassVlt(value)} className={`rounded-lg border py-3 text-sm font-extrabold ${active ? 'border-blue-400 bg-blue-400 text-black' : 'border-[#303044] bg-[#181824] text-slate-300'}`}><span className="block">{value}%</span><span className={`mt-0.5 block text-[9px] font-semibold ${active ? 'text-black/70' : 'text-slate-500'}`}>фолија {value - BASE_GLASS_DARKNESS}%</span></button>; })}</div><p className="mt-2 text-[10px] text-slate-500">Стаклото без фолија е 18%. Прикажаниот процент е вкупно затемнување (стакло + фолија). Затемнувањето се применува само на страничните и задните стакла.</p></div>
+            <div><label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Затемнување стакла</label><div className="grid grid-cols-5 gap-2">{VLT_OPTIONS.map((value) => { const active = glassVlt === value; return <button key={value} type="button" onClick={() => setGlassVlt(value)} className={`rounded-lg border py-3 text-sm font-extrabold ${active ? 'border-blue-400 bg-blue-400 text-black' : 'border-[#303044] bg-[#181824] text-slate-300'}`}><span className="block">{value}%</span><span className={`mt-0.5 block text-[9px] font-semibold ${active ? 'text-black/70' : 'text-slate-500'}`}>фолија {value - BASE_GLASS_DARKNESS}%</span></button>; })}</div><p className="mt-2 text-[10px] text-slate-500">Стаклото без фолија е 18%. Прикажаниот процент е вкупно затемнување (стакло + фолија). Затемнувањето се применува само на страничните и задните стакла.</p></div>
           </div>
 
           <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
