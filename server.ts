@@ -102,7 +102,7 @@ function publicWrapCatalogPrices(raw: Record<string, any>) {
   for (const [id, p] of Object.entries(raw || {})) {
     if (!p || Number(p.cfsRegularPriceRSD) <= 0 || Number(p.eurRsdRate) <= 0) continue;
     const baseEUR = Number(p.cfsRegularPriceRSD) / Number(p.eurRsdRate);
-    const suggested = baseEUR * (1 + Number(p.sellingMarkupPct ?? 10) / 100);
+    const suggested = baseEUR * (1 + Number(p.sellingMarkupPct ?? 5) / 100);
     const selling = p.manualSellingPriceEUR === null || p.manualSellingPriceEUR === undefined ? suggested : Number(p.manualSellingPriceEUR);
     if (Number.isFinite(selling) && selling > 0) result[id] = Math.round((selling + Number.EPSILON) * 100) / 100;
   }

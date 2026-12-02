@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Search, SlidersHorizontal, ShieldCheck, CarFront, Layers3, Building2, CheckCircle2, Info, ChevronDown, Palette, X } from 'lucide-react';
+import { CFS_MISSING_WRAPS } from './cfs-missing-wraps';
+import { WRAP_PRICE_FALLBACK } from './wrap-price-fallback';
 
 type ProductCategory = 'all' | 'automotive-tint' | 'ppf' | 'wrap' | 'architectural';
 type Product = {
@@ -296,15 +298,19 @@ const ALL_PRODUCTS: Product[] = [
   ...wrap3M,
   ...otherWraps.map((product) => ({ ...product, image: otherWrapImages[product.id] })),
   ...expandedWraps,
+  ...CFS_MISSING_WRAPS,
 ];
 
 export const PRODUCTS: Product[] = ALL_PRODUCTS.filter((product) => product.category === 'wrap');
 
-export const WRAP_BRAND_ORDER = ['3M', 'Avery Dennison', 'KPMF', 'Metamark', 'ORAFOL', 'Arlon', 'Mactac'] as const;
-export const WRAP_FINISH_ORDER = ['Gloss', 'High Gloss', 'Gloss Metallic', 'Gloss Pearl', 'ColorFlow Gloss', 'Satin', 'Satin Metallic', 'Satin Pearl', 'Matte', 'Matte Metallic', 'Color Flip', '3D Carbon'] as const;
+export const WRAP_BRAND_ORDER = ['3M', 'Avery Dennison', 'KPMF', 'Metamark', 'ORAFOL', 'Arlon', 'Mactac', 'CFS'] as const;
+export const WRAP_FINISH_ORDER = ['Gloss', 'High Gloss', 'Gloss Metallic', 'Gloss Pearl', 'ColorFlow Gloss', 'ColorFlow Matte', 'Satin', 'Satin Metallic', 'Satin Pearl', 'Matte', 'Matte Metallic', 'Matte Pearl', 'Color Flip', '3D Carbon'] as const;
 const wrapBrandRank = (brand: string) => { const index = WRAP_BRAND_ORDER.indexOf(brand as typeof WRAP_BRAND_ORDER[number]); return index < 0 ? 999 : index; };
 const wrapFinishRank = (finish?: string) => { const index = WRAP_FINISH_ORDER.indexOf((finish || '') as typeof WRAP_FINISH_ORDER[number]); return index < 0 ? 999 : index; };
-export const WRAP_PRODUCTS: Product[] = PRODUCTS.filter((product) => product.category === 'wrap').sort((a,b) => wrapBrandRank(a.brand)-wrapBrandRank(b.brand) || wrapFinishRank(a.finish)-wrapFinishRank(b.finish) || (a.color || '').localeCompare(b.color || ''));
+const CFS_MISSING_WRAP_IDS = new Set(CFS_MISSING_WRAPS.map((product) => product.id));
+// Real car photos first, then new CFS product photos, then colours without a photo.
+const wrapImageRank = (product: Product) => product.image ? (CFS_MISSING_WRAP_IDS.has(product.id) ? 1 : 0) : 2;
+export const WRAP_PRODUCTS: Product[] = PRODUCTS.filter((product) => product.category === 'wrap').sort((a,b) => wrapImageRank(a)-wrapImageRank(b) || wrapBrandRank(a.brand)-wrapBrandRank(b.brand) || wrapFinishRank(a.finish)-wrapFinishRank(b.finish) || (a.color || '').localeCompare(b.color || ''));
 
 const CATEGORIES: {id:ProductCategory;label:string}[] = [
   {id:'all',label:'Сите бои'}, {id:'wrap',label:'Car Wrap'},
@@ -322,12 +328,12 @@ export default function ProductCatalog() {
   const [expanded,setExpanded] = useState<string|null>(null);
   const [showFilters,setShowFilters] = useState(true);
   const [publicPrices,setPublicPrices] = useState<Record<string, number>>({});
-  const [publicWrapPrices,setPublicWrapPrices] = useState<Record<string, number>>({});
-  useEffect(() => { fetch('/api/catalog-prices').then(r => r.ok ? r.json() : {}).then(data => setPublicPrices(data || {})).catch(() => {}); fetch('/api/wrap-catalog-prices').then(r => r.ok ? r.json() : {}).then(data => setPublicWrapPrices(data || {})).catch(() => {}); }, []);
+  const [publicWrapPrices,setPublicWrapPrices] = useState<Record<string, number>>(WRAP_PRICE_FALLBACK);
+  useEffect(() => { fetch('/api/catalog-prices').then(r => r.ok ? r.json() : {}).then(data => setPublicPrices(data || {})).catch(() => {}); fetch('/api/wrap-catalog-prices').then(r => r.ok ? r.json() : {}).then(data => { if (data && Object.keys(data).length) setPublicWrapPrices({ ...WRAP_PRICE_FALLBACK, ...data }); }).catch(() => {}); }, []);
   const brands = useMemo(()=>[...WRAP_BRAND_ORDER.filter(b=>PRODUCTS.some(p=>p.brand===b)),...UNIQUE(PRODUCTS.map(p=>p.brand)).filter(b=>!WRAP_BRAND_ORDER.includes(b as any))],[]);
   const colors = useMemo(()=>UNIQUE(PRODUCTS.filter(p=>category==='all'||p.category===category).map(p=>p.color)),[category]);
   const finishes = useMemo(()=>UNIQUE(PRODUCTS.filter(p=>category==='all'||p.category===category).map(p=>p.finish)),[category]);
-  const filtered = useMemo(()=>PRODUCTS.filter(p=>(category==='all'||p.category===category)&&(brand==='all'||p.brand===brand)&&(color==='all'||p.color===color)&&(finish==='all'||p.finish===finish)&&`${p.name} ${p.brand} ${p.series} ${p.code||''} ${p.description} ${p.specs.join(' ')} ${p.color||''} ${p.finish||''}`.toLowerCase().includes(query.toLowerCase())).sort((a,b)=>a.category==='wrap'&&b.category==='wrap'?((Number(Boolean(b.image))-Number(Boolean(a.image)))||wrapBrandRank(a.brand)-wrapBrandRank(b.brand)||wrapFinishRank(a.finish)-wrapFinishRank(b.finish)||(a.color||'').localeCompare(b.color||'')):0),[category,brand,color,finish,query]);
+  const filtered = useMemo(()=>PRODUCTS.filter(p=>(category==='all'||p.category===category)&&(brand==='all'||p.brand===brand)&&(color==='all'||p.color===color)&&(finish==='all'||p.finish===finish)&&`${p.name} ${p.brand} ${p.series} ${p.code||''} ${p.description} ${p.specs.join(' ')} ${p.color||''} ${p.finish||''}`.toLowerCase().includes(query.toLowerCase())).sort((a,b)=>a.category==='wrap'&&b.category==='wrap'?((wrapImageRank(a)-wrapImageRank(b))||wrapBrandRank(a.brand)-wrapBrandRank(b.brand)||wrapFinishRank(a.finish)-wrapFinishRank(b.finish)||(a.color||'').localeCompare(b.color||'')):0),[category,brand,color,finish,query]);
   const clear = () => {setCategory('all');setBrand('all');setColor('all');setFinish('all');setQuery('');setExpanded(null);};
   return <section id="product-catalog" className="py-20 border-t border-[#1c1c28] bg-[#090b11]">
     <div className="mx-auto max-w-7xl px-6 lg:px-8">
