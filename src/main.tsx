@@ -4,6 +4,12 @@ import Admin from './Admin.tsx';
 import { AutoGlassPage, ArchitecturalFilmsPage, AutomotiveFilmsPage, WrapPage, AutomotiveProtectionPage, WindowTintingPage, WindshieldReplacementPage, WindshieldRepairPage, PPFPage, ShowerFilmPage } from './ServicePages.tsx';
 import './index.css';
 
+try {
+  localStorage.removeItem('tintology_gh_token');
+} catch {
+  // localStorage may be unavailable in privacy mode
+}
+
 const route = window.location.pathname.replace(/\/$/, '');
 const getPage = () => {
   if (route === '/admin') return <Admin />;
