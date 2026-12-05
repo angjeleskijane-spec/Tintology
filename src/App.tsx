@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import { usePersistedLanguage } from './language';
 import {
   ShieldCheck,
@@ -40,14 +40,43 @@ import {
   Globe
 } from 'lucide-react';
 
-import tintologyLogo from './assets/images/tintology-owl-metallic.png';
-import architecturalFilmImage from './assets/images/architectural_window_film_1794167194914.jpg';
+import tintologyLogo from './assets/images/tintology-owl-metallic.webp';
+import architecturalFilmImage from './assets/images/architectural_window_film_1794167194914.webp';
 import { DEFAULT_SITE_CONTENT, SiteContent } from './siteContent';
-import CarStudio from './CarStudio';
-import ProductCatalog from './ProductCatalog';
+
+// The 3D car studio and the wrap catalog sit below the fold and carry most of the
+// product data, so they load as separate chunks after the first paint.
+const CarStudio = lazy(() => import('./CarStudio'));
+const ProductCatalog = lazy(() => import('./ProductCatalog'));
+
+// Renders the placeholder until it comes within ~200px of the viewport (or the page
+// is opened on its anchor), then mounts the lazy children so their chunk downloads.
+function LoadWhenNearViewport({ placeholder, children }: { placeholder: React.ReactElement; children: React.ReactNode }) {
+  const markerRef = useRef<HTMLDivElement>(null);
+  const [isNear, setIsNear] = useState(false);
+
+  useEffect(() => {
+    const marker = markerRef.current;
+    if (!marker || typeof IntersectionObserver === 'undefined') {
+      setIsNear(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setIsNear(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: '200px 0px' });
+    observer.observe(marker);
+    return () => observer.disconnect();
+  }, []);
+
+  if (!isNear) return <div ref={markerRef}>{placeholder}</div>;
+  return <Suspense fallback={placeholder}>{children}</Suspense>;
+}
 
 const phase25TintImage = '/tintology-window-tint-phase25.webp';
-const phase25RepairImage = '/tintology-windshield-repair-phase25.png';
+const phase25RepairImage = '/tintology-windshield-repair-phase25.webp';
 
 // Vehicle categories and published prices (all amounts are in MKD).
 interface VehicleOption {
@@ -94,6 +123,28 @@ interface ChatMessage {
 }
 
 export default function App() {
+  // The homepage mounts after its chunk loads, which can be after the browser's own jump
+  // to a #hash (e.g. /#product-catalog from service pages). Lazy sections above the target
+  // also change height as they load, so keep the target in place until the layout settles
+  // or the visitor scrolls on their own.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const scrollToTarget = () => document.getElementById(id)?.scrollIntoView();
+    const userEvents = ['wheel', 'touchstart', 'keydown', 'mousedown'] as const;
+    const stop = () => {
+      resizeObserver?.disconnect();
+      window.clearTimeout(timeout);
+      userEvents.forEach((name) => window.removeEventListener(name, stop));
+    };
+    const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(scrollToTarget);
+    resizeObserver?.observe(document.body);
+    userEvents.forEach((name) => window.addEventListener(name, stop, { passive: true }));
+    const timeout = window.setTimeout(stop, 4000);
+    scrollToTarget();
+    return stop;
+  }, []);
+
   const [siteContent, setSiteContent] = useState<SiteContent>(DEFAULT_SITE_CONTENT);
   useEffect(() => { fetch('/api/site-content').then(r => r.ok ? r.json() : null).then(data => { if (data) setSiteContent({ ...DEFAULT_SITE_CONTENT, ...data, tintPriceList: Array.isArray(data.tintPriceList) ? data.tintPriceList : DEFAULT_SITE_CONTENT.tintPriceList }); }).catch(() => {}); }, []);
   const phoneDigits = `+389${siteContent.phone.replace(/\D/g, '').replace(/^0/, '')}`;
@@ -136,11 +187,11 @@ export default function App() {
   const tr = (mk: string, sq: string, en: string) => language === 'sq' ? sq : language === 'en' ? en : mk;
   const serviceMenuItems = [
     { title: tr('Затемнување автомобилски стакла', 'Errësim i xhamave të automjetit', 'Automotive window tinting'), href: '/zatemnuvanje-stakla', image: phase25TintImage, alt: 'Монтажа на фолија за затемнување автомобилски стакла', description: tr('Професионално затемнување со избор на нијанси и заштита од сонце.', 'Errësim profesional me nuanca të ndryshme dhe mbrojtje nga dielli.', 'Professional window tinting with shade options and solar protection.') },
-    { title: tr('Замена на шофершајбна', 'Zëvendësim i xhamit të përparmë', 'Windshield replacement'), href: '/zamena-avtostakla', image: siteContent.glassReplacementImage || 'https://images.pexels.com/photos/11950154/pexels-photo-11950154.jpeg?cs=srgb&dl=pexels-uk-car-glass-222332278-11950154.jpg&fm=jpg', alt: 'Работа со лепило при монтажа на автомобилско ветробранско стакло', description: tr('Замена на оштетено ветробранско стакло со правилна монтажа.', 'Zëvendësim i xhamit të dëmtuar me montim profesional.', 'Replacement of damaged windshields with professional installation.') },
+    { title: tr('Замена на шофершајбна', 'Zëvendësim i xhamit të përparmë', 'Windshield replacement'), href: '/zamena-avtostakla', image: siteContent.glassReplacementImage || 'https://images.pexels.com/photos/11950154/pexels-photo-11950154.jpeg?auto=compress&cs=tinysrgb&w=1200', alt: 'Работа со лепило при монтажа на автомобилско ветробранско стакло', description: tr('Замена на оштетено ветробранско стакло со правилна монтажа.', 'Zëvendësim i xhamit të dëmtuar me montim profesional.', 'Replacement of damaged windshields with professional installation.') },
     { title: tr('Репарација на шофершајбна', 'Riparim i xhamit të përparmë', 'Windshield repair'), href: '/reparacija-avtostakla', image: phase25RepairImage, alt: 'Техничар врши поправка на автомобилско ветробранско стакло', description: tr('Репарација на оштетувања и мали пукнатини на ветробранско стакло.', 'Riparim i dëmtimeve dhe çarjeve të vogla në xhamin e përparmë.', 'Repair of chips and small cracks in windshields.') },
     { title: tr('Фолии за домови и објекти', 'Filma për shtëpi dhe objekte', 'Films for homes and buildings'), href: '/folii-za-domovi-i-objekti', image: architecturalFilmImage, alt: 'Модерна луксузна стаклена фасада на објект со архитектонска заштитна фолија', description: tr('Сончева заштита, приватност и специјална фолија за туш кабини против бигор (Anti-kamenac).', 'Mbrojtje diellore, privatësi dhe film special për kabina dushi kundër gëlqeres (Anti-kamenac).', 'Solar protection, privacy, and anti-limescale protection for shower enclosures.') },
-    { title: 'Car Wrap · ' + tr('Промена на боја', 'Ndryshim i ngjyrës', 'Colour change'), href: '/wrap', image: 'https://images.pexels.com/photos/10162528/pexels-photo-10162528.jpeg?cs=srgb&dl=pexels-autorecords-10162528.jpg&fm=jpg', alt: 'Монтажа на винил фолија за промена на боја на автомобил', description: tr('Целосна и делумна промена на боја со винилни фолии.', 'Ndryshim i plotë ose i pjesshëm i ngjyrës me filma vinili.', 'Full or partial colour changes using premium vinyl films.') },
-    { title: 'PPF · ' + tr('Заштита на бојата', 'Mbrojtje e bojës', 'Paint protection'), href: '/ppf-zastita', image: 'https://images.pexels.com/photos/36021355/pexels-photo-36021355.jpeg?cs=srgb&dl=pexels-tejas-jr-528833302-36021355.jpg&fm=jpg', alt: 'Монтажа на PPF заштитна фолија на автомобил', description: tr('Транспарентна заштита на лакот од гребнатини и секојдневно оштетување.', 'Mbrojtje transparente e bojës nga gërvishtjet dhe dëmtimet e përditshme.', 'Transparent paint protection against scratches and everyday damage.') },
+    { title: 'Car Wrap · ' + tr('Промена на боја', 'Ndryshim i ngjyrës', 'Colour change'), href: '/wrap', image: 'https://images.pexels.com/photos/10162528/pexels-photo-10162528.jpeg?auto=compress&cs=tinysrgb&w=1200', alt: 'Монтажа на винил фолија за промена на боја на автомобил', description: tr('Целосна и делумна промена на боја со винилни фолии.', 'Ndryshim i plotë ose i pjesshëm i ngjyrës me filma vinili.', 'Full or partial colour changes using premium vinyl films.') },
+    { title: 'PPF · ' + tr('Заштита на бојата', 'Mbrojtje e bojës', 'Paint protection'), href: '/ppf-zastita', image: 'https://images.pexels.com/photos/36021355/pexels-photo-36021355.jpeg?auto=compress&cs=tinysrgb&w=1200', alt: 'Монтажа на PPF заштитна фолија на автомобил', description: tr('Транспарентна заштита на лакот од гребнатини и секојдневно оштетување.', 'Mbrojtje transparente e bojës nga gërvishtjet dhe dëmtimet e përditshme.', 'Transparent paint protection against scratches and everyday damage.') },
   ];
   useEffect(() => { document.documentElement.lang = language; }, [language]);
   const [isPriceListOpen, setIsPriceListOpen] = useState<boolean>(false);
@@ -423,7 +474,30 @@ export default function App() {
         )}
       </header>
 
-      {/* Hero block removed per approved Tintology homepage update. */}
+      {/* Compact hero: the page's only <h1>, plus the two primary contact actions. */}
+      <section aria-labelledby="home-title" className="border-b border-[#1c1c28] bg-[radial-gradient(ellipse_at_top,_rgba(37,99,235,.18),_transparent_62%)] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <div className="mb-3 text-xs font-bold uppercase tracking-[.22em] text-blue-300">TINTOLOGY · {tr('ОСОЈ, КИЧЕВО', 'OSOJ, KËRÇOVË', 'OSOJ, KICEVO')}</div>
+            <h1 id="home-title" className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              {tr('Затемнување стакла и автостакла во Кичево', 'Xhama me film dhe xhama automjetesh në Kërçovë', 'Window tinting and auto glass in Kicevo')}
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-slate-300">
+              {tr('Затемнување на автомобилски стакла, замена и репарација на автостакла, PPF, Wrap и фолии за домови и објекти.', 'Film për xhamat e automjeteve, zëvendësim dhe riparim xhamash, PPF, Wrap dhe filma për shtëpi dhe objekte.', 'Car window tinting, auto glass replacement and repair, PPF, wraps and films for homes and buildings.')}
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href={`tel:${phoneDigits}`} className="inline-flex items-center gap-2 rounded-xl bg-blue-500 px-5 py-3 text-sm font-bold text-[#07111d] transition hover:bg-blue-400">
+                <Phone className="h-4 w-4" />
+                <span>{tr('Јави се', 'Telefono', 'Call')}: {siteContent.phone}</span>
+              </a>
+              <a href={`https://wa.me/${whatsappDigits}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-slate-600 bg-[#0b1421]/70 px-5 py-3 text-sm font-bold text-slate-100 transition hover:border-blue-400">
+                <MessageCircle className="h-4 w-4" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="about" className="scroll-mt-24 border-t border-[#1c1c28] bg-[#0a1019] py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -463,9 +537,14 @@ export default function App() {
         </div>
       </section>
 
-      <CarStudio content={siteContent} onBook={handleStudioBooking} />
+      {/* Placeholders keep the #simulator and #product-catalog anchors valid until the chunks load. */}
+      <LoadWhenNearViewport placeholder={<section id="simulator" className="min-h-[600px] border-t border-b border-[#1c1c28] bg-[#0d0d12]" />}>
+        <CarStudio content={siteContent} onBook={handleStudioBooking} />
+      </LoadWhenNearViewport>
 
-      <ProductCatalog />
+      <LoadWhenNearViewport placeholder={<section id="product-catalog" className="min-h-[600px] border-t border-[#1c1c28] bg-[#090b11]" />}>
+        <ProductCatalog />
+      </LoadWhenNearViewport>
 
       {/* ──────────────────────────────────────────────────────────── */}
       {/* 4. BEFORE / AFTER COMPARISON SLIDER & GALLERY                */}
