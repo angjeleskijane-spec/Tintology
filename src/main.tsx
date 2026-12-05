@@ -27,7 +27,7 @@ const SERVICE_ROUTES: Record<string, LazyExoticComponent<ComponentType>> = {
   '/wrap': servicePage('WrapPage'),
   '/ppf-zastita': servicePage('PPFPage'),
   '/avtomobilska-zastita': servicePage('AutomotiveProtectionPage'),
-  '/folija-za-tus-kabini': servicePage('ArchitecturalFilmsPage'),
+  '/folija-za-tus-kabini': servicePage('ShowerFilmPage'),
 };
 
 const route = window.location.pathname.replace(/\/$/, '');
@@ -38,3 +38,15 @@ createRoot(document.getElementById('root')!).render(
     <Page />
   </Suspense>,
 );
+
+// The page is rendered by React (and its route chunk loaded) after the browser has already tried
+// to jump to the #anchor, so links such as /folii-za-domovi-i-objekti#tuskabini landed at the top.
+// Retry briefly until the target exists.
+const scrollToHash = (attempt = 0) => {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (target) target.scrollIntoView({ behavior: 'instant' });
+  else if (attempt < 40) window.setTimeout(() => scrollToHash(attempt + 1), 100);
+};
+window.setTimeout(scrollToHash, 0);
