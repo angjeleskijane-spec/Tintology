@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tintology.mk/sitemap.xml
