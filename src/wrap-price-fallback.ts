@@ -125,5 +125,14 @@ export const WRAP_PRICE_FALLBACK: Record<string, number> = {
   "kpmf-k75457": 32.16,
   "kpmf-k88092": 18.42,
   "kpmf-k89078": 18.18,
-  "kpmf-k89084": 18.42
+  "kpmf-k89084": 18.42,
+  "metamark-mm-cc-10": 12.96,
+  "metamark-mm-cc-21": 12.96,
+  "metamark-mm-cc-29": 12.96,
+  "metamark-mm-cc-31": 12.96,
+  "metamark-mm-cc-42": 12.96,
+  "metamark-mm-cc-52": 12.96,
+  "metamark-mm-cc-65": 12.96,
+  "metamark-mm-cc-67": 12.96,
+  "metamark-mm-cc-93m": 13.36
 };
