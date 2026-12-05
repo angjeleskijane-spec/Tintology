@@ -185,11 +185,11 @@ function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt'
   // Bare car glass is already 18%; the film adds the difference shown in the UI.
   const standardStops: Record<number, { color: string; opacity: number; blend: number }> = {
     12: { color: '#C2CBD3', opacity: 0.12, blend: 0.10 },
-    30: { color: '#8A959F', opacity: 0.30, blend: 0.24 },
-    50: { color: '#59636D', opacity: 0.50, blend: 0.42 },
-    65: { color: '#343E48', opacity: 0.65, blend: 0.56 },
-    85: { color: '#0A0D11', opacity: 0.85, blend: 0.74 },
-    95: { color: '#000000', opacity: 0.95, blend: 0.86 },
+    30: { color: '#2A3138', opacity: 0.30, blend: 0.52 },
+    50: { color: '#161B21', opacity: 0.50, blend: 0.66 },
+    65: { color: '#0B0F14', opacity: 0.65, blend: 0.76 },
+    85: { color: '#04060A', opacity: 0.85, blend: 0.86 },
+    95: { color: '#000000', opacity: 0.95, blend: 0.92 },
   };
   // Audi A4 (B5): keep its calibrated tone, with darkness aligned to percentage.
   const audiStops: Record<number, { color: string; opacity: number; blend: number }> = {
@@ -264,8 +264,10 @@ function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt'
   return setMaterialTint(original, tint, {
     blend: options.blendOverride ?? ((options.calibration === 'nissan-gtr' || options.calibration === 'mercedes-g63' || options.calibration === 'vw-golf-gti-mk2' || options.calibration === 'audi-rs6-avant' || options.calibration === 'vw-passat-pro-2025') ? calibratedBlend : options.calibration === 'audi-a4' ? audiBlend : film === 'chameleon' ? 0.42 : film === 'xr88' ? 0.32 : calibratedBlend),
     // Keep glazing glossy and non-metallic to avoid a pale, plastic haze.
-    roughness: options.calibration === 'nissan-gtr' ? 0.06 : options.calibration === 'audi-a4' ? 0.12 : undefined,
-    metalness: (options.calibration === 'audi-a4' || options.calibration === 'nissan-gtr') ? 0 : undefined,
+    // Real tinted glass stays reflective, so every model gets a low roughness
+    // and zero metalness unless it has a dedicated calibration preset.
+    roughness: options.calibration === 'nissan-gtr' ? 0.05 : options.calibration === 'audi-a4' ? 0.08 : 0.04,
+    metalness: 0,
     opacity: film === 'vlt' && options.applyOpacity !== false ? opacity : undefined,
   });
 }
