@@ -22,8 +22,19 @@ const getPage = () => {
   if (route === '/wrap') return <WrapPage />;
   if (route === '/ppf-zastita') return <PPFPage />;
   if (route === '/avtomobilska-zastita') return <AutomotiveProtectionPage />;
-  if (route === '/folija-za-tus-kabini') return <ArchitecturalFilmsPage />;
+  if (route === '/folija-za-tus-kabini') return <ShowerFilmPage />;
   return <App />;
 };
 
 createRoot(document.getElementById('root')!).render(getPage());
+
+// The page is rendered by React after the browser has already tried to jump to the #anchor,
+// so links such as /#contact or /folii-za-domovi-i-objekti#tuskabini landed at the top. Retry briefly once rendered.
+const scrollToHash = (attempt = 0) => {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (target) target.scrollIntoView();
+  else if (attempt < 20) window.setTimeout(() => scrollToHash(attempt + 1), 100);
+};
+window.setTimeout(scrollToHash, 0);
