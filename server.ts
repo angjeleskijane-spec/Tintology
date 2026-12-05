@@ -15,13 +15,41 @@ const execAsync = promisify(exec);
 const app = express();
 const PORT = 3000;
 
+// Behind a reverse proxy (nginx, Cloudflare, etc.) set TRUST_PROXY=1 so req.ip is the real client IP.
+// Leave it unset when Node is exposed directly, otherwise X-Forwarded-For could be spoofed to dodge rate limits.
+if (process.env.TRUST_PROXY) app.set('trust proxy', /^\d+$/.test(process.env.TRUST_PROXY) ? Number(process.env.TRUST_PROXY) : process.env.TRUST_PROXY);
+
+// The public chat endpoint gets a small body limit. It is registered before the global parser,
+// which then skips already-parsed requests.
+app.use('/api/chat', express.json({ limit: '32kb' }));
 app.use(express.json({ limit: '12mb' }));
+
+// Small in-memory fixed-window limiter (single process; resets on restart).
+function createRateLimiter(windowMs: number, max: number) {
+  const hits = new Map<string, { count: number; resetAt: number }>();
+  setInterval(() => { const now = Date.now(); for (const [k, v] of hits) if (v.resetAt <= now) hits.delete(k); }, 60_000).unref();
+  return {
+    isBlocked(key: string) { const e = hits.get(key); return !!e && e.resetAt > Date.now() && e.count >= max; },
+    hit(key: string) {
+      const now = Date.now();
+      let e = hits.get(key);
+      if (!e || e.resetAt <= now) { e = { count: 0, resetAt: now + windowMs }; hits.set(key, e); }
+      e.count += 1;
+      return e.count <= max;
+    },
+    reset(key: string) { hits.delete(key); },
+  };
+}
+const clientIp = (req: express.Request) => req.ip || req.socket.remoteAddress || 'unknown';
 
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || '';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const ADMIN_SESSION_TTL = 8 * 60 * 60 * 1000;
 const adminSessions = new Map<string, number>();
-const loginAttempts = new Map<string, { count: number; resetAt: number }>();
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const loginFailuresPerIp = createRateLimiter(LOGIN_WINDOW_MS, 6);
+// Global cap stops brute force spread across many IPs. Side effect: during such an attack the real admin is also locked out for up to 15 minutes.
+const loginFailuresGlobal = createRateLimiter(LOGIN_WINDOW_MS, Number(process.env.LOGIN_GLOBAL_MAX_FAILURES) || 30);
 const CONTENT_PATH = path.join(process.cwd(), 'data', 'site-content.json');
 const PRODUCT_PRICES_PATH = path.join(process.cwd(), 'data', 'product-prices.json');
 const DEFAULT_CONTENT = {
@@ -182,16 +210,14 @@ app.post('/api/admin/upload-image', async (req, res) => {
 app.get('/api/admin/session', (req, res) => res.json({ authenticated: isAdmin(req) }));
 app.post('/api/admin/login', (req, res) => {
   if (!ADMIN_USERNAME || !ADMIN_PASSWORD || ADMIN_PASSWORD === 'CHANGE_THIS_TO_A_LONG_RANDOM_PASSWORD') return res.status(503).json({ error: 'Администраторската најава не е конфигурирана. Постави ADMIN_USERNAME и ADMIN_PASSWORD во .env.' });
-  const ip = req.ip || req.socket.remoteAddress || 'unknown';
-  const attempt = loginAttempts.get(ip);
-  if (attempt && attempt.resetAt > Date.now() && attempt.count >= 6) return res.status(429).json({ error: 'Премногу обиди. Почекај 15 минути и обиди се повторно.' });
+  const ip = clientIp(req);
+  if (loginFailuresPerIp.isBlocked(ip) || loginFailuresGlobal.isBlocked('all')) return res.status(429).json({ error: 'Премногу обиди. Почекај 15 минути и обиди се повторно.' });
   const { username, password } = req.body || {};
   if (!safeEqual(String(username || ''), ADMIN_USERNAME) || !safeEqual(String(password || ''), ADMIN_PASSWORD)) {
-    const next = attempt && attempt.resetAt > Date.now() ? attempt : { count: 0, resetAt: Date.now() + 15 * 60 * 1000 };
-    next.count += 1; loginAttempts.set(ip, next);
+    loginFailuresPerIp.hit(ip); loginFailuresGlobal.hit('all');
     return res.status(401).json({ error: 'Погрешно корисничко име или лозинка.' });
   }
-  loginAttempts.delete(ip);
+  loginFailuresPerIp.reset(ip);
   const token = randomBytes(32).toString('hex');
   adminSessions.set(token, Date.now() + ADMIN_SESSION_TTL);
   res.setHeader('Set-Cookie', `tintology_admin=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${ADMIN_SESSION_TTL / 1000}${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`);
@@ -261,12 +287,28 @@ const SYSTEM_INSTRUCTION = `Ти си Tintology AI — дигитален аси
 
 За нега, обично се препорачува прозорците да не се спуштаат најмалку 48 часа, но клиентот треба да ги следи конкретните инструкции што ќе ги добие од монтажерот. За конкретна понуда или термин упати го клиентот да се јави на 079 315 600 или да испрати WhatsApp порака.`;
 
+const CHAT_MAX_MESSAGES = 40;          // reject longer payloads outright
+const CHAT_HISTORY_SENT = 12;          // only the most recent turns go to Gemini
+const CHAT_MAX_TEXT_LENGTH = 1000;     // per message, characters
+const chatPerIpMinute = createRateLimiter(60 * 1000, 6);
+const chatPerIpDay = createRateLimiter(24 * 60 * 60 * 1000, 60);
+const chatGlobalDay = createRateLimiter(24 * 60 * 60 * 1000, Number(process.env.CHAT_GLOBAL_DAILY_LIMIT) || 1000);
+const CHAT_BUSY_REPLY = 'Примивме премногу пораки за кратко време. Обидете се повторно малку подоцна или јавете се на 079 315 600 / WhatsApp.';
+
 app.post('/api/chat', async (req, res) => {
   try {
-    const { messages } = req.body;
+    const { messages } = req.body || {};
 
-    if (!Array.isArray(messages) || messages.length === 0) {
+    if (!Array.isArray(messages) || messages.length === 0 || messages.length > CHAT_MAX_MESSAGES) {
       return res.status(400).json({ error: 'Потребна е низа од пораки.' });
+    }
+    if (!messages.every((m: any) => m && typeof m.text === 'string' && m.text.length > 0 && m.text.length <= CHAT_MAX_TEXT_LENGTH)) {
+      return res.status(400).json({ error: `Пораката е предолга (максимум ${CHAT_MAX_TEXT_LENGTH} карактери).` });
+    }
+
+    const ip = clientIp(req);
+    if (!chatPerIpMinute.hit(ip) || !chatPerIpDay.hit(ip) || !chatGlobalDay.hit('all')) {
+      return res.status(429).json({ reply: CHAT_BUSY_REPLY });
     }
 
     if (!process.env.GEMINI_API_KEY) {
@@ -278,7 +320,7 @@ app.post('/api/chat', async (req, res) => {
       httpOptions: { headers: { 'User-Agent': 'tintology-website' } },
     });
 
-    const contents = messages.map((m: { role: 'user' | 'model'; text: string }) => ({
+    const contents = messages.slice(-CHAT_HISTORY_SENT).map((m: { role: 'user' | 'model'; text: string }) => ({
       role: m.role === 'model' ? 'model' : 'user',
       parts: [{ text: m.text }],
     }));
@@ -296,7 +338,6 @@ app.post('/api/chat', async (req, res) => {
     console.error('Gemini chat API error:', error);
     res.status(500).json({
       error: 'Се појави проблем при комуникацијата со Gemini асистентот.',
-      details: error?.message,
     });
   }
 });
@@ -336,14 +377,16 @@ async function runGit(command: string, token?: string): Promise<{ stdout: string
   }
 }
 
-app.use('/api/dev', (req, res, next) => {
+// The Git workspace API runs shell commands, so it is off unless explicitly enabled for local
+// development. It is never available when NODE_ENV=production. No page in the site uses it.
+const DEV_GIT_API_ENABLED = process.env.ENABLE_DEV_GIT_API === '1' && process.env.NODE_ENV !== 'production';
+const devGitGuard: express.RequestHandler = (req, res, next) => {
+  if (!DEV_GIT_API_ENABLED) return res.status(404).json({ error: 'Not found' });
   if (!isAdmin(req)) return res.status(401).json({ error: 'Потребна е најава.' });
   next();
-});
-app.use('/api/git', (req, res, next) => {
-  if (!isAdmin(req)) return res.status(401).json({ error: 'Потребна е најава.' });
-  next();
-});
+};
+app.use('/api/dev', devGitGuard);
+app.use('/api/git', devGitGuard);
 
 app.get('/api/dev/info', async (_req, res) => {
   try {
@@ -604,32 +647,11 @@ app.get('/api/git/branches', async (_req, res) => {
 
 app.post('/api/git/branch/checkout', async (req, res) => {
   const { branch, createNew } = req.body || {};
-  if (!branch) return res.status(400).json({ error: 'Потребно е име на гранка.' });
+  if (typeof branch !== 'string' || !/^[A-Za-z0-9._\/-]{1,100}$/.test(branch) || branch.startsWith('-')) return res.status(400).json({ error: 'Потребно е валидно име на гранка.' });
   try {
     const flag = createNew ? '-b ' : '';
     const { stdout, stderr } = await runGit(`git checkout ${flag}${branch}`);
     res.json({ success: true, stdout, stderr, message: `Префрлено на гранка: ${branch}` });
-  } catch (err: any) {
-    res.status(500).json({ success: false, error: err.message });
-  }
-});
-
-app.post('/api/git/cmd', async (req, res) => {
-  const { command } = req.body || {};
-  if (!command || typeof command !== 'string') {
-    return res.status(400).json({ error: 'Потребна е команда.' });
-  }
-  const trimmed = command.trim();
-  if (!trimmed.startsWith('git ')) {
-    return res.status(400).json({ error: 'Дозволени се само git команди (пр. git status, git remote -v).' });
-  }
-  const forbidden = [';', '&&', '||', '|', '`', '$(', 'rm ', 'sudo', 'chmod', 'chown'];
-  if (forbidden.some(f => trimmed.includes(f))) {
-    return res.status(400).json({ error: 'Недозволени карактери во командата.' });
-  }
-  try {
-    const { stdout, stderr } = await runGit(trimmed);
-    res.json({ success: true, stdout, stderr });
   } catch (err: any) {
     res.status(500).json({ success: false, error: err.message });
   }
