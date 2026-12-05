@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Film, Palette, RotateCcw, AlertCircle, ExternalLink, Sparkles, Maximize2, Minimize2 } from 'lucide-react';
+import { Film, Palette, RotateCcw, AlertCircle, ExternalLink, Download, Maximize2, Minimize2 } from 'lucide-react';
 import type { SiteContent } from './siteContent';
 import { WRAP_PRODUCTS, WRAP_BRAND_ORDER } from './ProductCatalog';
 
@@ -532,71 +532,161 @@ export default function CarStudio({ content, onBook }: Props) {
   const book = () => {
     const tintPreference = `Затемнување стакла: ${effectiveGlassVlt}%. Предното ветробранско стакло не се затемнува.`;
     const wrapPreference = `${selectedWrap?.brand || ''} · ${selectedWrap?.name || wrapColor} · ${(WRAP_FINISHES.find((f) => f.id === wrapFinish) || WRAP_FINISHES[0]).label}`;
-    const serviceType = 'WINDOW TINT + CAR WRAP – заедничка 3D конфигурација';
+    const serviceType = 'Затемнување стакла и Wrap, 3D конфигурација';
     const preference = `${tintPreference} | Wrap: ${wrapPreference}`;
     const note = `Избор од заедничкиот 3D Studio: ${tintPreference} Wrap: ${wrapPreference}. Опфат: цела каросерија. Тип: ${categoryLabel}. Финалната понуда се потврдува по преглед.`;
     onBook({ vehicleModel: modelName, serviceType, preference, note });
   };
 
-  return <section id="simulator" className="py-20 bg-[#0d0d12] border-t border-b border-[#1c1c28]">
+  const selectClass = 'h-11 w-full rounded-[10px] border border-line bg-ink-950 px-3 text-sm text-fg transition-colors duration-150 hover:border-line-strong focus:border-accent focus:outline-none';
+  const fieldLabel = 'mb-2 block text-[13px] text-fg-2';
+  const smallButton = 'inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-line bg-ink-800 px-3 text-sm text-fg transition-colors duration-150 ease-out-soft hover:bg-ink-750 hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer';
+  const stepTitle = (index: number, title: string) => (
+    <div className="mb-3 flex items-baseline gap-3">
+      <span className="font-mono text-xs text-fg-3">{index}</span>
+      <h3 className="text-sm font-medium text-fg">{title}</h3>
+    </div>
+  );
+  const finishLabel = (WRAP_FINISHES.find((f) => f.id === wrapFinish) || WRAP_FINISHES[0]).label;
+
+  return <section id="simulator" className="scroll-mt-24 border-t border-line py-20 lg:py-24">
     <div className="mx-auto max-w-7xl px-6 lg:px-8">
-      <div className="max-w-3xl mb-10">
-        <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-400 mb-2"><Sparkles className="h-4 w-4"/><span>Tintology 3D Car Studio</span></div>
-        <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Конфигуратор на автомобили</h2>
-        <p className="mt-3 text-base text-slate-300">Избери автомобил, ротирај го во 3D и испробај Tint и Wrap. Стаклото без фолија е 18%, а избраниот процент е вкупно затемнување: 30%, 50%, 65%, 85% или 95%.</p>
+      <div className="mb-10 max-w-2xl">
+        <div className="font-mono text-xs text-fg-3">3D симулатор</div>
+        <h2 className="mt-3 text-3xl font-medium leading-[1.15] tracking-[-0.01em] text-fg sm:text-4xl">Испробај затемнување и wrap на твојот автомобил</h2>
+        <p className="mt-4 text-[15px] leading-relaxed text-fg-2">Избери автомобил, ротирај го во 3D и спореди нијанси и бои пред да закажеш. Стаклото без фолија е 18%, а избраниот процент е вкупното затемнување.</p>
       </div>
-      <div ref={studioLayoutRef} className={`grid grid-cols-1 lg:grid-cols-12 gap-6 items-start ${isStudioFullscreen ? 'bg-[#080d15] p-4 sm:p-6 overflow-y-auto' : ''}`} style={isStudioFullscreen ? { width: '100vw', height: '100vh', gridTemplateColumns: 'minmax(0, 1.45fr) minmax(340px, .85fr)', alignItems: 'stretch' } : undefined}>
-        <div className={`${isStudioFullscreen ? 'lg:col-span-1 min-w-0 min-h-0' : 'lg:col-span-7'} rounded-2xl bg-[#12121a] border border-[#232332] p-4 sm:p-6`}>
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div><div className="text-[10px] uppercase tracking-[.18em] text-slate-500">Избран автомобил</div><div className="text-white font-bold text-lg">{modelName}</div></div>
-            <div className="flex flex-wrap items-center gap-2"><div className="flex items-center gap-2 rounded-lg border border-blue-900/70 bg-blue-950/40 px-3 py-2 text-xs text-blue-200"><RotateCcw className="h-3.5 w-3.5"/> Влечи за 360° преглед</div><button type="button" onClick={toggleStudioFullscreen} className="inline-flex items-center gap-2 rounded-lg border border-blue-400/50 bg-blue-500/10 px-3 py-2 text-xs font-bold text-blue-100 hover:bg-blue-500/20" aria-label={isStudioFullscreen ? 'Излези од цел екран' : 'Отвори во цел екран'}>{isStudioFullscreen ? <Minimize2 className="h-4 w-4"/> : <Maximize2 className="h-4 w-4"/>}{isStudioFullscreen ? 'Излези од Full Screen' : 'Full Screen'}</button></div>
+
+      <div ref={studioLayoutRef} className={`grid grid-cols-1 items-start gap-4 lg:grid-cols-12 ${isStudioFullscreen ? 'overflow-y-auto bg-ink-900 p-4 sm:p-6' : ''}`} style={isStudioFullscreen ? { width: '100vw', height: '100vh', gridTemplateColumns: 'minmax(0, 1.45fr) minmax(340px, .85fr)', alignItems: 'stretch' } : undefined}>
+        <div className={`${isStudioFullscreen ? 'min-h-0 min-w-0 lg:col-span-1' : 'lg:col-span-7'} rounded-2xl border border-line bg-ink-850 p-4 sm:p-6`}>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="text-[13px] text-fg-2">Избран автомобил</div>
+              <div className="mt-1 text-lg font-medium text-fg">{modelName}</div>
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="hidden items-center gap-2 text-sm text-fg-3 sm:inline-flex"><RotateCcw className="h-4 w-4" />Влечи за 360° преглед</span>
+              <button type="button" onClick={toggleStudioFullscreen} className={smallButton} aria-label={isStudioFullscreen ? 'Излези од цел екран' : 'Отвори во цел екран'}>
+                {isStudioFullscreen ? <Minimize2 className="h-4 w-4 text-fg-3" /> : <Maximize2 className="h-4 w-4 text-fg-3" />}
+                {isStudioFullscreen ? 'Излези' : 'Цел екран'}
+              </button>
+            </div>
           </div>
-          <div className="relative overflow-hidden rounded-xl border border-[#29384a] bg-gradient-to-b from-[#1a2635] to-[#080d15] aspect-[4/3] sm:aspect-[16/10]" style={isStudioFullscreen ? { height: 'calc(100vh - 170px)', minHeight: '420px', aspectRatio: 'auto' } : undefined}>
-            {viewerStatus === 'loading' && <div className="absolute inset-0 z-20 grid place-items-center bg-[#0b111b]/90 text-center p-6"><div><div className="mx-auto mb-3 h-8 w-8 rounded-full border-2 border-blue-400 border-t-transparent animate-spin"/><div className="text-white font-semibold">Се вчитува 3D автомобилот...</div><div className="text-xs text-slate-400 mt-1">Првото вчитување може да потрае неколку секунди.</div></div></div>}
-            {viewerStatus === 'error' && <div className="absolute inset-0 z-20 grid place-items-center bg-[#0b111b] text-center p-6"><div className="max-w-sm"><AlertCircle className="h-8 w-8 text-amber-400 mx-auto mb-3"/><div className="text-white font-semibold">3D прегледот не е достапен</div><p className="text-xs text-slate-400 mt-2">{viewerError}</p><button type="button" onClick={() => setReloadKey((value) => value + 1)} className="mt-4 rounded-lg bg-blue-500 px-4 py-2 text-sm font-bold text-black">Обиди се повторно</button></div></div>}
+
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-ink-950 sm:aspect-[16/10]" style={isStudioFullscreen ? { height: 'calc(100vh - 170px)', minHeight: '420px', aspectRatio: 'auto' } : undefined}>
+            {viewerStatus === 'loading' && <div className="absolute inset-0 z-20 grid place-items-center bg-ink-950/90 p-6 text-center">
+              <div>
+                <div className="mx-auto mb-4 h-6 w-6 animate-spin rounded-full border-2 border-fg-3 border-t-transparent" />
+                <div className="text-sm text-fg">Се вчитува 3D моделот</div>
+                <div className="mt-1 text-xs text-fg-3">Првото вчитување може да потрае неколку секунди</div>
+              </div>
+            </div>}
+            {viewerStatus === 'error' && <div className="absolute inset-0 z-20 grid place-items-center bg-ink-950 p-6 text-center">
+              <div className="max-w-sm">
+                <AlertCircle className="mx-auto mb-3 h-5 w-5 text-fg-3" />
+                <div className="text-sm font-medium text-fg">3D прегледот не е достапен</div>
+                <p className="mt-2 text-sm text-fg-2">{viewerError}</p>
+                <button type="button" onClick={() => setReloadKey((value) => value + 1)} className="mt-4 inline-flex h-9 items-center rounded-lg bg-accent px-4 text-sm font-medium text-ink-900 transition-colors hover:bg-accent-hover cursor-pointer">Обиди се повторно</button>
+              </div>
+            </div>}
             <iframe key={`${selectedModel.uid}-${reloadKey}`} ref={iframeRef} title={`${modelName} 3D model`} className="absolute inset-0 h-full w-full border-0" allow="autoplay; xr-spatial-tracking" />
           </div>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-            <button type="button" onClick={saveVehicleScreenshot} disabled={viewerStatus !== 'ready' || screenshotBusy} className="rounded-lg border border-blue-500/50 bg-blue-500/10 px-3 py-2 text-xs font-bold text-blue-200 hover:bg-blue-500/20 disabled:cursor-not-allowed disabled:opacity-40">{screenshotBusy ? 'Се подготвува...' : 'Зачувај Screenshot 1920×1080'}</button>
-            {screenshotStatus && <span className="text-[10px] text-slate-400" role="status">{screenshotStatus}</span>}
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <button type="button" onClick={saveVehicleScreenshot} disabled={viewerStatus !== 'ready' || screenshotBusy} className={smallButton}>
+                <Download className="h-4 w-4 text-fg-3" />{screenshotBusy ? 'Се подготвува' : 'Зачувај слика'}
+              </button>
+              {screenshotStatus && <span className="text-xs text-fg-3" role="status">{screenshotStatus}</span>}
+            </div>
+            <a href={selectedModel.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-fg-3 transition-colors hover:text-fg">
+              3D модел: {selectedModel.author} · {selectedModel.license}<ExternalLink className="h-3.5 w-3.5" />
+            </a>
           </div>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500">
-            <span>3D модел: {selectedModel.author} · {selectedModel.license}</span>
-            <a href={selectedModel.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-blue-300 hover:text-blue-200">Извор и авторство <ExternalLink className="h-3 w-3"/></a>
-          </div>
-          {viewerStatus === 'ready' && <div className="mt-4 grid grid-cols-2 gap-2">{(service === 'windows' ? [['Стакла', getGlassTargets().length]] : [['Каросерија', getBodyTargets().length]]).map(([label, count]) => <div key={label} className="rounded-lg border border-[#242d3a] bg-[#0d131d] p-2 text-center"><div className="text-[10px] text-slate-500">{label}</div><div className={`text-sm font-bold ${Number(count) ? 'text-emerald-300' : 'text-amber-300'}`}>{count}</div></div>)}</div>}
-          {viewerStatus === 'ready' && <div className="mt-3 text-[10px] text-slate-500">Моделите се вчитуваат од Sketchfab и бараат интернет-врска. Материјалите се менуваат само кога 3D моделот ги изложува како одделни делови.</div>}
         </div>
 
-        <div className={`${isStudioFullscreen ? 'lg:col-span-1 min-w-0 min-h-0' : 'lg:col-span-5'} rounded-2xl bg-[#12121a] border border-[#232332] p-4 sm:p-5`} style={isStudioFullscreen ? { overflowY: 'auto', maxHeight: 'calc(100vh - 48px)' } : undefined}>
-          {isStudioFullscreen && <div className="sticky top-0 z-30 -mx-4 -mt-4 mb-5 border-b border-[#29384a] bg-[#12121a]/95 p-4 backdrop-blur-xl">
-            <div className="mb-3 flex items-center justify-between gap-3"><div><div className="text-[10px] font-bold uppercase tracking-[.2em] text-blue-300">TINTOLOGY 3D STUDIO</div><div className="mt-1 text-sm font-extrabold text-white">Контроли на симулаторот</div></div><span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-emerald-300">Активно</span></div>
-            <div className="grid grid-cols-2 gap-2"><button type="button" onClick={() => setService('windows')} aria-pressed={service === 'windows'} className={`rounded-lg border px-3 py-2.5 text-xs font-extrabold tracking-wider transition-colors ${service === 'windows' ? 'border-blue-400 bg-blue-500 text-slate-950' : 'border-[#354052] bg-[#0c1420] text-slate-300 hover:border-blue-400'}`}><Film className="mr-2 inline h-4 w-4"/>TINT · ЗАТЕМНУВАЊЕ</button><button type="button" onClick={() => setService('wrap')} aria-pressed={service === 'wrap'} className={`rounded-lg border px-3 py-2.5 text-xs font-extrabold tracking-wider transition-colors ${service === 'wrap' ? 'border-blue-400 bg-blue-500 text-slate-950' : 'border-[#354052] bg-[#0c1420] text-slate-300 hover:border-blue-400'}`}><Palette className="mr-2 inline h-4 w-4"/>WRAP · БОЈА</button></div>
-            <p className="mt-2 text-[10px] text-slate-500">Избери режим, па смени ја нијансата или бојата подолу. Двете поставки остануваат достапни.</p>
+        <div className={`${isStudioFullscreen ? 'min-h-0 min-w-0 lg:col-span-1' : 'lg:col-span-5'} flex flex-col rounded-2xl border border-line bg-ink-850 p-5 sm:p-6`} style={isStudioFullscreen ? { overflowY: 'auto', maxHeight: 'calc(100vh - 48px)' } : undefined}>
+          {isStudioFullscreen && <div className="mb-6 grid grid-cols-2 gap-1 rounded-[10px] border border-line bg-ink-950 p-1">
+            {([['windows', 'Затемнување', Film], ['wrap', 'Wrap', Palette]] as const).map(([mode, label, Icon]) => (
+              <button key={mode} type="button" onClick={() => setService(mode)} aria-pressed={service === mode} className={`inline-flex h-9 items-center justify-center gap-2 rounded-md text-sm transition-colors duration-150 cursor-pointer ${service === mode ? 'bg-ink-750 text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]' : 'text-fg-2 hover:text-fg'}`}>
+                <Icon className="h-4 w-4 text-fg-3" />{label}
+              </button>
+            ))}
           </div>}
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">1. Избери марка и модел</label>
-          <select value={selectedModelId} onChange={(e) => setSelectedModelId(e.target.value)} className="w-full rounded-xl bg-[#181824] border border-[#343449] px-3 py-3 text-sm text-white outline-none focus:border-blue-400 mb-5">
-            {CAR_MODELS.map((car) => <option key={car.id} value={car.id}>{car.brand} {car.model}</option>)}
-          </select>
-          <div className="space-y-3">
-          <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
-            <div className="mb-3 flex items-center gap-2"><Film className="h-4 w-4 text-blue-300"/><h3 className="text-xs font-extrabold tracking-wider text-white">TINT · ЗАТЕМНУВАЊЕ СТАКЛА</h3><span className="ml-auto text-[9px] font-bold text-emerald-300">СЕКОГАШ АКТИВНО</span></div>
-            <div><label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Затемнување стакла</label><div className="grid grid-cols-5 gap-2">{VLT_OPTIONS.map((value) => { const active = glassVlt === value; return <button key={value} type="button" onClick={() => setGlassVlt(value)} className={`rounded-lg border py-3 text-sm font-extrabold ${active ? 'border-blue-400 bg-blue-400 text-black' : 'border-[#303044] bg-[#181824] text-slate-300'}`}><span className="block">{value}%</span><span className={`mt-0.5 block text-[9px] font-semibold ${active ? 'text-black/70' : 'text-slate-500'}`}>фолија {value - BASE_GLASS_DARKNESS}%</span></button>; })}</div><p className="mt-2 text-[10px] text-slate-500">Стаклото без фолија е 18%. Прикажаниот процент е вкупно затемнување (стакло + фолија). Затемнувањето се применува само на страничните и задните стакла.</p></div>
+
+          <div className="space-y-8">
+            <div>
+              {stepTitle(1, 'Автомобил')}
+              <label htmlFor="studio-car" className="sr-only">Марка и модел</label>
+              <select id="studio-car" value={selectedModelId} onChange={(e) => setSelectedModelId(e.target.value)} className={selectClass}>
+                {CAR_MODELS.map((car) => <option key={car.id} value={car.id}>{car.brand} {car.model}</option>)}
+              </select>
+            </div>
+
+            <div>
+              {stepTitle(2, 'Затемнување на стаклата')}
+              <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label="Затемнување на стаклата">
+                {VLT_OPTIONS.map((value) => {
+                  const active = glassVlt === value;
+                  return <button key={value} type="button" role="radio" aria-checked={active} onClick={() => setGlassVlt(value)} className={`flex h-16 flex-col items-center justify-center rounded-[10px] border transition-colors duration-150 ease-out-soft cursor-pointer ${active ? 'border-accent bg-ink-750 text-fg' : 'border-line bg-ink-950 text-fg-2 hover:border-line-strong hover:text-fg'}`}>
+                    <span className="font-mono text-base">{value}%</span>
+                    <span className="mt-1 font-mono text-[11px] text-fg-3">VLT {100 - value}%</span>
+                  </button>;
+                })}
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-fg-3">Горе е вкупното затемнување (стакло + фолија), долу светлината што поминува. Се применува на страничните и задните стакла, не на ветробранот.</p>
+            </div>
+
+            <div>
+              {stepTitle(3, 'Боја на фолијата')}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="studio-wrap-brand" className={fieldLabel}>Производител</label>
+                  <select id="studio-wrap-brand" value={wrapBrand} onFocus={() => setService('wrap')} onChange={(e) => { setService('wrap'); const nextBrand = e.target.value; setWrapBrand(nextBrand); const first = WRAP_PRODUCTS.find((p) => p.brand === nextBrand); if (first) applyWrapVariant(first.id); }} className={selectClass}>
+                    {wrapBrands.map((brand) => <option key={brand} value={brand}>{brand} ({WRAP_PRODUCTS.filter((p) => p.brand === brand).length})</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="studio-wrap-variant" className={fieldLabel}>Варијанта</label>
+                  <select id="studio-wrap-variant" value={selectedWrapId} onFocus={() => setService('wrap')} onChange={(e) => { setService('wrap'); applyWrapVariant(e.target.value); }} className={selectClass}>
+                    {brandWraps.map((p) => <option key={p.id} value={p.id}>{p.name}{p.code ? ` · ${p.code}` : ''} · {p.finish || 'Финиш'}</option>)}
+                  </select>
+                </div>
+              </div>
+              <div className="mt-3 flex items-center gap-3 rounded-[10px] border border-line bg-ink-950 p-3">
+                <span className="h-10 w-10 shrink-0 rounded-md border border-line-strong shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]" style={{ background: wrapColor }} />
+                <div className="min-w-0">
+                  <p className="truncate text-sm text-fg">{selectedWrap?.name}</p>
+                  <p className="truncate text-xs text-fg-3">{selectedWrap?.brand} · {selectedWrap?.series} · {selectedWrap?.finish}</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              {stepTitle(4, 'Завршна обработка')}
+              <label htmlFor="studio-finish" className="sr-only">Завршна обработка</label>
+              <select id="studio-finish" value={wrapFinish} onFocus={() => setService('wrap')} onChange={(e) => { setService('wrap'); setWrapFinish(e.target.value); }} className={selectClass}>
+                {WRAP_FINISHES.map((finish) => <option key={finish.id} value={finish.id}>{finish.label}</option>)}
+              </select>
+              <p className="mt-3 text-xs text-fg-3">Опфат: цела каросерија. Бојата на екранот е приближна</p>
+            </div>
           </div>
 
-          <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
-            <div className="mb-3 flex items-center gap-2"><Palette className="h-4 w-4 text-blue-300"/><h3 className="text-xs font-extrabold tracking-wider text-white">WRAP · ПРОМЕНА НА БОЈА</h3><span className="ml-auto text-[9px] font-bold text-emerald-300">СЕКОГАШ АКТИВНО</span></div>
-            <div className="space-y-3"><label className="block text-xs font-bold uppercase tracking-wider text-slate-400">2. Избери производител</label><select value={wrapBrand} onFocus={() => setService('wrap')} onChange={(e) => { setService('wrap'); const nextBrand=e.target.value; setWrapBrand(nextBrand); const first=WRAP_PRODUCTS.find((p)=>p.brand===nextBrand); if(first) applyWrapVariant(first.id); }} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-3 text-sm text-white">{wrapBrands.map((brand)=><option key={brand} value={brand}>{brand} ({WRAP_PRODUCTS.filter((p)=>p.brand===brand).length})</option>)}</select><label className="block text-xs font-bold uppercase tracking-wider text-slate-400">3. Избери точна варијанта</label><select value={selectedWrapId} onFocus={() => setService('wrap')} onChange={(e)=>{setService('wrap');applyWrapVariant(e.target.value)}} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-3 text-sm text-white">{brandWraps.map((p)=><option key={p.id} value={p.id}>{p.name}{p.code ? ` · ${p.code}` : ''} · {p.finish || 'Финиш'}</option>)}</select><div className="flex items-center gap-3 rounded-xl border border-[#303044] bg-[#181824] p-3"><span className="h-12 w-12 shrink-0 rounded-lg border border-white/20" style={{background:wrapColor}}/><div className="min-w-0"><p className="text-sm font-bold text-white">{selectedWrap?.name}</p><p className="text-xs text-slate-400">{selectedWrap?.brand} · {selectedWrap?.series} · {selectedWrap?.finish}</p><p className="text-[10px] text-slate-500">Визуелна симулација на нијансата</p></div></div></div>
-            <div><label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">4. Завршна обработка</label><select value={wrapFinish} onFocus={() => setService('wrap')} onChange={(e) => {setService('wrap');setWrapFinish(e.target.value)}} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-3 text-sm text-white">{WRAP_FINISHES.map((finish) => <option key={finish.id} value={finish.id}>{finish.label}</option>)}</select></div>
-            <div className="rounded-lg border border-[#303044] bg-[#181824] p-3 text-sm text-slate-200">Опфат: цела каросерија</div>
+          <div className="mt-8 border-t border-line pt-6">
+            <div className="mb-4 flex flex-wrap gap-x-2 gap-y-1 text-sm text-fg-2">
+              <span>{modelName}</span><span className="text-fg-3">·</span>
+              <span className="font-mono">{effectiveGlassVlt}%</span><span className="text-fg-3">·</span>
+              <span>{selectedWrap?.brand} {selectedWrap?.name}</span>
+            </div>
+            <button type="button" onClick={book} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[10px] bg-accent px-5 text-sm font-medium text-ink-900 transition-[background-color,transform] duration-150 ease-out-soft hover:bg-accent-hover active:scale-[.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer">
+              Закажи со оваа конфигурација
+            </button>
+            <p className="mt-3 text-xs text-fg-3">Финалната понуда се потврдува по преглед на возилото</p>
           </div>
-          </div>
-
-
-
         </div>
       </div>
-      <div className="mt-5 text-[10px] text-slate-600">3D модели се прикажуваат преку Sketchfab. Авторството и лиценцата се наведени за секој избран модел. Tintology не е поврзан со производителите на возилата.</div>
+
+      <p className="mt-6 text-xs text-fg-3">3D моделите се прикажуваат преку Sketchfab и бараат интернет-врска. Авторството и лиценцата се наведени за секој модел. Tintology не е поврзан со производителите на возилата.</p>
     </div>
   </section>;
 }
