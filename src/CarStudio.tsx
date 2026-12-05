@@ -38,10 +38,28 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'opel-insignia-2020', brand: 'Opel', model: 'Insignia Grand Sport (2020)', category: 'sedan', uid: '03daad120187448998ae2bd5fd964237', author: 'Sketchfab creator', license: 'Verify on Sketchfab', source: 'https://sketchfab.com/3d-models/opel-insignia-grand-sport-2020-03daad120187448998ae2bd5fd964237' },
   { id: 'opel-grandland-x-2019', brand: 'Opel', model: 'Grandland X (2019)', category: 'suv', uid: '88da47dec6b04feaa89b24384d6ce9b0', author: 'Sketchfab creator', license: 'Verify on Sketchfab', source: 'https://sketchfab.com/3d-models/opel-grandland-x-2019-88da47dec6b04feaa89b24384d6ce9b0' },
   { id: 'audi-s3-2007', brand: 'Audi', model: 'S3 (2007)', category: 'hatchback', uid: '6cfe7fdcb8ea43699ee11049057706ea', author: 'Sketchfab creator', license: 'Verify on Sketchfab', source: 'https://sketchfab.com/3d-models/2007-audi-s3-6cfe7fdcb8ea43699ee11049057706ea' },
+
+  // Verified CC BY models added to expand the simulator with common, everyday cars.
+  { id: 'skoda-octavia-2005', brand: 'Škoda', model: 'Octavia (2005)', category: 'sedan', uid: 'c31169ccfd354b6c9b6f09964c113ae3', author: 'tonielpro520', license: 'CC BY', source: 'https://sketchfab.com/3d-models/2005-skoda-octavia-c31169ccfd354b6c9b6f09964c113ae3' },
+  { id: 'vw-golf-7-mk7', brand: 'Volkswagen', model: 'Golf 7 MK7', category: 'hatchback', uid: '3c86d324d56f4027b08cbd7ba5f10bbb', author: 'DR1KING100K', license: 'CC BY', source: 'https://sketchfab.com/3d-models/volkswagen-golf-7-mk7-3c86d324d56f4027b08cbd7ba5f10bbb' },
+  { id: 'tesla-model-3', brand: 'Tesla', model: 'Model 3', category: 'sedan', uid: '43512c27667f412297bced6b9857a735', author: 'Thcyrax', license: 'CC BY', source: 'https://sketchfab.com/3d-models/vehicle-tesla-model-3-43512c27667f412297bced6b9857a735' },
+  { id: 'honda-civic-ek9', brand: 'Honda', model: 'Civic Type R EK9', category: 'hatchback', uid: 'b9604dd71c6546ec842702682019492a', author: 'tiedtke', license: 'CC BY', source: 'https://sketchfab.com/3d-models/honda-civic-type-r-98-free-asset-b9604dd71c6546ec842702682019492a' },
+  { id: 'toyota-supra-mk4', brand: 'Toyota', model: 'Supra MK4', category: 'coupe', uid: '694c9f59f7494c0eae747828562a6a55', author: 'Blue3D', license: 'CC BY', source: 'https://sketchfab.com/3d-models/toyota-supra-694c9f59f7494c0eae747828562a6a55' },
+  { id: 'mercedes-glb-amg', brand: 'Mercedes-Benz', model: 'GLB AMG', category: 'suv', uid: '8e5418418908427b997e429e02dfafc4', author: 'RADMATTER12', license: 'CC BY', source: 'https://sketchfab.com/3d-models/mercedes-glb-amg-8e5418418908427b997e429e02dfafc4' },
+  { id: 'range-rover-l405', brand: 'Land Rover', model: 'Range Rover (L405)', category: 'suv', uid: '69710b943776432b9f7b9f75842c15ff', author: 'Sloftm_Carz', license: 'CC BY', source: 'https://sketchfab.com/3d-models/range-rover-l405-69710b943776432b9f7b9f75842c15ff' },
+  { id: 'jeep-wrangler', brand: 'Jeep', model: 'Wrangler', category: 'suv', uid: '5c090410ea544b72a6d265d1ede55795', author: 'Thcyrax', license: 'CC BY', source: 'https://sketchfab.com/3d-models/vehicle-jeep-wrangler-5c090410ea544b72a6d265d1ede55795' },
+  { id: 'mazda-rx7', brand: 'Mazda', model: 'RX-7', category: 'coupe', uid: '404b2aefdf084f01bc3d75559c9c4088', author: 'Anokino', license: 'CC BY', source: 'https://sketchfab.com/3d-models/mazda-rx-7-car-404b2aefdf084f01bc3d75559c9c4088' },
+  { id: 'bmw-m3-gtr-gt2', brand: 'BMW', model: 'M3 GTR GT2', category: 'coupe', uid: 'b6b0370337a04499973e435a66b22d5b', author: 'Dave Love SketchFab', license: 'CC BY', source: 'https://sketchfab.com/3d-models/bmw-m3-gtr-gt2-b6b0370337a04499973e435a66b22d5b' },
+  { id: 'mercedes-190e', brand: 'Mercedes-Benz', model: '190E (1984)', category: 'sedan', uid: 'dc0799500bc4478296514b25a6541282', author: 'Dave Love SketchFab', license: 'CC BY', source: 'https://sketchfab.com/3d-models/1984-mercedes-190e-dc0799500bc4478296514b25a6541282' },
+  { id: 'porsche-911-1970s', brand: 'Porsche', model: '911 (1970s)', category: 'coupe', uid: 'e5d5f35870344bd4a005ef5599a63313', author: 'Philipp Busse', license: 'CC BY', source: 'https://sketchfab.com/3d-models/porsche-911-e5d5f35870344bd4a005ef5599a63313' },
+  { id: 'mazda-rx7-fc', brand: 'Mazda', model: 'RX-7 FC (1985)', category: 'coupe', uid: 'a8fda6c208b147b6a6344b64a3292d8c', author: 'Res1n', license: 'CC BY', source: 'https://sketchfab.com/3d-models/1985-mazda-rx-7-mk2-fc-coupe-a8fda6c208b147b6a6344b64a3292d8c' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
 const APPROVED_CAR_MODEL_ORDER = [
+  'skoda-octavia-2005', 'vw-golf-7-mk7', 'tesla-model-3', 'honda-civic-ek9',
+  'toyota-supra-mk4', 'mercedes-glb-amg', 'range-rover-l405', 'jeep-wrangler',
+  'mazda-rx7', 'bmw-m3-gtr-gt2', 'mercedes-190e', 'porsche-911-1970s', 'mazda-rx7-fc',
   'ford-mustang', 'nissan-gtr', 'audi-a4', 'porsche-911-930', 'lamborghini-huracan',
   'audi-rs6-avant', 'mercedes-g63-2025', 'vw-golf-gti-mk2', 'vw-passat-pro-2025',
   'fiat-tipo-2021', 'citroen-c3-2020',
@@ -296,7 +314,7 @@ interface Props { content: SiteContent; onBook: (payload: BookingPayload) => voi
 
 export default function CarStudio({ content, onBook }: Props) {
   const [service, setService] = useState<ServiceMode>('windows');
-  const [selectedModelId, setSelectedModelId] = useState('ford-mustang');
+  const [selectedModelId, setSelectedModelId] = useState('skoda-octavia-2005');
   const selectedModel = CAR_MODELS.find((car) => car.id === selectedModelId) || CAR_MODELS[0];
   const [viewerStatus, setViewerStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [reloadKey, setReloadKey] = useState(0);
