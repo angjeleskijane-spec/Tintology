@@ -35,7 +35,8 @@ import {
   Instagram,
   Facebook,
   Building2,
-  MessageCircle
+  MessageCircle,
+  Globe
 } from 'lucide-react';
 
 import tintologyLogo from './assets/images/tintology-owl-metallic.png';
@@ -637,6 +638,12 @@ export default function App() {
                     <Facebook className="h-4 w-4" /> Facebook
                   </a>
                 </div>
+                <a
+                  href="https://tintology.mk/"
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-blue-400/50 bg-blue-500/15 px-3 py-2.5 text-xs font-extrabold tracking-wide text-blue-200 transition-colors hover:bg-blue-500/25"
+                >
+                  <Globe className="h-4 w-4" /> tintology.mk
+                </a>
               </div>
 
               <div className="p-6 rounded-2xl bg-[#12121c] border border-[#252538]">
