@@ -665,7 +665,8 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    app.use(express.static('dist'));
+    // extensions: serve /wrap from dist/wrap.html (per-page SEO files from scripts/prerender-seo.ts)
+    app.use(express.static('dist', { extensions: ['html'] }));
     app.get('*', (_req, res) => {
       res.sendFile('dist/index.html', { root: '.' });
     });
