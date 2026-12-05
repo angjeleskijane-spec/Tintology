@@ -67,7 +67,7 @@ const DEFAULT_CONTENT = {
     { id: 'remove-all', title: 'Отстранување – сите стакла', description: 'Отстранување на стара фолија од сите стакла на автомобилот.', price: 1200, warranty: '—', group: 'Отстранување фолија', order: 8 },
   ],
   tintingSectionImage: '',
-  glassReplacementImage: 'https://images.pexels.com/photos/11950154/pexels-photo-11950154.jpeg?cs=srgb&dl=pexels-uk-car-glass-222332278-11950154.jpg&fm=jpg',
+  glassReplacementImage: 'https://images.pexels.com/photos/11950154/pexels-photo-11950154.jpeg?auto=compress&cs=tinysrgb&w=1200',
   glassRepairImage: '',
   showerFilmImage: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1200&q=85',
   prices: {

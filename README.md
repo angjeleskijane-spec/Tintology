@@ -38,7 +38,7 @@ npm.cmd run dev
 - XPEL XR88 е посебна опција за предното ветробранско стакло (3.000 ден.). Chameleon и CS70 се отстранети од изборот за ветробранско стакло во оваа верзија.
 - Рачното мапирање на материјали се зачувува по модел и по зона во прелистувачот.
 - Wrap каталогот и изборот на бои/финиши се зачувани од претходната верзија.
-- Во ZIP-от има `CHANGELOG_V13.md` и `TEST_REPORT_V13.md` со детали за измените и проверките.
+- Во ZIP-от има `docs/history/CHANGELOG_V13.md` и `docs/history/TEST_REPORT_V13.md` со детали за измените и проверките.
 
 ## Важно
 - 3D моделите се вчитуваат од Sketchfab и бараат интернет-врска.
@@ -81,8 +81,8 @@ npm.cmd run dev
 
 
 ## v14 simulator notes
-See `CHANGELOG_V14.md` and `TEST_REPORT_V14.md`. The simulator now exposes Sketchfab material diagnostics and model-specific manual mapping for glass and rear tail lamps.
+See `docs/history/CHANGELOG_V14.md` and `docs/history/TEST_REPORT_V14.md`. The simulator now exposes Sketchfab material diagnostics and model-specific manual mapping for glass and rear tail lamps.
 
 
 ## V16.8 simulator repair
-See `CHANGELOG_V16_8.md`. This revision restores the V10 direct material-update flow and adds the confirmed Ford Mustang (Improved) glazing mapping. Static TSX transpilation passed; a full production build and live Sketchfab browser test remain outstanding.
+See `docs/history/CHANGELOG_V16_8.md`. This revision restores the V10 direct material-update flow and adds the confirmed Ford Mustang (Improved) glazing mapping. Static TSX transpilation passed; a full production build and live Sketchfab browser test remain outstanding.
