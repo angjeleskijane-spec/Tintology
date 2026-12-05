@@ -170,11 +170,16 @@ function setMaterialTint(original: SketchfabMaterial, color: string, options: { 
   // Math.max(oldOpacity, target), which kept common fully-opaque glass at 1
   // and prevented any see-through result. Set the calibrated alpha directly,
   // while retaining every other source channel/property and AlphaMask data.
+  // Some models (for example the Skoda Octavia) store their glass as
+  // `type: 'refraction'` with factor 0. Writing a factor into refraction mode
+  // produces frosted, milky glass and hides the interior, so tinting always
+  // switches the opacity channel to standard alpha blending.
   if (options.opacity !== undefined) {
     const opacityChannel = material.channels.Opacity || {};
     material.channels.Opacity = {
       ...opacityChannel,
       enable: true,
+      type: 'alphaBlend',
       factor: Math.max(0.12, Math.min(0.99, options.opacity)),
     };
   }
