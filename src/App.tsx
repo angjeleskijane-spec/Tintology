@@ -34,7 +34,8 @@ import {
   ThumbsUp,
   Instagram,
   Facebook,
-  Building2
+  Building2,
+  MessageCircle
 } from 'lucide-react';
 
 import tintologyLogo from './assets/images/tintology-owl-metallic.png';
@@ -95,6 +96,7 @@ export default function App() {
   useEffect(() => { fetch('/api/site-content').then(r => r.ok ? r.json() : null).then(data => { if (data) setSiteContent({ ...DEFAULT_SITE_CONTENT, ...data, tintPriceList: Array.isArray(data.tintPriceList) ? data.tintPriceList : DEFAULT_SITE_CONTENT.tintPriceList }); }).catch(() => {}); }, []);
   const phoneDigits = `+389${siteContent.phone.replace(/\D/g, '').replace(/^0/, '')}`;
   const whatsappDigits = phoneDigits.replace(/^\+/, '');
+  const viberDigits = '+381637763650';
   // Simulator State
   const [selectedVehicle, setSelectedVehicle] = useState<VehicleOption>(VEHICLE_OPTIONS[0]);
   const [selectedTint, setSelectedTint] = useState<TintLevel>(TINT_LEVELS[1]);
@@ -610,6 +612,13 @@ export default function App() {
                     <span>WhatsApp</span>
                   </a>
                 </div>
+                <a
+                  href={`viber://chat?number=${encodeURIComponent(viberDigits)}`}
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-purple-500/30 bg-purple-600/15 px-3 py-2.5 text-xs font-bold text-purple-200 transition-colors hover:bg-purple-600/25"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  <span>Viber +381 63 776 3650</span>
+                </a>
                 <div className="mt-4 grid grid-cols-2 gap-2">
                   <a
                     href="https://share.google/EltPox09uP1jm3fEp"
