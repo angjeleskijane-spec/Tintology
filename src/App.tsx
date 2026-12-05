@@ -422,7 +422,30 @@ export default function App() {
         )}
       </header>
 
-      {/* Hero block removed per approved Tintology homepage update. */}
+      {/* Compact hero: the page's only <h1>, plus the two primary contact actions. */}
+      <section aria-labelledby="home-title" className="border-b border-[#1c1c28] bg-[radial-gradient(ellipse_at_top,_rgba(37,99,235,.18),_transparent_62%)] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <div className="mb-3 text-xs font-bold uppercase tracking-[.22em] text-blue-300">TINTOLOGY · {tr('ОСОЈ, КИЧЕВО', 'OSOJ, KËRÇOVË', 'OSOJ, KICEVO')}</div>
+            <h1 id="home-title" className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              {tr('Затемнување стакла и автостакла во Кичево', 'Xhama me film dhe xhama automjetesh në Kërçovë', 'Window tinting and auto glass in Kicevo')}
+            </h1>
+            <p className="mt-4 text-base leading-relaxed text-slate-300">
+              {tr('Затемнување на автомобилски стакла, замена и репарација на автостакла, PPF, Wrap и фолии за домови и објекти.', 'Film për xhamat e automjeteve, zëvendësim dhe riparim xhamash, PPF, Wrap dhe filma për shtëpi dhe objekte.', 'Car window tinting, auto glass replacement and repair, PPF, wraps and films for homes and buildings.')}
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href={`tel:${phoneDigits}`} className="inline-flex items-center gap-2 rounded-xl bg-blue-500 px-5 py-3 text-sm font-bold text-[#07111d] transition hover:bg-blue-400">
+                <Phone className="h-4 w-4" />
+                <span>{tr('Јави се', 'Telefono', 'Call')}: {siteContent.phone}</span>
+              </a>
+              <a href={`https://wa.me/${whatsappDigits}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-slate-600 bg-[#0b1421]/70 px-5 py-3 text-sm font-bold text-slate-100 transition hover:border-blue-400">
+                <MessageCircle className="h-4 w-4" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="about" className="scroll-mt-24 border-t border-[#1c1c28] bg-[#0a1019] py-14">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
