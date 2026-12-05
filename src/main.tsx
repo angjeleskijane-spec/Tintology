@@ -1,7 +1,5 @@
+import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react';
 import {createRoot} from 'react-dom/client';
-import App from './App.tsx';
-import Admin from './Admin.tsx';
-import { AutoGlassPage, ArchitecturalFilmsPage, AutomotiveFilmsPage, WrapPage, AutomotiveProtectionPage, WindowTintingPage, WindshieldReplacementPage, WindshieldRepairPage, PPFPage, ShowerFilmPage } from './ServicePages.tsx';
 import './index.css';
 
 try {
@@ -10,20 +8,33 @@ try {
   // localStorage may be unavailable in privacy mode
 }
 
-const route = window.location.pathname.replace(/\/$/, '');
-const getPage = () => {
-  if (route === '/admin') return <Admin />;
-  if (route === '/avto-stakla') return <AutoGlassPage />;
-  if (route === '/zatemnuvanje-stakla') return <WindowTintingPage />;
-  if (route === '/zamena-avtostakla') return <WindshieldReplacementPage />;
-  if (route === '/reparacija-avtostakla') return <WindshieldRepairPage />;
-  if (route === '/folii-za-domovi-i-objekti') return <ArchitecturalFilmsPage />;
-  if (route === '/avtomobilski-folii') return <AutomotiveFilmsPage />;
-  if (route === '/wrap') return <WrapPage />;
-  if (route === '/ppf-zastita') return <PPFPage />;
-  if (route === '/avtomobilska-zastita') return <AutomotiveProtectionPage />;
-  if (route === '/folija-za-tus-kabini') return <ArchitecturalFilmsPage />;
-  return <App />;
+// Each route is its own chunk, so visitors only download the page they open.
+// The admin panel and service pages no longer ship inside the homepage bundle.
+type ServicePageName = keyof typeof import('./ServicePages.tsx');
+const servicePage = (name: ServicePageName): LazyExoticComponent<ComponentType> =>
+  lazy(() => import('./ServicePages.tsx').then((module) => ({ default: module[name] })));
+
+const App = lazy(() => import('./App.tsx'));
+const Admin = lazy(() => import('./Admin.tsx'));
+
+const SERVICE_ROUTES: Record<string, LazyExoticComponent<ComponentType>> = {
+  '/avto-stakla': servicePage('AutoGlassPage'),
+  '/zatemnuvanje-stakla': servicePage('WindowTintingPage'),
+  '/zamena-avtostakla': servicePage('WindshieldReplacementPage'),
+  '/reparacija-avtostakla': servicePage('WindshieldRepairPage'),
+  '/folii-za-domovi-i-objekti': servicePage('ArchitecturalFilmsPage'),
+  '/avtomobilski-folii': servicePage('AutomotiveFilmsPage'),
+  '/wrap': servicePage('WrapPage'),
+  '/ppf-zastita': servicePage('PPFPage'),
+  '/avtomobilska-zastita': servicePage('AutomotiveProtectionPage'),
+  '/folija-za-tus-kabini': servicePage('ArchitecturalFilmsPage'),
 };
 
-createRoot(document.getElementById('root')!).render(getPage());
+const route = window.location.pathname.replace(/\/$/, '');
+const Page = route === '/admin' ? Admin : SERVICE_ROUTES[route] ?? App;
+
+createRoot(document.getElementById('root')!).render(
+  <Suspense fallback={<div className="min-h-screen bg-[#09090b]" />}>
+    <Page />
+  </Suspense>,
+);
