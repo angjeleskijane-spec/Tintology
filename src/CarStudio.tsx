@@ -151,18 +151,24 @@ function paintSurfaceMaterial(original: SketchfabMaterial, color: string, finish
   return updated;
 }
 
-// Chrome delete: recolor chrome black AND strip the original chrome texture so
-// the result is truly matte black, not black tinted over chrome.
-function chromeDeleteMaterial(original: SketchfabMaterial) {
+// Recolor a material a pure color AND strip the original texture.
+function solidMaterial(original: SketchfabMaterial, color: string, roughness = 0.5, metalness = 0.0) {
   const updated = JSON.parse(JSON.stringify(original)) as SketchfabMaterial;
   updated.channels = updated.channels || {};
   const key = materialColorChannel(updated);
   const old = { ...(updated.channels[key] || {}) } as Record<string, unknown>;
   delete old.texture; delete old.textureUid; delete old.texture_url; delete old.textureUrl;
-  updated.channels[key] = { ...old, enable: true, color: [0, 0, 0] };
-  updated.channels.RoughnessPBR = { ...(updated.channels.RoughnessPBR || {}), enable: true, factor: 0.5 };
-  updated.channels.MetalnessPBR = { ...(updated.channels.MetalnessPBR || {}), enable: true, factor: 0.0 };
+  const target = rgb(color);
+  updated.channels[key] = { ...old, enable: true, color: target.slice(0, 3).map((v: number) => Math.max(0, Math.min(1, v))) };
+  updated.channels.RoughnessPBR = { ...(updated.channels.RoughnessPBR || {}), enable: true, factor: roughness };
+  updated.channels.MetalnessPBR = { ...(updated.channels.MetalnessPBR || {}), enable: true, factor: metalness };
   return updated;
+}
+
+// Chrome delete: recolor chrome black AND strip the original chrome texture so
+// the result is truly matte black, not black tinted over chrome.
+function chromeDeleteMaterial(original: SketchfabMaterial) {
+  return solidMaterial(original, '#000000', 0.5, 0.0);
 }
 
 function rgb(hex: string): number[] {
@@ -327,6 +333,24 @@ const MODEL_BODY_MATERIAL_IDS: Record<string, number[]> = {
   'mercedes-a45s-amg-4matic-2020': [9, 6],
 };
 
+// Per-model brake-disc materials that can be recolored. Only used when a model
+// exposes brake discs as their own material. Confirmed from live Sketchfab
+// getMaterialList for Porsche 911 GT3 RS 2019 (SQUIR3D): id 14 `brakes3`.
+// porsche-911-930 has no separate brake-disc material.
+const MODEL_BRAKE_MATERIAL_IDS: Record<string, number[]> = {
+  'porsche-911-gt3-rs-2019': [14],
+};
+
+// Small palette for brake-disc recoloring.
+const BRAKE_COLORS = [
+  { label: 'Црвено', color: '#c51c2c' },
+  { label: 'Црно', color: '#0b0d14' },
+  { label: 'Сребрено', color: '#c7ccd1' },
+  { label: 'Златно', color: '#c9a227' },
+  { label: 'Сино', color: '#1457a6' },
+  { label: 'Бело', color: '#f2f3f4' },
+];
+
 // Per-model chrome materials that can be targeted for chrome delete. Only used
 // when a model exposes chrome as its own material. Confirmed from live Sketchfab
 // getMaterialList for Porsche 911 (930) Turbo (Lionsharp, CC BY): id 8 `930_chromes`.
@@ -461,6 +485,7 @@ export default function CarStudio({ content, onBook }: Props) {
   const applyWrapVariant = (id: string) => { const product = WRAP_PRODUCTS.find((p) => p.id === id); setSelectedWrapId(id); const f = (product?.finish || '').toLowerCase(); setWrapFinish(f.includes('satin') ? 'satin' : f.includes('matte') ? 'matte' : f.includes('metallic') ? 'metallic' : f.includes('texture') || f.includes('carbon') ? 'texture' : f.includes('flip') || f.includes('chameleon') ? 'colorflip' : 'gloss'); };
   const [wrapFinish, setWrapFinish] = useState('gloss');
   const [chromeDelete, setChromeDelete] = useState(false);
+  const [brakeColor, setBrakeColor] = useState('');
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const studioLayoutRef = useRef<HTMLDivElement | null>(null);
   const [isStudioFullscreen, setIsStudioFullscreen] = useState(false);
@@ -568,6 +593,12 @@ export default function CarStudio({ content, onBook }: Props) {
     return uniqueById(materials.filter((material) => ids.has(material.stateSetID) && !isGlassLikeName(material.name || '')));
   }, [materials, selectedModelId]);
 
+  const getBrakeTargets = useCallback(() => {
+    const ids = new Set(MODEL_BRAKE_MATERIAL_IDS[selectedModelId] || []);
+    if (ids.size === 0) return [];
+    return uniqueById(materials.filter((material) => ids.has(material.stateSetID) && !isGlassLikeName(material.name || '')));
+  }, [materials, selectedModelId]);
+
   useEffect(() => {
     const api = apiRef.current;
     if (!api || viewerStatus !== 'ready') return;
@@ -607,10 +638,17 @@ export default function CarStudio({ content, onBook }: Props) {
           await applyMaterial(chromeDeleteMaterial(original));
         }
       }
+      // Brake-disc recolor: only dedicated brake materials; texture stripped.
+      if (brakeColor) {
+        for (const original of getBrakeTargets()) {
+          if (cancelled || runId !== materialUpdateRunRef.current) return;
+          await applyMaterial(solidMaterial(original, brakeColor, 0.45, 0.3));
+        }
+      }
     };
     void applyBothServices();
     return () => { cancelled = true; };
-  }, [viewerStatus, effectiveGlassVlt, wrapColor, wrapFinish, chromeDelete, selectedModelId, getGlassTargets, getBodyTargets, getChromeTargets]);
+  }, [viewerStatus, effectiveGlassVlt, wrapColor, wrapFinish, chromeDelete, brakeColor, selectedModelId, getGlassTargets, getBodyTargets, getChromeTargets, getBrakeTargets]);
 
   const saveVehicleScreenshot = useCallback(() => {
     const api = apiRef.current;
@@ -779,6 +817,15 @@ export default function CarStudio({ content, onBook }: Props) {
                   <input type="checkbox" checked={chromeDelete} onChange={(e) => { setService('wrap'); setChromeDelete(e.target.checked); }} className="h-4 w-4 accent-accent" />
                   <span>Chrome delete — хромот зрнесто црно</span>
                 </label>
+              )}
+              {getBrakeTargets().length > 0 && (
+                <div className="mt-3 rounded-[10px] border border-line bg-ink-950 p-3">
+                  <label className="mb-2 block text-sm text-fg">Боја на сепата за кочниците</label>
+                  <select value={brakeColor} onChange={(e) => { setService('wrap'); setBrakeColor(e.target.value); }} className={selectClass}>
+                    <option value="">Оригинално</option>
+                    {BRAKE_COLORS.map((c) => <option key={c.color} value={c.color}>{c.label}</option>)}
+                  </select>
+                </div>
               )}
             </div>
 
