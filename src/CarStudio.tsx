@@ -285,6 +285,13 @@ function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt'
   });
 }
 
+// Chameleon film for the front windshield. It keeps the glass transparent
+// (the original opacity is preserved) and only adds a shifting colour sheen,
+// so it can be previewed without making the windshield opaque.
+function chameleonWindshieldMaterial(original: SketchfabMaterial) {
+  return setMaterialTint(original, '#6c7fe6', { blend: 0.6, roughness: 0.03, metalness: 0.32 });
+}
+
 const NON_GLASS_MATERIAL_NAME = /(sill|threshold|rocker|step|door.?step|door.?sill|trim|moulding|molding|seal|rubber|weatherstrip|frame|pillar|body|paint|bumper|fender|hood|bonnet|chassis|underbody|interior)/i;
 
 // Confirmed from the user's live Sketchfab diagnostics for Lionsharp Studios'
@@ -440,6 +447,10 @@ export default function CarStudio({ content, onBook }: Props) {
   useEffect(() => { try { window.localStorage.setItem('tintology-chrome-color', chromeColor); } catch {} }, [chromeColor]);
   useEffect(() => { try { window.localStorage.setItem('tintology-spoiler-color', spoilerColor); } catch {} }, [spoilerColor]);
   useEffect(() => { try { window.localStorage.setItem('tintology-wheel-color', wheelColor); } catch {} }, [wheelColor]);
+  const [windshieldChameleon, setWindshieldChameleon] = useState<boolean>(() => {
+    try { return window.localStorage.getItem('tintology-windshield-chameleon') === '1'; } catch { return false; }
+  });
+  useEffect(() => { try { window.localStorage.setItem('tintology-windshield-chameleon', windshieldChameleon ? '1' : '0'); } catch {} }, [windshieldChameleon]);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const studioLayoutRef = useRef<HTMLDivElement | null>(null);
   const [isStudioFullscreen, setIsStudioFullscreen] = useState(false);
@@ -530,6 +541,12 @@ export default function CarStudio({ content, onBook }: Props) {
     const manual = materials.filter((material) => savedIds.includes(material.stateSetID) && isSafeGlassCandidate(material) && !isFrontWindshieldCandidate(material));
     return uniqueById([...namedSideAndRear, ...genericFallback, ...manual]);
   }, [materialRoles, materials, manualGlassByModel, selectedModelId]);
+  const getWindshieldTargets = useCallback(() => {
+    // Only the front windshield. Side/rear glazing and anything not clearly
+    // the windshield are excluded so chameleon never affects tinted windows.
+    const named = materialRoles.windshield.filter((material) => isFrontWindshieldCandidate(material) && isSafeGlassCandidate(material));
+    return uniqueById(named);
+  }, [materialRoles.windshield]);
   const getBodyTargets = useCallback(() => {
     const confirmedGlassIds = new Set((MODEL_GLASS_MATERIAL_IDS[selectedModelId]?.all || []));
     return uniqueById([...materialRoles.body.filter(isSafeBodyCandidate), ...materials.filter((material) => manualBodyIds.includes(material.stateSetID) && !confirmedGlassIds.has(material.stateSetID) && isSafeBodyCandidate(material))]);
@@ -589,6 +606,14 @@ export default function CarStudio({ content, onBook }: Props) {
         });
         await applyMaterial(updated);
       }
+      // Optional chameleon film on the front windshield only. Standard window
+      // tint above still never touches the windshield.
+      if (windshieldChameleon) {
+        for (const original of getWindshieldTargets()) {
+          if (cancelled || runId !== materialUpdateRunRef.current) return;
+          await applyMaterial(chameleonWindshieldMaterial(original));
+        }
+      }
       const finish = WRAP_FINISHES.find((item) => item.id === wrapFinish) || WRAP_FINISHES[0];
       for (const original of getBodyTargets()) {
         if (cancelled || runId !== materialUpdateRunRef.current) return;
@@ -630,7 +655,7 @@ export default function CarStudio({ content, onBook }: Props) {
     };
     void applyBothServices();
     return () => { cancelled = true; };
-  }, [viewerStatus, effectiveGlassVlt, wrapColor, wrapFinish, mirrorColor, roofColor, chromeColor, spoilerColor, wheelColor, selectedModelId, getGlassTargets, getBodyTargets, getMirrorTargets, getRoofTargets, getChromeTargets, getSpoilerTargets, getWheelTargets]);
+  }, [viewerStatus, effectiveGlassVlt, wrapColor, wrapFinish, mirrorColor, roofColor, chromeColor, spoilerColor, wheelColor, windshieldChameleon, selectedModelId, getGlassTargets, getWindshieldTargets, getBodyTargets, getMirrorTargets, getRoofTargets, getChromeTargets, getSpoilerTargets, getWheelTargets]);
 
   const saveVehicleScreenshot = useCallback(() => {
     const api = apiRef.current;
@@ -666,10 +691,11 @@ export default function CarStudio({ content, onBook }: Props) {
   const chromeTargetCount = getChromeTargets().length;
   const spoilerTargetCount = getSpoilerTargets().length;
   const wheelTargetCount = getWheelTargets().length;
+  const windshieldTargetCount = getWindshieldTargets().length;
   const modelName = `${selectedModel.brand} ${selectedModel.model}`;
 
   const book = () => {
-    const tintPreference = `Затемнување стакла: ${effectiveGlassVlt}%. Предното ветробранско стакло не се затемнува.`;
+    const tintPreference = `Затемнување стакла: ${effectiveGlassVlt}%. Предното ветробранско стакло не се затемнува.${windshieldChameleon ? ' Предна шофершајбна: Chameleon фолија.' : ''}`;
     const mirrorLabel = mirrorColor ? (WRAP_COLORS.find((c) => c.color === mirrorColor)?.label || mirrorColor) : 'како каросеријата';
     const roofLabel = roofColor ? (WRAP_COLORS.find((c) => c.color === roofColor)?.label || roofColor) : 'како каросеријата';
     const chromeLabel = chromeColor ? (chromeColor === '#000000' ? 'Chrome delete (црно)' : (WRAP_COLORS.find((c) => c.color === chromeColor)?.label || chromeColor)) : 'оригинално';
@@ -725,7 +751,7 @@ export default function CarStudio({ content, onBook }: Props) {
           <div className="space-y-3">
           <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
             <div className="mb-3 flex items-center gap-2"><Film className="h-4 w-4 text-blue-300"/><h3 className="text-xs font-extrabold tracking-wider text-white">TINT · ЗАТЕМНУВАЊЕ СТАКЛА</h3><span className="ml-auto text-[9px] font-bold text-emerald-300">СЕКОГАШ АКТИВНО</span></div>
-            <div><label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Затемнување стакла</label><div className="grid grid-cols-5 gap-2">{VLT_OPTIONS.map((value) => { const active = glassVlt === value; return <button key={value} type="button" onClick={() => setGlassVlt(value)} className={`rounded-lg border py-3 text-sm font-extrabold ${active ? 'border-blue-400 bg-blue-400 text-black' : 'border-[#303044] bg-[#181824] text-slate-300'}`}><span className="block">{value}%</span><span className={`mt-0.5 block text-[9px] font-semibold ${active ? 'text-black/70' : 'text-slate-500'}`}>фолија {value - BASE_GLASS_DARKNESS}%</span></button>; })}</div><p className="mt-2 text-[10px] text-slate-500">Стаклото без фолија е 18%. Прикажаниот процент е вкупно затемнување (стакло + фолија). Затемнувањето се применува само на страничните и задните стакла.</p></div>
+            <div><label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Затемнување стакла</label><div className="grid grid-cols-5 gap-2">{VLT_OPTIONS.map((value) => { const active = glassVlt === value; return <button key={value} type="button" onClick={() => setGlassVlt(value)} className={`rounded-lg border py-3 text-sm font-extrabold ${active ? 'border-blue-400 bg-blue-400 text-black' : 'border-[#303044] bg-[#181824] text-slate-300'}`}><span className="block">{value}%</span><span className={`mt-0.5 block text-[9px] font-semibold ${active ? 'text-black/70' : 'text-slate-500'}`}>фолија {value - BASE_GLASS_DARKNESS}%</span></button>; })}</div><p className="mt-2 text-[10px] text-slate-500">Стаклото без фолија е 18%. Прикажаниот процент е вкупно затемнување (стакло + фолија). Затемнувањето се применува само на страничните и задните стакла.</p><div className="mt-3 rounded-xl border border-fuchsia-500/30 bg-[#181824] p-3"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold text-white">Предна шофершајбна — Chameleon</p><p className="text-[10px] text-slate-500">Опционална chameleon фолија само за предното стакло.</p></div><div className="flex items-center gap-2"><span className="h-8 w-8 shrink-0 rounded-md border border-white/20" style={{ background: '#6c7fe6' }} /><button type="button" onClick={() => setWindshieldChameleon((v) => !v)} aria-pressed={windshieldChameleon} className={`rounded-lg border px-3 py-2 text-xs font-extrabold ${windshieldChameleon ? 'border-fuchsia-400 bg-fuchsia-500 text-black' : 'border-[#303044] bg-[#181824] text-slate-300'}`}>{windshieldChameleon ? 'Вклучено' : 'Исклучено'}</button></div></div><p className="mt-1 text-[10px] text-slate-500">{windshieldTargetCount > 0 ? `Пронајден ${windshieldTargetCount} дел за шофершајбна` : 'Овој модел нема одделен материјал за предна шофершајбна'}</p></div></div>
           </div>
 
           <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
