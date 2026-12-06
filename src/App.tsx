@@ -769,19 +769,6 @@ export default function App() {
               </button>
             </div>
             <div className="overflow-y-auto p-4 sm:p-6">
-              <div className="grid gap-4 sm:grid-cols-2">
-                {([...siteContent.tintPriceList].sort((a, b) => a.order - b.order)).map((item) => (
-                  <article key={item.id} className="flex flex-col rounded-xl border border-line bg-ink-850 p-5">
-                    <div className={ui.eyebrow}>{item.group}</div>
-                    <h3 className="mt-2 text-base font-medium text-fg">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-fg-2">{item.description}</p>
-                    <div className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-3">
-                      <span className="text-xs text-fg-3">{item.warranty !== '—' ? item.warranty : 'Услуга'}</span>
-                      <strong className="whitespace-nowrap font-mono text-xl font-medium text-fg">{item.price.toLocaleString('mk-MK')} ден</strong>
-                    </div>
-                  </article>
-                ))}
-              </div>
               {/* Car-window film price matrix (spreadsheet): Standard + Nanoceramic per vehicle. */}
               <div className="mt-6">
                 <h3 className="mb-2 text-sm font-medium text-fg">{tr('Ценовник на фолии за автомобилски стакла', 'Çmimorja e filmave për xhamat e automjetit', 'Car-window film price list')}</h3>
