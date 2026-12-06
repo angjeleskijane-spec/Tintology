@@ -110,6 +110,17 @@ function colorLabel(color: string) {
   return (BASIC_COLORS.find((c) => c.color === color) || WRAP_COLORS.find((c) => c.color === color))?.label || color;
 }
 
+// Only restore part colours that still exist in the short palette. Older
+// sessions may hold a colour from the full wrap catalogue; keeping it would
+// show a swatch that does not match the select, which looked like the controls
+// were mixed up.
+function readPartColor(key: string) {
+  try {
+    const value = window.localStorage.getItem(key) || '';
+    return BASIC_COLORS.some((c) => c.color === value) ? value : '';
+  } catch { return ''; }
+}
+
 type SketchfabMaterial = { name: string; stateSetID: number; channels: Record<string, any>; [key: string]: any };
 type SketchfabApi = {
   start: () => void;
@@ -787,70 +798,75 @@ export default function CarStudio({ content, onBook }: Props) {
             <div className="space-y-3"><label className="block text-xs font-bold uppercase tracking-wider text-slate-400">2. Избери производител</label><select value={wrapBrand} onFocus={() => setService('wrap')} onChange={(e) => { setService('wrap'); const nextBrand=e.target.value; setWrapBrand(nextBrand); const first=WRAP_PRODUCTS.find((p)=>p.brand===nextBrand); if(first) applyWrapVariant(first.id); }} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-3 text-sm text-white">{wrapBrands.map((brand)=><option key={brand} value={brand}>{brand} ({WRAP_PRODUCTS.filter((p)=>p.brand===brand).length})</option>)}</select><label className="block text-xs font-bold uppercase tracking-wider text-slate-400">3. Избери точна варијанта</label><select value={selectedWrapId} onFocus={() => setService('wrap')} onChange={(e)=>{setService('wrap');applyWrapVariant(e.target.value)}} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-3 text-sm text-white">{brandWraps.map((p)=><option key={p.id} value={p.id}>{p.name}{p.code ? ` · ${p.code}` : ''} · {p.finish || 'Финиш'}</option>)}</select><div className="flex items-center gap-3 rounded-xl border border-[#303044] bg-[#181824] p-3"><span className="h-12 w-12 shrink-0 rounded-lg border border-white/20" style={{background:wrapColor}}/><div className="min-w-0"><p className="text-sm font-bold text-white">{selectedWrap?.name}</p><p className="text-xs text-slate-400">{selectedWrap?.brand} · {selectedWrap?.series} · {selectedWrap?.finish}</p><p className="text-[10px] text-slate-500">Визуелна симулација на нијансата</p></div></div></div>
             <div><label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">4. Завршна обработка</label><select value={wrapFinish} onFocus={() => setService('wrap')} onChange={(e) => {setService('wrap');setWrapFinish(e.target.value)}} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-3 text-sm text-white">{WRAP_FINISHES.map((finish) => <option key={finish.id} value={finish.id}>{finish.label}</option>)}</select></div>
             <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
-              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">5. Ретровизори и кров — различни од каросеријата</p>
-              <div className="space-y-3">
-                <div>
-                  <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Ретровизори (огледала)</label>
-                  <div className="flex items-center gap-2">
-                    <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: mirrorColor || wrapColor }} />
-                    <select value={mirrorColor} disabled={mirrorTargetCount === 0} onChange={(e) => setMirrorColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
-                      <option value="">Иста како каросеријата</option>
-                      {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
-                    </select>
-                  </div>
-                  <p className="mt-1 text-[10px] text-slate-500">{mirrorTargetCount > 0 ? `Пронајдени ${mirrorTargetCount} дел(ови) за ретровизори` : 'Моделот ги спојува ретровизорите со каросеријата — нема одделна боја'}</p>
-                </div>
-                <div>
-                  <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Кров</label>
-                  <div className="flex items-center gap-2">
-                    <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: roofColor || wrapColor }} />
-                    <select value={roofColor} disabled={roofTargetCount === 0} onChange={(e) => setRoofColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
-                      <option value="">Иста како каросеријата</option>
-                      {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
-                    </select>
-                  </div>
-                  <p className="mt-1 text-[10px] text-slate-500">{roofTargetCount > 0 ? `Пронајдени ${roofTargetCount} дел(ови) за кров` : 'Моделот го спојува кровот со каросеријата — нема одделна боја'}</p>
-                </div>
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">5. Ретровизори</p>
+                <span className={`text-[9px] font-bold ${mirrorTargetCount > 0 ? 'text-emerald-300' : 'text-slate-500'}`}>{mirrorTargetCount > 0 ? 'АКТИВНО' : 'НЕМА ДЕЛ'}</span>
               </div>
+              <div className="flex items-center gap-2">
+                <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: (mirrorTargetCount > 0 && mirrorColor) || wrapColor }} />
+                <select value={mirrorTargetCount > 0 ? mirrorColor : ''} disabled={mirrorTargetCount === 0} onChange={(e) => setMirrorColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
+                  <option value="">Иста како каросеријата</option>
+                  {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                </select>
+              </div>
+              <p className="mt-1 text-[10px] text-slate-500">{mirrorTargetCount > 0 ? `Пронајдени ${mirrorTargetCount} дел(ови) за ретровизори` : 'Моделот ги спојува ретровизорите со каросеријата — нема одделна боја'}</p>
             </div>
             <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
-              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">6. Хром, спојлер и фелги</p>
-              <div className="space-y-3">
-                <div>
-                  <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Хром (Chrome delete)</label>
-                  <div className="flex items-center gap-2">
-                    <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: chromeColor || '#8b929a' }} />
-                    <select value={chromeColor} disabled={chromeTargetCount === 0} onChange={(e) => setChromeColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
-                      <option value="">Оригинално (хром)</option>
-                      <option value="#000000">Chrome delete — црно</option>
-                      {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
-                    </select>
-                  </div>
-                  <p className="mt-1 text-[10px] text-slate-500">{chromeTargetCount > 0 ? `Пронајдени ${chromeTargetCount} дел(ови) за хром` : 'Моделот го спојува хромот со каросеријата — нема одделна боја'}</p>
-                </div>
-                <div>
-                  <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Мал спојлер на кров</label>
-                  <div className="flex items-center gap-2">
-                    <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: spoilerColor || wrapColor }} />
-                    <select value={spoilerColor} disabled={spoilerTargetCount === 0} onChange={(e) => setSpoilerColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
-                      <option value="">Иста како каросеријата</option>
-                      {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
-                    </select>
-                  </div>
-                  <p className="mt-1 text-[10px] text-slate-500">{spoilerTargetCount > 0 ? `Пронајдени ${spoilerTargetCount} дел(ови) за спојлер` : 'Моделот го спојува спојлерот со каросеријата — нема одделна боја'}</p>
-                </div>
-                <div>
-                  <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Фелги (бандажи)</label>
-                  <div className="flex items-center gap-2">
-                    <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: wheelColor || '#8b929a' }} />
-                    <select value={wheelColor} disabled={wheelTargetCount === 0} onChange={(e) => setWheelColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
-                      <option value="">Оригинално</option>
-                      {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
-                    </select>
-                  </div>
-                  <p className="mt-1 text-[10px] text-slate-500">{wheelTargetCount > 0 ? `Пронајдени ${wheelTargetCount} дел(ови) за фелги` : 'Моделот ги спојува фелгите со каросеријата — нема одделна боја'}</p>
-                </div>
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">6. Кров</p>
+                <span className={`text-[9px] font-bold ${roofTargetCount > 0 ? 'text-emerald-300' : 'text-slate-500'}`}>{roofTargetCount > 0 ? 'АКТИВНО' : 'НЕМА ДЕЛ'}</span>
               </div>
+              <div className="flex items-center gap-2">
+                <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: (roofTargetCount > 0 && roofColor) || wrapColor }} />
+                <select value={roofTargetCount > 0 ? roofColor : ''} disabled={roofTargetCount === 0} onChange={(e) => setRoofColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
+                  <option value="">Иста како каросеријата</option>
+                  {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                </select>
+              </div>
+              <p className="mt-1 text-[10px] text-slate-500">{roofTargetCount > 0 ? `Пронајдени ${roofTargetCount} дел(ови) за кров` : 'Моделот го спојува кровот со каросеријата — нема одделна боја'}</p>
+            </div>
+            <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">7. Хром (Chrome delete)</p>
+                <span className={`text-[9px] font-bold ${chromeTargetCount > 0 ? 'text-emerald-300' : 'text-slate-500'}`}>{chromeTargetCount > 0 ? 'АКТИВНО' : 'НЕМА ДЕЛ'}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: (chromeTargetCount > 0 && chromeColor) || '#8b929a' }} />
+                <select value={chromeTargetCount > 0 ? chromeColor : ''} disabled={chromeTargetCount === 0} onChange={(e) => setChromeColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
+                  <option value="">Оригинално (хром)</option>
+                  <option value="#000000">Chrome delete — црно</option>
+                  {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                </select>
+              </div>
+              <p className="mt-1 text-[10px] text-slate-500">{chromeTargetCount > 0 ? `Пронајдени ${chromeTargetCount} дел(ови) за хром` : 'Моделот го спојува хромот со каросеријата — нема одделна боја'}</p>
+            </div>
+            <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">8. Мал спојлер на кров</p>
+                <span className={`text-[9px] font-bold ${spoilerTargetCount > 0 ? 'text-emerald-300' : 'text-slate-500'}`}>{spoilerTargetCount > 0 ? 'АКТИВНО' : 'НЕМА ДЕЛ'}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: (spoilerTargetCount > 0 && spoilerColor) || wrapColor }} />
+                <select value={spoilerTargetCount > 0 ? spoilerColor : ''} disabled={spoilerTargetCount === 0} onChange={(e) => setSpoilerColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
+                  <option value="">Иста како каросеријата</option>
+                  {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                </select>
+              </div>
+              <p className="mt-1 text-[10px] text-slate-500">{spoilerTargetCount > 0 ? `Пронајдени ${spoilerTargetCount} дел(ови) за спојлер` : 'Моделот го спојува спојлерот со каросеријата — нема одделна боја'}</p>
+            </div>
+            <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">9. Фелги</p>
+                <span className={`text-[9px] font-bold ${wheelTargetCount > 0 ? 'text-emerald-300' : 'text-slate-500'}`}>{wheelTargetCount > 0 ? 'АКТИВНО' : 'НЕМА ДЕЛ'}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: (wheelTargetCount > 0 && wheelColor) || '#8b929a' }} />
+                <select value={wheelTargetCount > 0 ? wheelColor : ''} disabled={wheelTargetCount === 0} onChange={(e) => setWheelColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
+                  <option value="">Оригинално</option>
+                  {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                </select>
+              </div>
+              <p className="mt-1 text-[10px] text-slate-500">{wheelTargetCount > 0 ? `Пронајдени ${wheelTargetCount} дел(ови) за фелги` : 'Моделот ги спојува фелгите со каросеријата — нема одделна боја'}</p>
             </div>
             <div className="rounded-lg border border-[#303044] bg-[#181824] p-3 text-sm text-slate-200">Опфат: каросерија · ретровизори · кров · хром · спојлер · фелги</div>
           </div>
