@@ -52,6 +52,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'lamborghini-urus-performante-2023', brand: 'Lamborghini', model: 'Urus Performante (2023)', category: 'suv', uid: '23dd7730fc244eba997cf60afa70177e', author: 'Outlaw_Games', license: 'CC BY-NC', source: 'https://sketchfab.com/3d-models/2023-lamborghini-urus-performante-23dd7730fc244eba997cf60afa70177e' },
   { id: 'porsche-911-gt3-rs-2019', brand: 'Porsche', model: '911 GT3 RS (2019)', category: 'coupe', uid: '3081d37254f840a491cbacffae952b04', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/porsche-911-gt3-rs-2019-3081d37254f840a491cbacffae952b04' },
   { id: 'mercedes-a45-amg-2018', brand: 'Mercedes-Benz', model: 'A45 AMG (2018)', category: 'hatchback', uid: '9482f251f9c34a6e91d7777db5934cfc', author: 'Lexyc16', license: 'CC BY-NC', source: 'https://sketchfab.com/3d-models/mercedes-benz-a45-amg-2018-9482f251f9c34a6e91d7777db5934cfc' },
+  { id: 'mercedes-a45s-amg-4matic-2020', brand: 'Mercedes-Benz', model: 'A45 S AMG 4Matic (2020)', category: 'hatchback', uid: 'e8b8c7a1f083407b9eb5772bc61dcac1', author: 'ddiaz-design', license: 'CC BY-NC-SA', source: 'https://sketchfab.com/3d-models/2020-mercedes-benz-a45-s-amg-4matic-e8b8c7a1f083407b9eb5772bc61dcac1' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -60,7 +61,8 @@ const APPROVED_CAR_MODEL_ORDER = [
   'audi-a4', 'porsche-911-930', 'lamborghini-huracan', 'mercedes-g63-2025',
   'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'fiat-tipo-2021', 'citroen-c3-2020',
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'audi-s3-2007',
-  'bmw-x6-m-2016', 'bmw-m5-e60-2009', 'lamborghini-urus-performante-2023', 'porsche-911-gt3-rs-2019'
+  'bmw-x6-m-2016', 'bmw-m5-e60-2009', 'lamborghini-urus-performante-2023', 'porsche-911-gt3-rs-2019',
+  'mercedes-a45s-amg-4matic-2020'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
