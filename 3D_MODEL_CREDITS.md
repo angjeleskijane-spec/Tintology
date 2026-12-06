@@ -35,4 +35,3 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **BMW M3 E46** — model by [Lexyc16](https://sketchfab.com/3d-models/bmw-m3-e46-a067132c75f5456daa4f60c4001337d7) — **CC Attribution-NonCommercial (BY-NC 4.0)** (No commercial use).
 - **2023 Lamborghini Urus Performante** — model by [Outlaw_Games](https://sketchfab.com/3d-models/2023-lamborghini-urus-performante-23dd7730fc244eba997cf60afa70177e) — **CC Attribution-NonCommercial (BY-NC 4.0)** (No commercial use).
 - **Porsche 911 GT3 RS 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/porsche-911-gt3-rs-2019-3081d37254f840a491cbacffae952b04) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
-- **Mercedes-Benz A45 AMG 2018** — model by [Lexyc16](https://sketchfab.com/3d-models/mercedes-benz-a45-amg-2018-9482f251f9c34a6e91d7777db5934cfc) — **CC Attribution-NonCommercial (BY-NC 4.0)** (No commercial use).

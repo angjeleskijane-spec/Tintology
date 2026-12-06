@@ -60,8 +60,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'audi-a4', 'porsche-911-930', 'lamborghini-huracan', 'mercedes-g63-2025',
   'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'fiat-tipo-2021', 'citroen-c3-2020',
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'audi-s3-2007',
-  'bmw-x6-m-2016', 'bmw-m5-e60-2009', 'lamborghini-urus-performante-2023', 'porsche-911-gt3-rs-2019',
-  'mercedes-a45-amg-2018'
+  'bmw-x6-m-2016', 'bmw-m5-e60-2009', 'lamborghini-urus-performante-2023', 'porsche-911-gt3-rs-2019'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
