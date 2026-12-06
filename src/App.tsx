@@ -782,6 +782,36 @@ export default function App() {
                   </article>
                 ))}
               </div>
+              {/* Car-window film price matrix (spreadsheet): Standard + Nanoceramic per vehicle. */}
+              <div className="mt-6">
+                <h3 className="mb-2 text-sm font-medium text-fg">{tr('Ценовник на фолии за автомобилски стакла', 'Çmimorja e filmave për xhamat e automjetit', 'Car-window film price list')}</h3>
+                <div className="overflow-x-auto rounded-xl border border-line">
+                  <table className="w-full min-w-[560px] text-sm">
+                    <thead className="bg-ink-850 text-fg-3">
+                      <tr>
+                        <th className="px-3 py-2 text-left font-medium">{tr('Област', 'Zona', 'Area')}</th>
+                        <th className="px-3 py-2 text-left font-medium">{tr('Пакет', 'Paketa', 'Package')}</th>
+                        {VEHICLE_OPTIONS.map((v) => <th key={v.id} className="px-3 py-2 text-right font-medium">{v.name}</th>)}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(['all', 'rear', 'front', 'tif'] as const).map((area) => (
+                        <React.Fragment key={area}>
+                          <tr className="border-t border-line">
+                            <td rowSpan={2} className="px-3 py-2 align-top font-medium text-fg">{({ all: tr('Сите стакла (освен предно ветробранско)', 'Të gjitha xhamat (përveç parašoferništa)', 'All glass (except front windshield)'), rear: tr('Заден дел', 'Mbrapa', 'Rear'), front: tr('Преден дел (возач / совозач)', 'Pjesa e përparme (shofer / pasagjer)', 'Front (driver / passenger)'), tif: tr('TIF – заден дел', 'TIF – mbrapa', 'TIF – rear') } as const)[area]}</td>
+                            <td className="px-3 py-2 text-fg-2">Standard · 3 {tr('год.', 'vjet', 'yrs')}</td>
+                            {VEHICLE_OPTIONS.map((v) => <td key={v.id} className="whitespace-nowrap px-3 py-2 text-right font-mono text-fg">{siteContent.prices[area].standard[v.priceIndex].toLocaleString('mk-MK')} {tr('ден', 'den', 'MKD')}</td>)}
+                          </tr>
+                          <tr className="border-t border-line">
+                            <td className="px-3 py-2 text-fg-2">Nanoceramic · 6 {tr('год.', 'vjet', 'yrs')}</td>
+                            {VEHICLE_OPTIONS.map((v) => <td key={v.id} className="whitespace-nowrap px-3 py-2 text-right font-mono text-fg">{siteContent.prices[area].lux[v.priceIndex].toLocaleString('mk-MK')} {tr('ден', 'den', 'MKD')}</td>)}
+                          </tr>
+                        </React.Fragment>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           </div>
         </div>
