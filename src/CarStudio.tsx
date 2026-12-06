@@ -93,6 +93,23 @@ const WRAP_COLORS = [
   { label: 'Chameleon Purple', color: '#6653a8' },
 ];
 
+// Short palette for the smaller part pickers (mirrors, roof, chrome, spoiler,
+// wheels). The full wrap catalogue stays on the body selector only, because a
+// few basic colours are enough for trim parts and keep the panel compact.
+const BASIC_COLORS = [
+  { label: 'Црна', color: '#000000' },
+  { label: 'Бела', color: '#f2f3f4' },
+  { label: 'Сива', color: '#4a4e54' },
+  { label: 'Сребрена', color: '#aeb4bb' },
+  { label: 'Црвена', color: '#c51c2c' },
+  { label: 'Сина', color: '#1457a6' },
+  { label: 'Карбон', color: '#202329' },
+];
+
+function colorLabel(color: string) {
+  return (BASIC_COLORS.find((c) => c.color === color) || WRAP_COLORS.find((c) => c.color === color))?.label || color;
+}
+
 type SketchfabMaterial = { name: string; stateSetID: number; channels: Record<string, any>; [key: string]: any };
 type SketchfabApi = {
   start: () => void;
@@ -338,7 +355,8 @@ function isRoofCandidate(material: SketchfabMaterial) {
 // "chrome delete" (usually satin/gloss black) without touching glass or lights.
 function isChromeCandidate(material: SketchfabMaterial) {
   const name = material.name || '';
-  if (!/(^|[^a-z])(chrome|chrom|chromium|trim|moulding|molding|badge|emblem|grille|grill|surround|adorno|zierleiste)([^a-z]|$)/i.test(name)) return false;
+  if (!/(^|[^a-z])(chrome|chrom|chromium|trim|moulding|molding|badge|emblem|grille|grill|surround|adorno|zierleiste|black.?optic)([^a-z]|$)/i.test(name)
+    && !/details[._-]?ext|window.?trim|belt.?moulding|belt.?molding/i.test(name)) return false;
   if (/glass|lens|tire|tyre|rubber|wheel|rim|interior|seat|dashboard|steering|mirror.?glass|light|headlight|taillight/i.test(name)) return false;
   return true;
 }
@@ -347,7 +365,8 @@ function isChromeCandidate(material: SketchfabMaterial) {
 // spoiler material can keep its own color on the roof.
 function isSpoilerCandidate(material: SketchfabMaterial) {
   const name = material.name || '';
-  if (!/(^|[^a-z])(spoiler|spojler|lip|wing|flap|ducktail|schwert|aleron|alettone)([^a-z]|$)/i.test(name)) return false;
+  if (!/(^|[^a-z])(spoiler|spojler|lip|wing|flap|ducktail|schwert|aleron|alettone)([^a-z]|$)/i.test(name)
+    && !/roof.?wing|rear.?wing|tailgate.?spoiler|carbon.?lip/i.test(name)) return false;
   if (/glass|light|brake|reverse|third.?stop|window|mirror|wheel|tire|tyre|door|bumper/i.test(name)) return false;
   return true;
 }
@@ -541,12 +560,20 @@ export default function CarStudio({ content, onBook }: Props) {
     const manual = materials.filter((material) => savedIds.includes(material.stateSetID) && isSafeGlassCandidate(material) && !isFrontWindshieldCandidate(material));
     return uniqueById([...namedSideAndRear, ...genericFallback, ...manual]);
   }, [materialRoles, materials, manualGlassByModel, selectedModelId]);
-  const getWindshieldTargets = useCallback(() => {
+  const getDedicatedWindshieldTargets = useCallback(() => {
     // Only the front windshield. Side/rear glazing and anything not clearly
     // the windshield are excluded so chameleon never affects tinted windows.
     const named = materialRoles.windshield.filter((material) => isFrontWindshieldCandidate(material) && isSafeGlassCandidate(material));
     return uniqueById(named);
   }, [materialRoles.windshield]);
+  const getWindshieldTargets = useCallback(() => {
+    // Many Sketchfab models expose one shared glazing material for every
+    // window. Then the windshield cannot be isolated by material, so the
+    // chameleon preview falls back to the same glass targets as the tint.
+    // The UI states this clearly instead of showing a dead toggle.
+    const dedicated = getDedicatedWindshieldTargets();
+    return dedicated.length > 0 ? dedicated : getGlassTargets();
+  }, [getDedicatedWindshieldTargets, getGlassTargets]);
   const getBodyTargets = useCallback(() => {
     const confirmedGlassIds = new Set((MODEL_GLASS_MATERIAL_IDS[selectedModelId]?.all || []));
     return uniqueById([...materialRoles.body.filter(isSafeBodyCandidate), ...materials.filter((material) => manualBodyIds.includes(material.stateSetID) && !confirmedGlassIds.has(material.stateSetID) && isSafeBodyCandidate(material))]);
@@ -692,15 +719,16 @@ export default function CarStudio({ content, onBook }: Props) {
   const spoilerTargetCount = getSpoilerTargets().length;
   const wheelTargetCount = getWheelTargets().length;
   const windshieldTargetCount = getWindshieldTargets().length;
+  const windshieldDedicatedCount = getDedicatedWindshieldTargets().length;
   const modelName = `${selectedModel.brand} ${selectedModel.model}`;
 
   const book = () => {
     const tintPreference = `Затемнување стакла: ${effectiveGlassVlt}%. Предното ветробранско стакло не се затемнува.${windshieldChameleon ? ' Предна шофершајбна: Chameleon фолија.' : ''}`;
-    const mirrorLabel = mirrorColor ? (WRAP_COLORS.find((c) => c.color === mirrorColor)?.label || mirrorColor) : 'како каросеријата';
-    const roofLabel = roofColor ? (WRAP_COLORS.find((c) => c.color === roofColor)?.label || roofColor) : 'како каросеријата';
-    const chromeLabel = chromeColor ? (chromeColor === '#000000' ? 'Chrome delete (црно)' : (WRAP_COLORS.find((c) => c.color === chromeColor)?.label || chromeColor)) : 'оригинално';
-    const spoilerLabel = spoilerColor ? (WRAP_COLORS.find((c) => c.color === spoilerColor)?.label || spoilerColor) : 'како каросеријата';
-    const wheelLabel = wheelColor ? (WRAP_COLORS.find((c) => c.color === wheelColor)?.label || wheelColor) : 'оригинално';
+    const mirrorLabel = mirrorColor ? colorLabel(mirrorColor) : 'како каросеријата';
+    const roofLabel = roofColor ? colorLabel(roofColor) : 'како каросеријата';
+    const chromeLabel = chromeColor ? (chromeColor === '#000000' ? 'Chrome delete (црно)' : colorLabel(chromeColor)) : 'оригинално';
+    const spoilerLabel = spoilerColor ? colorLabel(spoilerColor) : 'како каросеријата';
+    const wheelLabel = wheelColor ? colorLabel(wheelColor) : 'оригинално';
     const wrapPreference = `${selectedWrap?.brand || ''} · ${selectedWrap?.name || wrapColor} · ${(WRAP_FINISHES.find((f) => f.id === wrapFinish) || WRAP_FINISHES[0]).label} · Ретровизори: ${mirrorLabel} · Кров: ${roofLabel} · Хром: ${chromeLabel} · Спојлер: ${spoilerLabel} · Фелги: ${wheelLabel}`;
     const serviceType = 'WINDOW TINT + CAR WRAP – заедничка 3D конфигурација';
     const preference = `${tintPreference} | Wrap: ${wrapPreference}`;
@@ -751,7 +779,7 @@ export default function CarStudio({ content, onBook }: Props) {
           <div className="space-y-3">
           <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
             <div className="mb-3 flex items-center gap-2"><Film className="h-4 w-4 text-blue-300"/><h3 className="text-xs font-extrabold tracking-wider text-white">TINT · ЗАТЕМНУВАЊЕ СТАКЛА</h3><span className="ml-auto text-[9px] font-bold text-emerald-300">СЕКОГАШ АКТИВНО</span></div>
-            <div><label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Затемнување стакла</label><div className="grid grid-cols-5 gap-2">{VLT_OPTIONS.map((value) => { const active = glassVlt === value; return <button key={value} type="button" onClick={() => setGlassVlt(value)} className={`rounded-lg border py-3 text-sm font-extrabold ${active ? 'border-blue-400 bg-blue-400 text-black' : 'border-[#303044] bg-[#181824] text-slate-300'}`}><span className="block">{value}%</span><span className={`mt-0.5 block text-[9px] font-semibold ${active ? 'text-black/70' : 'text-slate-500'}`}>фолија {value - BASE_GLASS_DARKNESS}%</span></button>; })}</div><p className="mt-2 text-[10px] text-slate-500">Стаклото без фолија е 18%. Прикажаниот процент е вкупно затемнување (стакло + фолија). Затемнувањето се применува само на страничните и задните стакла.</p><div className="mt-3 rounded-xl border border-fuchsia-500/30 bg-[#181824] p-3"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold text-white">Предна шофершајбна — Chameleon</p><p className="text-[10px] text-slate-500">Опционална chameleon фолија само за предното стакло.</p></div><div className="flex items-center gap-2"><span className="h-8 w-8 shrink-0 rounded-md border border-white/20" style={{ background: '#6c7fe6' }} /><button type="button" onClick={() => setWindshieldChameleon((v) => !v)} aria-pressed={windshieldChameleon} className={`rounded-lg border px-3 py-2 text-xs font-extrabold ${windshieldChameleon ? 'border-fuchsia-400 bg-fuchsia-500 text-black' : 'border-[#303044] bg-[#181824] text-slate-300'}`}>{windshieldChameleon ? 'Вклучено' : 'Исклучено'}</button></div></div><p className="mt-1 text-[10px] text-slate-500">{windshieldTargetCount > 0 ? `Пронајден ${windshieldTargetCount} дел за шофершајбна` : 'Овој модел нема одделен материјал за предна шофершајбна'}</p></div></div>
+            <div><label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Затемнување стакла</label><div className="grid grid-cols-5 gap-2">{VLT_OPTIONS.map((value) => { const active = glassVlt === value; return <button key={value} type="button" onClick={() => setGlassVlt(value)} className={`rounded-lg border py-3 text-sm font-extrabold ${active ? 'border-blue-400 bg-blue-400 text-black' : 'border-[#303044] bg-[#181824] text-slate-300'}`}><span className="block">{value}%</span><span className={`mt-0.5 block text-[9px] font-semibold ${active ? 'text-black/70' : 'text-slate-500'}`}>фолија {value - BASE_GLASS_DARKNESS}%</span></button>; })}</div><p className="mt-2 text-[10px] text-slate-500">Стаклото без фолија е 18%. Прикажаниот процент е вкупно затемнување (стакло + фолија). Затемнувањето се применува само на страничните и задните стакла.</p><div className="mt-3 rounded-xl border border-fuchsia-500/30 bg-[#181824] p-3"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold text-white">Предна шофершајбна — Chameleon</p><p className="text-[10px] text-slate-500">Опционална chameleon фолија само за предното стакло.</p></div><div className="flex items-center gap-2"><span className="h-8 w-8 shrink-0 rounded-md border border-white/20" style={{ background: '#6c7fe6' }} /><button type="button" onClick={() => setWindshieldChameleon((v) => !v)} aria-pressed={windshieldChameleon} className={`rounded-lg border px-3 py-2 text-xs font-extrabold ${windshieldChameleon ? 'border-fuchsia-400 bg-fuchsia-500 text-black' : 'border-[#303044] bg-[#181824] text-slate-300'}`}>{windshieldChameleon ? 'Вклучено' : 'Исклучено'}</button></div></div><p className="mt-1 text-[10px] text-slate-500">{windshieldDedicatedCount > 0 ? `Пронајден ${windshieldDedicatedCount} дел за предна шофершајбна` : windshieldTargetCount > 0 ? 'Моделот има заедничко стакло — ефектот се прикажува на сите стакла' : 'Овој модел нема стакло за приказ на ефектот'}</p></div></div>
           </div>
 
           <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
@@ -765,23 +793,23 @@ export default function CarStudio({ content, onBook }: Props) {
                   <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Ретровизори (огледала)</label>
                   <div className="flex items-center gap-2">
                     <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: mirrorColor || wrapColor }} />
-                    <select value={mirrorColor} onChange={(e) => setMirrorColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white">
+                    <select value={mirrorColor} disabled={mirrorTargetCount === 0} onChange={(e) => setMirrorColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
                       <option value="">Иста како каросеријата</option>
-                      {WRAP_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                      {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
                     </select>
                   </div>
-                  <p className="mt-1 text-[10px] text-slate-500">{mirrorTargetCount > 0 ? `Пронајдени ${mirrorTargetCount} дел(ови) за ретровизори` : 'Овој модел нема одделен материјал за ретровизори'}</p>
+                  <p className="mt-1 text-[10px] text-slate-500">{mirrorTargetCount > 0 ? `Пронајдени ${mirrorTargetCount} дел(ови) за ретровизори` : 'Моделот ги спојува ретровизорите со каросеријата — нема одделна боја'}</p>
                 </div>
                 <div>
                   <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Кров</label>
                   <div className="flex items-center gap-2">
                     <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: roofColor || wrapColor }} />
-                    <select value={roofColor} onChange={(e) => setRoofColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white">
+                    <select value={roofColor} disabled={roofTargetCount === 0} onChange={(e) => setRoofColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
                       <option value="">Иста како каросеријата</option>
-                      {WRAP_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                      {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
                     </select>
                   </div>
-                  <p className="mt-1 text-[10px] text-slate-500">{roofTargetCount > 0 ? `Пронајдени ${roofTargetCount} дел(ови) за кров` : 'Овој модел нема одделен материјал за кров'}</p>
+                  <p className="mt-1 text-[10px] text-slate-500">{roofTargetCount > 0 ? `Пронајдени ${roofTargetCount} дел(ови) за кров` : 'Моделот го спојува кровот со каросеријата — нема одделна боја'}</p>
                 </div>
               </div>
             </div>
@@ -792,35 +820,35 @@ export default function CarStudio({ content, onBook }: Props) {
                   <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Хром (Chrome delete)</label>
                   <div className="flex items-center gap-2">
                     <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: chromeColor || '#8b929a' }} />
-                    <select value={chromeColor} onChange={(e) => setChromeColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white">
+                    <select value={chromeColor} disabled={chromeTargetCount === 0} onChange={(e) => setChromeColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
                       <option value="">Оригинално (хром)</option>
                       <option value="#000000">Chrome delete — црно</option>
-                      {WRAP_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                      {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
                     </select>
                   </div>
-                  <p className="mt-1 text-[10px] text-slate-500">{chromeTargetCount > 0 ? `Пронајдени ${chromeTargetCount} дел(ови) за хром` : 'Овој модел нема одделен материјал за хром'}</p>
+                  <p className="mt-1 text-[10px] text-slate-500">{chromeTargetCount > 0 ? `Пронајдени ${chromeTargetCount} дел(ови) за хром` : 'Моделот го спојува хромот со каросеријата — нема одделна боја'}</p>
                 </div>
                 <div>
                   <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Мал спојлер на кров</label>
                   <div className="flex items-center gap-2">
                     <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: spoilerColor || wrapColor }} />
-                    <select value={spoilerColor} onChange={(e) => setSpoilerColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white">
+                    <select value={spoilerColor} disabled={spoilerTargetCount === 0} onChange={(e) => setSpoilerColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
                       <option value="">Иста како каросеријата</option>
-                      {WRAP_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                      {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
                     </select>
                   </div>
-                  <p className="mt-1 text-[10px] text-slate-500">{spoilerTargetCount > 0 ? `Пронајдени ${spoilerTargetCount} дел(ови) за спојлер` : 'Овој модел нема одделен материјал за спојлер'}</p>
+                  <p className="mt-1 text-[10px] text-slate-500">{spoilerTargetCount > 0 ? `Пронајдени ${spoilerTargetCount} дел(ови) за спојлер` : 'Моделот го спојува спојлерот со каросеријата — нема одделна боја'}</p>
                 </div>
                 <div>
                   <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Фелги (бандажи)</label>
                   <div className="flex items-center gap-2">
                     <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: wheelColor || '#8b929a' }} />
-                    <select value={wheelColor} onChange={(e) => setWheelColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white">
+                    <select value={wheelColor} disabled={wheelTargetCount === 0} onChange={(e) => setWheelColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
                       <option value="">Оригинално</option>
-                      {WRAP_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                      {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
                     </select>
                   </div>
-                  <p className="mt-1 text-[10px] text-slate-500">{wheelTargetCount > 0 ? `Пронајдени ${wheelTargetCount} дел(ови) за фелги` : 'Овој модел нема одделен материјал за фелги'}</p>
+                  <p className="mt-1 text-[10px] text-slate-500">{wheelTargetCount > 0 ? `Пронајдени ${wheelTargetCount} дел(ови) за фелги` : 'Моделот ги спојува фелгите со каросеријата — нема одделна боја'}</p>
                 </div>
               </div>
             </div>
