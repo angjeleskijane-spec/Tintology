@@ -454,26 +454,17 @@ export default function CarStudio({ content, onBook }: Props) {
   const applyWrapVariant = (id: string) => { const product = WRAP_PRODUCTS.find((p) => p.id === id); setSelectedWrapId(id); const f = (product?.finish || '').toLowerCase(); setWrapFinish(f.includes('satin') ? 'satin' : f.includes('matte') ? 'matte' : f.includes('metallic') ? 'metallic' : f.includes('texture') || f.includes('carbon') ? 'texture' : f.includes('flip') || f.includes('chameleon') ? 'colorflip' : 'gloss'); };
   const [wrapFinish, setWrapFinish] = useState('gloss');
   // Empty string means "same as body" — the body wrap color is reused.
-  const [mirrorColor, setMirrorColor] = useState<string>(() => {
-    try { return window.localStorage.getItem('tintology-mirror-color') || ''; } catch { return ''; }
-  });
-  const [roofColor, setRoofColor] = useState<string>(() => {
-    try { return window.localStorage.getItem('tintology-roof-color') || ''; } catch { return ''; }
-  });
+  const [mirrorColor, setMirrorColor] = useState<string>(() => readPartColor('tintology-mirror-color'));
+  const [roofColor, setRoofColor] = useState<string>(() => readPartColor('tintology-roof-color'));
   useEffect(() => { try { window.localStorage.setItem('tintology-mirror-color', mirrorColor); } catch {} }, [mirrorColor]);
   useEffect(() => { try { window.localStorage.setItem('tintology-roof-color', roofColor); } catch {} }, [roofColor]);
   // Chrome: empty = original chrome; '#000000' = chrome delete.
-  const [chromeColor, setChromeColor] = useState<string>(() => {
-    try { return window.localStorage.getItem('tintology-chrome-color') || ''; } catch { return ''; }
-  });
+  // Use readPartColor so stored full-palette colours are mapped to the short palette.
+  const [chromeColor, setChromeColor] = useState<string>(() => readPartColor('tintology-chrome-color'));
   // Roof spoiler: empty = same as body.
-  const [spoilerColor, setSpoilerColor] = useState<string>(() => {
-    try { return window.localStorage.getItem('tintology-spoiler-color') || ''; } catch { return ''; }
-  });
+  const [spoilerColor, setSpoilerColor] = useState<string>(() => readPartColor('tintology-spoiler-color'));
   // Wheels/rims: empty = original finish.
-  const [wheelColor, setWheelColor] = useState<string>(() => {
-    try { return window.localStorage.getItem('tintology-wheel-color') || ''; } catch { return ''; }
-  });
+  const [wheelColor, setWheelColor] = useState<string>(() => readPartColor('tintology-wheel-color'));
   useEffect(() => { try { window.localStorage.setItem('tintology-chrome-color', chromeColor); } catch {} }, [chromeColor]);
   useEffect(() => { try { window.localStorage.setItem('tintology-spoiler-color', spoilerColor); } catch {} }, [spoilerColor]);
   useEffect(() => { try { window.localStorage.setItem('tintology-wheel-color', wheelColor); } catch {} }, [wheelColor]);
