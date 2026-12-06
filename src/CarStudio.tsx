@@ -124,7 +124,7 @@ function loadSketchfabScript() {
   });
 }
 
-function isBlackWrapColor(hex: string) { return /^#0{6}$/i.test(hex); }
+// Body wrap is painted a pure target color (no original-color mixing).
 
 // Paint a painted body panel with a target color and finish. Shared by the
 // main body, mirror housings and the roof so every part blends consistently
@@ -135,8 +135,8 @@ function paintSurfaceMaterial(original: SketchfabMaterial, color: string, finish
   const key = materialColorChannel(updated);
   const old = updated.channels[key] || {};
   const target = rgb(color);
-  const base = Array.isArray(old.color) && old.color.length >= 3 ? old.color : [1, 1, 1];
-  updated.channels[key] = { ...old, enable: true, color: base.slice(0, 3).map((v: number, i: number) => Math.max(0, Math.min(1, isBlackWrapColor(color) ? target[i] : v * 0.08 + target[i] * 0.92))) };
+  // Paint the body a pure target color — do not mix in the original base color.
+  updated.channels[key] = { ...old, enable: true, color: target.slice(0, 3).map((v: number) => Math.max(0, Math.min(1, v))) };
   updated.channels.RoughnessPBR = { ...(updated.channels.RoughnessPBR || {}), enable: true, factor: finish.roughness };
   updated.channels.MetalnessPBR = { ...(updated.channels.MetalnessPBR || {}), enable: true, factor: finish.metalness };
   return updated;
