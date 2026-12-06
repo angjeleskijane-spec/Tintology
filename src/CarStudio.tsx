@@ -127,6 +127,22 @@ function loadSketchfabScript() {
 }
 
 function isBlackWrapColor(hex: string) { return /^#0{6}$/i.test(hex); }
+
+// Paint a painted body panel with a target color and finish. Shared by the
+// main body, mirror housings and the roof so every part blends consistently
+// with the existing wrap rendering.
+function paintSurfaceMaterial(original: SketchfabMaterial, color: string, finish: { roughness: number; metalness: number }) {
+  const updated = JSON.parse(JSON.stringify(original)) as SketchfabMaterial;
+  updated.channels = updated.channels || {};
+  const key = materialColorChannel(updated);
+  const old = updated.channels[key] || {};
+  const target = rgb(color);
+  const base = Array.isArray(old.color) && old.color.length >= 3 ? old.color : [1, 1, 1];
+  updated.channels[key] = { ...old, enable: true, color: base.slice(0, 3).map((v: number, i: number) => Math.max(0, Math.min(1, isBlackWrapColor(color) ? target[i] : v * 0.08 + target[i] * 0.92))) };
+  updated.channels.RoughnessPBR = { ...(updated.channels.RoughnessPBR || {}), enable: true, factor: finish.roughness };
+  updated.channels.MetalnessPBR = { ...(updated.channels.MetalnessPBR || {}), enable: true, factor: finish.metalness };
+  return updated;
+}
 function rgb(hex: string): number[] {
   const clean = hex.replace('#', '');
   return [0, 2, 4].map((i) => parseInt(clean.slice(i, i + 2), 16) / 255);
@@ -292,6 +308,25 @@ function isSafeGlassCandidate(material: SketchfabMaterial) {
 }
 function isFrontWindshieldCandidate(material: SketchfabMaterial) { return /windshield|windscreen|front.?glass|glass.?front|ws.?glass|parabrisas/i.test(material.name || '') && !/rear|back/i.test(material.name || ''); }
 
+// Mirror housings (retrovizori) are often their own painted part on a model.
+// Mirror glass/lenses are excluded so tinting color never bleeds into the glass.
+function isMirrorCandidate(material: SketchfabMaterial) {
+  const name = material.name || '';
+  if (!/(^|[^a-z])(mirror|retrovizor|retrovisor|spiegel|espejo|specchietto)([^a-z]|$)/i.test(name) && !/wing.?mirror|side.?mirror|rear.?view.?mirror/i.test(name)) return false;
+  if (/mirror.?glass|glass|reflect|lens|indicator|signal|light|window|screen/i.test(name)) return false;
+  return true;
+}
+
+// The roof skin can be a separate painted panel. Sunroof/moonroof glass,
+// interior headliner, rails and racks are excluded so only the painted roof
+// panel is recolored.
+function isRoofCandidate(material: SketchfabMaterial) {
+  const name = material.name || '';
+  if (!/(^|[^a-z])(roof|dach|krov|techo|tetto|toit)([^a-z]|$)/i.test(name) && !/top.?panel|roof.?panel|roof.?skin|targa/i.test(name)) return false;
+  if (/sun.?roof|moon.?roof|panoram|glass|window|screen|interior|ceiling|headliner|liner|rack|rail|antenna|light|mirror/i.test(name)) return false;
+  return true;
+}
+
 function classifyMaterials(materials: SketchfabMaterial[], _mode: ServiceMode) {
   // Classify glass and body independently of the selected configurator tab.
   // This lets the active window tint remain applied while the user previews Wrap.
@@ -305,7 +340,9 @@ function classifyMaterials(materials: SketchfabMaterial[], _mode: ServiceMode) {
     .filter((item, index, all) => all.findIndex((other) => other.stateSetID === item.stateSetID) === index);
   const bodyPattern = /car.?paint|body.?paint|paint|bodywork|body|exterior|shell|main.?color|kuzov|karoser|lak|fender|bonnet|hood|bumper|chassis.?paint|vehicle.?paint|outer.?body|mesh.?body|painted/i;
   const body = materials.filter((material) => bodyPattern.test(material.name || '') && isSafeBodyCandidate(material));
-  return { glass, windshield, frontSide, rearSide, rearWindshield, body, headlights: [] };
+  const mirror = materials.filter((material) => isMirrorCandidate(material));
+  const roof = materials.filter((material) => isRoofCandidate(material));
+  return { glass, windshield, frontSide, rearSide, rearWindshield, body, mirror, roof, headlights: [] };
 }
 
 interface BookingPayload { vehicleModel: string; serviceType: string; preference: string; note: string }
@@ -326,7 +363,7 @@ export default function CarStudio({ content, onBook }: Props) {
   const [manualMappingsLoaded, setManualMappingsLoaded] = useState(false);
   const manualBodyIds = manualBodyByModel[selectedModelId] || [];
   const manualGlassIds = manualGlassByModel[selectedModelId]?.combined || [];
-  const [materialRoles, setMaterialRoles] = useState<ReturnType<typeof classifyMaterials>>({ glass: [], windshield: [], frontSide: [], rearSide: [], rearWindshield: [], body: [], headlights: [] });
+  const [materialRoles, setMaterialRoles] = useState<ReturnType<typeof classifyMaterials>>({ glass: [], windshield: [], frontSide: [], rearSide: [], rearWindshield: [], body: [], mirror: [], roof: [], headlights: [] });
   const [glassVlt, setGlassVlt] = useState<number>(() => {
     try {
       const saved = Number(window.localStorage.getItem('tintology-glass-vlt'));
@@ -349,6 +386,15 @@ export default function CarStudio({ content, onBook }: Props) {
   const brandWraps = WRAP_PRODUCTS.filter((p) => p.brand === wrapBrand);
   const applyWrapVariant = (id: string) => { const product = WRAP_PRODUCTS.find((p) => p.id === id); setSelectedWrapId(id); const f = (product?.finish || '').toLowerCase(); setWrapFinish(f.includes('satin') ? 'satin' : f.includes('matte') ? 'matte' : f.includes('metallic') ? 'metallic' : f.includes('texture') || f.includes('carbon') ? 'texture' : f.includes('flip') || f.includes('chameleon') ? 'colorflip' : 'gloss'); };
   const [wrapFinish, setWrapFinish] = useState('gloss');
+  // Empty string means "same as body" — the body wrap color is reused.
+  const [mirrorColor, setMirrorColor] = useState<string>(() => {
+    try { return window.localStorage.getItem('tintology-mirror-color') || ''; } catch { return ''; }
+  });
+  const [roofColor, setRoofColor] = useState<string>(() => {
+    try { return window.localStorage.getItem('tintology-roof-color') || ''; } catch { return ''; }
+  });
+  useEffect(() => { try { window.localStorage.setItem('tintology-mirror-color', mirrorColor); } catch {} }, [mirrorColor]);
+  useEffect(() => { try { window.localStorage.setItem('tintology-roof-color', roofColor); } catch {} }, [roofColor]);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const studioLayoutRef = useRef<HTMLDivElement | null>(null);
   const [isStudioFullscreen, setIsStudioFullscreen] = useState(false);
@@ -391,7 +437,7 @@ export default function CarStudio({ content, onBook }: Props) {
 
   useEffect(() => {
     let cancelled = false;
-    setViewerStatus('loading'); setViewerError(''); setMaterials([]); setMaterialRoles({ glass: [], windshield: [], frontSide: [], rearSide: [], rearWindshield: [], body: [], headlights: [] });
+    setViewerStatus('loading'); setViewerError(''); setMaterials([]); setMaterialRoles({ glass: [], windshield: [], frontSide: [], rearSide: [], rearWindshield: [], body: [], mirror: [], roof: [], headlights: [] });
     apiRef.current = null; originalMaterialsRef.current = [];
     loadSketchfabScript().then(() => {
       const iframe = iframeRef.current;
@@ -444,6 +490,19 @@ export default function CarStudio({ content, onBook }: Props) {
     return uniqueById([...materialRoles.body.filter(isSafeBodyCandidate), ...materials.filter((material) => manualBodyIds.includes(material.stateSetID) && !confirmedGlassIds.has(material.stateSetID) && isSafeBodyCandidate(material))]);
   }, [materialRoles.body, materials, manualBodyIds, selectedModelId]);
 
+  // A mirror/roof part is only recolorable when the model exposes it as its
+  // own material. Materials shared with the painted body are skipped so the
+  // whole car is never repainted by a roof/mirror selection.
+  const bodyTargetIds = useCallback(() => new Set(getBodyTargets().map((material) => material.stateSetID)), [getBodyTargets]);
+  const getMirrorTargets = useCallback(() => {
+    const bodyIds = bodyTargetIds();
+    return uniqueById(materialRoles.mirror).filter((material) => !bodyIds.has(material.stateSetID));
+  }, [materialRoles.mirror, bodyTargetIds]);
+  const getRoofTargets = useCallback(() => {
+    const bodyIds = bodyTargetIds();
+    return uniqueById(materialRoles.roof).filter((material) => !bodyIds.has(material.stateSetID));
+  }, [materialRoles.roof, bodyTargetIds]);
+
   useEffect(() => {
     const api = apiRef.current;
     if (!api || viewerStatus !== 'ready') return;
@@ -474,21 +533,24 @@ export default function CarStudio({ content, onBook }: Props) {
       const finish = WRAP_FINISHES.find((item) => item.id === wrapFinish) || WRAP_FINISHES[0];
       for (const original of getBodyTargets()) {
         if (cancelled || runId !== materialUpdateRunRef.current) return;
-        const updated = JSON.parse(JSON.stringify(original)) as SketchfabMaterial;
-        updated.channels = updated.channels || {};
-        const key = materialColorChannel(updated);
-        const old = updated.channels[key] || {};
-        const target = rgb(wrapColor);
-        const base = Array.isArray(old.color) && old.color.length >= 3 ? old.color : [1,1,1];
-        updated.channels[key] = { ...old, enable: true, color: base.slice(0,3).map((v:number,i:number) => Math.max(0,Math.min(1,isBlackWrapColor(wrapColor) ? target[i] : v*0.08+target[i]*0.92))) };
-        updated.channels.RoughnessPBR = { ...(updated.channels.RoughnessPBR || {}), enable: true, factor: finish.roughness };
-        updated.channels.MetalnessPBR = { ...(updated.channels.MetalnessPBR || {}), enable: true, factor: finish.metalness };
-        await applyMaterial(updated);
+        await applyMaterial(paintSurfaceMaterial(original, wrapColor, finish));
+      }
+      // Mirror housings and the roof can be painted independently so they can
+      // contrast with the body. An empty selection reuses the body color.
+      const mirrorPaint = mirrorColor || wrapColor;
+      for (const original of getMirrorTargets()) {
+        if (cancelled || runId !== materialUpdateRunRef.current) return;
+        await applyMaterial(paintSurfaceMaterial(original, mirrorPaint, finish));
+      }
+      const roofPaint = roofColor || wrapColor;
+      for (const original of getRoofTargets()) {
+        if (cancelled || runId !== materialUpdateRunRef.current) return;
+        await applyMaterial(paintSurfaceMaterial(original, roofPaint, finish));
       }
     };
     void applyBothServices();
     return () => { cancelled = true; };
-  }, [viewerStatus, effectiveGlassVlt, wrapColor, wrapFinish, selectedModelId, getGlassTargets, getBodyTargets]);
+  }, [viewerStatus, effectiveGlassVlt, wrapColor, wrapFinish, mirrorColor, roofColor, selectedModelId, getGlassTargets, getBodyTargets, getMirrorTargets, getRoofTargets]);
 
   const saveVehicleScreenshot = useCallback(() => {
     const api = apiRef.current;
@@ -519,14 +581,18 @@ export default function CarStudio({ content, onBook }: Props) {
     ...Object.values(manualGlassByModel[selectedModelId] || {}).flat().flatMap((id) => materials.filter((m) => m.stateSetID === id && isSafeGlassCandidate(m))),
   ]) : [];
   const bodyMaterialOptions = service === 'wrap' ? getBodyTargets() : [];
+  const mirrorTargetCount = getMirrorTargets().length;
+  const roofTargetCount = getRoofTargets().length;
   const modelName = `${selectedModel.brand} ${selectedModel.model}`;
 
   const book = () => {
     const tintPreference = `Затемнување стакла: ${effectiveGlassVlt}%. Предното ветробранско стакло не се затемнува.`;
-    const wrapPreference = `${selectedWrap?.brand || ''} · ${selectedWrap?.name || wrapColor} · ${(WRAP_FINISHES.find((f) => f.id === wrapFinish) || WRAP_FINISHES[0]).label}`;
+    const mirrorLabel = mirrorColor ? (WRAP_COLORS.find((c) => c.color === mirrorColor)?.label || mirrorColor) : 'како каросеријата';
+    const roofLabel = roofColor ? (WRAP_COLORS.find((c) => c.color === roofColor)?.label || roofColor) : 'како каросеријата';
+    const wrapPreference = `${selectedWrap?.brand || ''} · ${selectedWrap?.name || wrapColor} · ${(WRAP_FINISHES.find((f) => f.id === wrapFinish) || WRAP_FINISHES[0]).label} · Ретровизори: ${mirrorLabel} · Кров: ${roofLabel}`;
     const serviceType = 'WINDOW TINT + CAR WRAP – заедничка 3D конфигурација';
     const preference = `${tintPreference} | Wrap: ${wrapPreference}`;
-    const note = `Избор од заедничкиот 3D Studio: ${tintPreference} Wrap: ${wrapPreference}. Опфат: цела каросерија. Тип: ${categoryLabel}. Финалната понуда се потврдува по преглед.`;
+    const note = `Избор од заедничкиот 3D Studio: ${tintPreference} Wrap: ${wrapPreference}. Опфат: каросерија, ретровизори и кров. Тип: ${categoryLabel}. Финалната понуда се потврдува по преглед.`;
     onBook({ vehicleModel: modelName, serviceType, preference, note });
   };
 
@@ -580,7 +646,34 @@ export default function CarStudio({ content, onBook }: Props) {
             <div className="mb-3 flex items-center gap-2"><Palette className="h-4 w-4 text-blue-300"/><h3 className="text-xs font-extrabold tracking-wider text-white">WRAP · ПРОМЕНА НА БОЈА</h3><span className="ml-auto text-[9px] font-bold text-emerald-300">СЕКОГАШ АКТИВНО</span></div>
             <div className="space-y-3"><label className="block text-xs font-bold uppercase tracking-wider text-slate-400">2. Избери производител</label><select value={wrapBrand} onFocus={() => setService('wrap')} onChange={(e) => { setService('wrap'); const nextBrand=e.target.value; setWrapBrand(nextBrand); const first=WRAP_PRODUCTS.find((p)=>p.brand===nextBrand); if(first) applyWrapVariant(first.id); }} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-3 text-sm text-white">{wrapBrands.map((brand)=><option key={brand} value={brand}>{brand} ({WRAP_PRODUCTS.filter((p)=>p.brand===brand).length})</option>)}</select><label className="block text-xs font-bold uppercase tracking-wider text-slate-400">3. Избери точна варијанта</label><select value={selectedWrapId} onFocus={() => setService('wrap')} onChange={(e)=>{setService('wrap');applyWrapVariant(e.target.value)}} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-3 text-sm text-white">{brandWraps.map((p)=><option key={p.id} value={p.id}>{p.name}{p.code ? ` · ${p.code}` : ''} · {p.finish || 'Финиш'}</option>)}</select><div className="flex items-center gap-3 rounded-xl border border-[#303044] bg-[#181824] p-3"><span className="h-12 w-12 shrink-0 rounded-lg border border-white/20" style={{background:wrapColor}}/><div className="min-w-0"><p className="text-sm font-bold text-white">{selectedWrap?.name}</p><p className="text-xs text-slate-400">{selectedWrap?.brand} · {selectedWrap?.series} · {selectedWrap?.finish}</p><p className="text-[10px] text-slate-500">Визуелна симулација на нијансата</p></div></div></div>
             <div><label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">4. Завршна обработка</label><select value={wrapFinish} onFocus={() => setService('wrap')} onChange={(e) => {setService('wrap');setWrapFinish(e.target.value)}} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-3 text-sm text-white">{WRAP_FINISHES.map((finish) => <option key={finish.id} value={finish.id}>{finish.label}</option>)}</select></div>
-            <div className="rounded-lg border border-[#303044] bg-[#181824] p-3 text-sm text-slate-200">Опфат: цела каросерија</div>
+            <div className="rounded-xl border border-[#303044] bg-[#181824] p-3">
+              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">5. Ретровизори и кров — различни од каросеријата</p>
+              <div className="space-y-3">
+                <div>
+                  <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Ретровизори (огледала)</label>
+                  <div className="flex items-center gap-2">
+                    <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: mirrorColor || wrapColor }} />
+                    <select value={mirrorColor} onChange={(e) => setMirrorColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white">
+                      <option value="">Иста како каросеријата</option>
+                      {WRAP_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                    </select>
+                  </div>
+                  <p className="mt-1 text-[10px] text-slate-500">{mirrorTargetCount > 0 ? `Пронајдени ${mirrorTargetCount} дел(ови) за ретровизори` : 'Овој модел нема одделен материјал за ретровизори'}</p>
+                </div>
+                <div>
+                  <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-500">Кров</label>
+                  <div className="flex items-center gap-2">
+                    <span className="h-9 w-9 shrink-0 rounded-md border border-white/20" style={{ background: roofColor || wrapColor }} />
+                    <select value={roofColor} onChange={(e) => setRoofColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white">
+                      <option value="">Иста како каросеријата</option>
+                      {WRAP_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                    </select>
+                  </div>
+                  <p className="mt-1 text-[10px] text-slate-500">{roofTargetCount > 0 ? `Пронајдени ${roofTargetCount} дел(ови) за кров` : 'Овој модел нема одделен материјал за кров'}</p>
+                </div>
+              </div>
+            </div>
+            <div className="rounded-lg border border-[#303044] bg-[#181824] p-3 text-sm text-slate-200">Опфат: каросерија · ретровизори · кров</div>
           </div>
           </div>
 
