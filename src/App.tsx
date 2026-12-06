@@ -122,6 +122,8 @@ interface ChatMessage {
   text: string;
 }
 
+const SHOW_PRICE_LIST = false;
+
 export default function App() {
   // The homepage mounts after its chunk loads, which can be after the browser's own jump
   // to a #hash (e.g. /#product-catalog from service pages). Lazy sections above the target
@@ -417,7 +419,7 @@ export default function App() {
           <nav className="hidden items-center gap-8 lg:flex">
             <a href="#about" className={ui.navLink}>{tr('За нас', 'Rreth nesh', 'About')}</a>
             <a href="#services" className={ui.navLink}>{tr('Услуги', 'Shërbimet', 'Services')}</a>
-            <button type="button" onClick={() => setIsPriceListOpen(true)} className={`${ui.navLink} cursor-pointer`}>{tr('Ценовник', 'Çmimorja', 'Price list')}</button>
+            {SHOW_PRICE_LIST && <button type="button" onClick={() => setIsPriceListOpen(true)} className={`${ui.navLink} cursor-pointer`}>{tr('Ценовник', 'Çmimorja', 'Price list')}</button>}
             <a href="#simulator" className={ui.navLink}>{tr('Симулатор', 'Simulatori', 'Simulator')}</a>
             <a href="#contact" className={ui.navLink}>{tr('Контакт', 'Kontakt', 'Contact')}</a>
           </nav>
@@ -448,7 +450,7 @@ export default function App() {
               {[['#about', tr('За нас', 'Rreth nesh', 'About')], ['#services', tr('Услуги', 'Shërbimet', 'Services')], ['#simulator', tr('Симулатор', 'Simulatori', 'Simulator')], ['#contact', tr('Контакт', 'Kontakt', 'Contact')]].map(([href, label]) => (
                 <a key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="flex h-11 items-center text-base text-fg transition-colors hover:text-accent">{label}</a>
               ))}
-              <button type="button" onClick={() => { setMobileMenuOpen(false); setIsPriceListOpen(true); }} className="flex h-11 items-center text-base text-fg transition-colors hover:text-accent cursor-pointer">{tr('Ценовник', 'Çmimorja', 'Price list')}</button>
+              {SHOW_PRICE_LIST && <button type="button" onClick={() => { setMobileMenuOpen(false); setIsPriceListOpen(true); }} className="flex h-11 items-center text-base text-fg transition-colors hover:text-accent cursor-pointer">{tr('Ценовник', 'Çmimorja', 'Price list')}</button>}
             </div>
             <div className="mt-4 flex items-center gap-3 border-t border-line pt-4 text-sm text-fg-2">
               <span>{tr('Јазик', 'Gjuha', 'Language')}</span>
@@ -641,7 +643,7 @@ export default function App() {
             </div>
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm">
               <a href="#services" className={ui.navLink}>{tr('Услуги', 'Shërbimet', 'Services')}</a>
-              <button type="button" onClick={() => setIsPriceListOpen(true)} className={`${ui.navLink} cursor-pointer`}>{tr('Ценовник', 'Çmimorja', 'Price list')}</button>
+              {SHOW_PRICE_LIST && <button type="button" onClick={() => setIsPriceListOpen(true)} className={`${ui.navLink} cursor-pointer`}>{tr('Ценовник', 'Çmimorja', 'Price list')}</button>}
               <a href="#simulator" className={ui.navLink}>{tr('Симулатор', 'Simulatori', 'Simulator')}</a>
               <a href="#product-catalog" className={ui.navLink}>{tr('Каталог', 'Katalogu', 'Catalogue')}</a>
               <a href="#contact" className={ui.navLink}>{tr('Локација', 'Vendndodhja', 'Location')}</a>
@@ -750,7 +752,7 @@ export default function App() {
       )}
 
       {/* Price list */}
-      {isPriceListOpen && (
+      {SHOW_PRICE_LIST && isPriceListOpen && (
         <div
           className="fixed inset-0 z-[70] flex items-center justify-center bg-ink-950/90 p-3 backdrop-blur-sm sm:p-6"
           role="dialog"
