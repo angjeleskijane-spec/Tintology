@@ -41,7 +41,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   // Packages: standard = 3yr, lux = Nanoceramic 6yr. No Basic, no film removal.
   prices: {
     all: { standard: [5500, 5500, 7500, 9500], lux: [8000, 8000, 11000, 14000] },
-    rear: { standard: [3500, 3500, 5000, 6500], lux: [5000, 5000, 7500, 9500] },
+    rear: { standard: [4000, 4000, 5500, 7000], lux: [6000, 6000, 7500, 9500] },
     front: { standard: [1800, 1800, 1800, 1800], lux: [3000, 3000, 3000, 3000] },
     tif: { standard: [4000, 4000, 5500, 7000], lux: [6000, 6000, 8000, 15000] },
   },
