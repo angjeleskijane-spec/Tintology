@@ -50,6 +50,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'bmw-m5-e60-2009', brand: 'BMW', model: 'M5 E60 (2009)', category: 'sedan', uid: 'cf06f6e9cdd74b1687e313c12ef8b529', author: 'outpiston', license: 'CC BY-NC-SA', source: 'https://sketchfab.com/3d-models/2009-bmw-m5-e60-cf06f6e9cdd74b1687e313c12ef8b529' },
   { id: 'bmw-m3-e46', brand: 'BMW', model: 'M3 E46', category: 'sedan', uid: 'a067132c75f5456daa4f60c4001337d7', author: 'Lexyc16', license: 'CC BY-NC', source: 'https://sketchfab.com/3d-models/bmw-m3-e46-a067132c75f5456daa4f60c4001337d7' },
   { id: 'lamborghini-urus-performante-2023', brand: 'Lamborghini', model: 'Urus Performante (2023)', category: 'suv', uid: '23dd7730fc244eba997cf60afa70177e', author: 'Outlaw_Games', license: 'CC BY-NC', source: 'https://sketchfab.com/3d-models/2023-lamborghini-urus-performante-23dd7730fc244eba997cf60afa70177e' },
+  { id: 'porsche-911-gt3-rs-2019', brand: 'Porsche', model: '911 GT3 RS (2019)', category: 'coupe', uid: '3081d37254f840a491cbacffae952b04', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/porsche-911-gt3-rs-2019-3081d37254f840a491cbacffae952b04' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -58,7 +59,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'audi-a4', 'porsche-911-930', 'lamborghini-huracan', 'mercedes-g63-2025',
   'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'fiat-tipo-2021', 'citroen-c3-2020',
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'audi-s3-2007',
-  'bmw-x6-m-2016', 'bmw-m5-e60-2009', 'lamborghini-urus-performante-2023'
+  'bmw-x6-m-2016', 'bmw-m5-e60-2009', 'lamborghini-urus-performante-2023', 'porsche-911-gt3-rs-2019'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
