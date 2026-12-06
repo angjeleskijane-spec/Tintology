@@ -1,5 +1,4 @@
-export async function onRequestGet() {
-  const DEFAULT_CONTENT = {
+export const DEFAULT_CONTENT = {
     heroTitle: 'Заштити го ентериерот. Намали ја топлината. Уживај во комфорот.',
     heroSubtitle: 'Заштита од сонце, повеќе приватност и елегантен изглед со професионални автомобилски фолии и заштитни услуги. Гаранциските услови се потврдуваат според избраната фолија.',
     phone: '079 315 600',
@@ -25,12 +24,19 @@ export async function onRequestGet() {
       lightTint: { frontLights: 0, oneTailLight: 615, bothTailLights: 1230 },
       wrap: [0, 0, 0, 0],
     },
-  };
+};
 
+export async function onRequestGet(context: { env?: { CONTENT_KV?: { get(key: string): Promise<string | null> } } }): Promise<Response> {
+  const kv = context?.env?.CONTENT_KV;
+  if (kv) {
+    try {
+      const stored = await kv.get('site-content');
+      if (stored) {
+        return new Response(stored, { headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' } });
+      }
+    } catch { /* fall back to defaults */ }
+  }
   return new Response(JSON.stringify(DEFAULT_CONTENT), {
-    headers: {
-      'Content-Type': 'application/json',
-      'Access-Control-Allow-Origin': '*',
-    },
+    headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
   });
 }
