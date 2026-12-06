@@ -417,6 +417,7 @@ export default function App() {
           <nav className="hidden items-center gap-8 lg:flex">
             <a href="#about" className={ui.navLink}>{tr('За нас', 'Rreth nesh', 'About')}</a>
             <a href="#services" className={ui.navLink}>{tr('Услуги', 'Shërbimet', 'Services')}</a>
+            <button type="button" onClick={() => setIsPriceListOpen(true)} className={`${ui.navLink} cursor-pointer`}>{tr('Ценовник', 'Çmimorja', 'Price list')}</button>
             <a href="#simulator" className={ui.navLink}>{tr('Симулатор', 'Simulatori', 'Simulator')}</a>
             <a href="#contact" className={ui.navLink}>{tr('Контакт', 'Kontakt', 'Contact')}</a>
           </nav>
@@ -447,6 +448,7 @@ export default function App() {
               {[['#about', tr('За нас', 'Rreth nesh', 'About')], ['#services', tr('Услуги', 'Shërbimet', 'Services')], ['#simulator', tr('Симулатор', 'Simulatori', 'Simulator')], ['#contact', tr('Контакт', 'Kontakt', 'Contact')]].map(([href, label]) => (
                 <a key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="flex h-11 items-center text-base text-fg transition-colors hover:text-accent">{label}</a>
               ))}
+              <button type="button" onClick={() => { setMobileMenuOpen(false); setIsPriceListOpen(true); }} className="flex h-11 items-center text-base text-fg transition-colors hover:text-accent cursor-pointer">{tr('Ценовник', 'Çmimorja', 'Price list')}</button>
             </div>
             <div className="mt-4 flex items-center gap-3 border-t border-line pt-4 text-sm text-fg-2">
               <span>{tr('Јазик', 'Gjuha', 'Language')}</span>
