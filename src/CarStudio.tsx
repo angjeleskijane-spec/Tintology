@@ -50,9 +50,9 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
 const APPROVED_CAR_MODEL_ORDER = [
-  'skoda-octavia-2005', 'vw-golf-7-mk7', 'honda-civic-ek9', 'toyota-supra-mk4',
-  'range-rover-l405', 'mazda-rx7-fc', 'ford-mustang', 'nissan-gtr',
-  'audi-a4', 'porsche-911-930', 'lamborghini-huracan', 'audi-rs6-avant',
+  'audi-rs6-avant', 'skoda-octavia-2005', 'vw-golf-7-mk7', 'honda-civic-ek9',
+  'toyota-supra-mk4', 'range-rover-l405', 'mazda-rx7-fc', 'ford-mustang',
+  'nissan-gtr', 'audi-a4', 'porsche-911-930', 'lamborghini-huracan',
   'mercedes-g63-2025', 'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'fiat-tipo-2021',
   'citroen-c3-2020', 'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019',
   'audi-s3-2007',
@@ -313,7 +313,7 @@ interface Props { content: SiteContent; onBook: (payload: BookingPayload) => voi
 
 export default function CarStudio({ content, onBook }: Props) {
   const [service, setService] = useState<ServiceMode>('windows');
-  const [selectedModelId, setSelectedModelId] = useState('skoda-octavia-2005');
+  const [selectedModelId, setSelectedModelId] = useState('audi-rs6-avant');
   const selectedModel = CAR_MODELS.find((car) => car.id === selectedModelId) || CAR_MODELS[0];
   const [viewerStatus, setViewerStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [reloadKey, setReloadKey] = useState(0);
