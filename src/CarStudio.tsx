@@ -80,7 +80,7 @@ const WRAP_FINISHES = [
   { id: 'metallic', label: 'Metallic / Металик', roughness: 0.24, metalness: 0.72 },
   { id: 'texture', label: 'Texture / Текстура', roughness: 0.58, metalness: 0.22 },
   { id: 'colorflip', label: 'Color Flip / Промена на нијанса', roughness: 0.22, metalness: 0.88 },
-  { id: 'chrome', label: 'Chrome / Хром', roughness: 0.08, metalness: 0.96 },
+  { id: 'chrome', label: 'Chrome / Хром', roughness: 0.14, metalness: 0.78 },
 ];
 const WRAP_COLORS = [
   { label: 'Black', color: '#111318' }, { label: 'Black Metallic', color: '#252a31' },
@@ -355,7 +355,7 @@ export default function CarStudio({ content, onBook }: Props) {
   const wrapColor = isBlackWrap ? '#000000' : rawWrapColor;
   const wrapBrands = WRAP_BRAND_ORDER.filter((brand) => WRAP_PRODUCTS.some((p) => p.brand === brand));
   const brandWraps = WRAP_PRODUCTS.filter((p) => p.brand === wrapBrand);
-  const applyWrapVariant = (id: string) => { const product = WRAP_PRODUCTS.find((p) => p.id === id); setSelectedWrapId(id); const f = (product?.finish || '').toLowerCase(); setWrapFinish(f.includes('satin') ? 'satin' : f.includes('matte') ? 'matte' : f.includes('metallic') ? 'metallic' : f.includes('texture') || f.includes('carbon') ? 'texture' : f.includes('flip') || f.includes('chameleon') ? 'colorflip' : 'gloss'); };
+  const applyWrapVariant = (id: string) => { const product = WRAP_PRODUCTS.find((p) => p.id === id); setSelectedWrapId(id); const f = (product?.finish || '').toLowerCase(); setWrapFinish(f.includes('satin') ? 'satin' : f.includes('matte') ? 'matte' : f.includes('metallic') ? 'metallic' : f.includes('texture') || f.includes('carbon') ? 'texture' : f.includes('flip') || f.includes('chameleon') ? 'colorflip' : f.includes('chrome') || f.includes('хром') ? 'chrome' : 'gloss'); };
   const [wrapFinish, setWrapFinish] = useState('gloss');
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const studioLayoutRef = useRef<HTMLDivElement | null>(null);
