@@ -333,16 +333,17 @@ const MODEL_BODY_MATERIAL_IDS: Record<string, number[]> = {
   'mercedes-a45s-amg-4matic-2020': [9, 6],
 };
 
-// Per-model brake-disc materials that can be recolored. Only used when a model
-// exposes brake discs as their own material. Confirmed from live Sketchfab
-// getMaterialList for Porsche 911 GT3 RS 2019 (SQUIR3D): id 14 `brakes3`.
-// porsche-911-930 has no separate brake-disc material.
-const MODEL_BRAKE_MATERIAL_IDS: Record<string, number[]> = {
-  'porsche-911-gt3-rs-2019': [14],
+// Per-model caliper materials that can be recolored. Only used when a model
+// exposes brake calipers as their own material. NOTE: `brakes3` id14 is the
+// brake DISC (rotor), not the caliper. On Porsche 911 GT3 RS 2019 (SQUIR3D)
+// there is no `Callipers*`-named material; `d_red` id5 is the dark-red caliper
+// material. Verify visually. porsche-911-930 has no separate caliper material.
+const MODEL_CALIPER_MATERIAL_IDS: Record<string, number[]> = {
+  'porsche-911-gt3-rs-2019': [5],
 };
 
-// Small palette for brake-disc recoloring.
-const BRAKE_COLORS = [
+// Small palette for caliper recoloring.
+const CALIPER_COLORS = [
   { label: 'Црвено', color: '#c51c2c' },
   { label: 'Црно', color: '#0b0d14' },
   { label: 'Сребрено', color: '#c7ccd1' },
@@ -485,7 +486,7 @@ export default function CarStudio({ content, onBook }: Props) {
   const applyWrapVariant = (id: string) => { const product = WRAP_PRODUCTS.find((p) => p.id === id); setSelectedWrapId(id); const f = (product?.finish || '').toLowerCase(); setWrapFinish(f.includes('satin') ? 'satin' : f.includes('matte') ? 'matte' : f.includes('metallic') ? 'metallic' : f.includes('texture') || f.includes('carbon') ? 'texture' : f.includes('flip') || f.includes('chameleon') ? 'colorflip' : 'gloss'); };
   const [wrapFinish, setWrapFinish] = useState('gloss');
   const [chromeDelete, setChromeDelete] = useState(false);
-  const [brakeColor, setBrakeColor] = useState('');
+  const [caliperColor, setCaliperColor] = useState('');
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const studioLayoutRef = useRef<HTMLDivElement | null>(null);
   const [isStudioFullscreen, setIsStudioFullscreen] = useState(false);
@@ -593,8 +594,8 @@ export default function CarStudio({ content, onBook }: Props) {
     return uniqueById(materials.filter((material) => ids.has(material.stateSetID) && !isGlassLikeName(material.name || '')));
   }, [materials, selectedModelId]);
 
-  const getBrakeTargets = useCallback(() => {
-    const ids = new Set(MODEL_BRAKE_MATERIAL_IDS[selectedModelId] || []);
+  const getCaliperTargets = useCallback(() => {
+    const ids = new Set(MODEL_CALIPER_MATERIAL_IDS[selectedModelId] || []);
     if (ids.size === 0) return [];
     return uniqueById(materials.filter((material) => ids.has(material.stateSetID) && !isGlassLikeName(material.name || '')));
   }, [materials, selectedModelId]);
@@ -639,16 +640,16 @@ export default function CarStudio({ content, onBook }: Props) {
         }
       }
       // Brake-disc recolor: only dedicated brake materials; texture stripped.
-      if (brakeColor) {
-        for (const original of getBrakeTargets()) {
+      if (caliperColor) {
+        for (const original of getCaliperTargets()) {
           if (cancelled || runId !== materialUpdateRunRef.current) return;
-          await applyMaterial(solidMaterial(original, brakeColor, 0.45, 0.3));
+          await applyMaterial(solidMaterial(original, caliperColor, 0.45, 0.3));
         }
       }
     };
     void applyBothServices();
     return () => { cancelled = true; };
-  }, [viewerStatus, effectiveGlassVlt, wrapColor, wrapFinish, chromeDelete, brakeColor, selectedModelId, getGlassTargets, getBodyTargets, getChromeTargets, getBrakeTargets]);
+  }, [viewerStatus, effectiveGlassVlt, wrapColor, wrapFinish, chromeDelete, caliperColor, selectedModelId, getGlassTargets, getBodyTargets, getChromeTargets, getCaliperTargets]);
 
   const saveVehicleScreenshot = useCallback(() => {
     const api = apiRef.current;
@@ -818,12 +819,12 @@ export default function CarStudio({ content, onBook }: Props) {
                   <span>Chrome delete — хромот зрнесто црно</span>
                 </label>
               )}
-              {getBrakeTargets().length > 0 && (
+              {getCaliperTargets().length > 0 && (
                 <div className="mt-3 rounded-[10px] border border-line bg-ink-950 p-3">
-                  <label className="mb-2 block text-sm text-fg">Боја на сепата за кочниците</label>
-                  <select value={brakeColor} onChange={(e) => { setService('wrap'); setBrakeColor(e.target.value); }} className={selectClass}>
+                  <label className="mb-2 block text-sm text-fg">Боја на клипестите на кочниците (сепата)</label>
+                  <select value={caliperColor} onChange={(e) => { setService('wrap'); setCaliperColor(e.target.value); }} className={selectClass}>
                     <option value="">Оригинално</option>
-                    {BRAKE_COLORS.map((c) => <option key={c.color} value={c.color}>{c.label}</option>)}
+                    {CALIPER_COLORS.map((c) => <option key={c.color} value={c.color}>{c.label}</option>)}
                   </select>
                 </div>
               )}
