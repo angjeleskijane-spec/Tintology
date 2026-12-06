@@ -303,6 +303,15 @@ const MODEL_GLASS_MATERIAL_IDS: Record<string, { all?: number[]; frontSide?: num
   'ford-mustang': { rear: [7] },
 };
 
+// Per-model body-paint materials to always accept for wrap recoloring, even when
+// the model does not name them `paint`/`body`. Confirmed from live Sketchfab
+// getMaterialList for Mercedes-Benz A45 S AMG 4Matic 2020: id 9 `MAT_A45_S_Black_010`,
+// id 6 `MAT_A45_S_Base_074`. Glass ids are excluded separately. NOTE: per-model
+// body ids are listed here for manual verification; they do not change the glass logic.
+const MODEL_BODY_MATERIAL_IDS: Record<string, number[]> = {
+  'mercedes-a45s-amg-4matic-2020': [9, 6],
+};
+
 function isGlassLikeName(name = '') { return /glass|window|windshield|windscreen|glazing|fenster|vitre|parabrisas|стакл|стакло/i.test(name); }
 function isSafeBodyCandidate(material: SketchfabMaterial) {
   const name = material.name || '';
@@ -520,7 +529,13 @@ export default function CarStudio({ content, onBook }: Props) {
   }, [materialRoles, materials, manualGlassByModel, selectedModelId]);
   const getBodyTargets = useCallback(() => {
     const confirmedGlassIds = new Set((MODEL_GLASS_MATERIAL_IDS[selectedModelId]?.all || []));
-    return uniqueById([...materialRoles.body.filter(isSafeBodyCandidate), ...materials.filter((material) => manualBodyIds.includes(material.stateSetID) && !confirmedGlassIds.has(material.stateSetID) && isSafeBodyCandidate(material))]);
+    const modelBodyIds = new Set(MODEL_BODY_MATERIAL_IDS[selectedModelId] || []);
+    return uniqueById([
+      ...materialRoles.body.filter(isSafeBodyCandidate),
+      ...materials.filter((material) => manualBodyIds.includes(material.stateSetID) && !confirmedGlassIds.has(material.stateSetID) && isSafeBodyCandidate(material)),
+      // Per-model confirmed body-paint ids; not gated on name matching, glass excluded.
+      ...materials.filter((material) => modelBodyIds.has(material.stateSetID) && !confirmedGlassIds.has(material.stateSetID) && !isGlassLikeName(material.name || '') && !/(wheel|tire|tyre|rim)/i.test(material.name || '')),
+    ]);
   }, [materialRoles.body, materials, manualBodyIds, selectedModelId]);
 
   useEffect(() => {
