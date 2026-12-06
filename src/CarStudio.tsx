@@ -150,6 +150,21 @@ function paintSurfaceMaterial(original: SketchfabMaterial, color: string, finish
   updated.channels.MetalnessPBR = { ...(updated.channels.MetalnessPBR || {}), enable: true, factor: finish.metalness };
   return updated;
 }
+
+// Chrome delete: recolor chrome black AND strip the original chrome texture so
+// the result is truly matte black, not black tinted over chrome.
+function chromeDeleteMaterial(original: SketchfabMaterial) {
+  const updated = JSON.parse(JSON.stringify(original)) as SketchfabMaterial;
+  updated.channels = updated.channels || {};
+  const key = materialColorChannel(updated);
+  const old = { ...(updated.channels[key] || {}) } as Record<string, unknown>;
+  delete old.texture; delete old.textureUid; delete old.texture_url; delete old.textureUrl;
+  updated.channels[key] = { ...old, enable: true, color: [0, 0, 0] };
+  updated.channels.RoughnessPBR = { ...(updated.channels.RoughnessPBR || {}), enable: true, factor: 0.5 };
+  updated.channels.MetalnessPBR = { ...(updated.channels.MetalnessPBR || {}), enable: true, factor: 0.0 };
+  return updated;
+}
+
 function rgb(hex: string): number[] {
   const clean = hex.replace('#', '');
   return [0, 2, 4].map((i) => parseInt(clean.slice(i, i + 2), 16) / 255);
@@ -312,6 +327,14 @@ const MODEL_BODY_MATERIAL_IDS: Record<string, number[]> = {
   'mercedes-a45s-amg-4matic-2020': [9, 6],
 };
 
+// Per-model chrome materials that can be targeted for chrome delete. Only used
+// when a model exposes chrome as its own material. Confirmed from live Sketchfab
+// getMaterialList for Porsche 911 (930) Turbo (Lionsharp, CC BY): id 8 `930_chromes`.
+// Chrome that shares the body `paint` material can never be isolated.
+const MODEL_CHROME_MATERIAL_IDS: Record<string, number[]> = {
+  'porsche-911-930': [8],
+};
+
 function isGlassLikeName(name = '') { return /glass|window|windshield|windscreen|glazing|fenster|vitre|parabrisas|стакл|стакло/i.test(name); }
 function isSafeBodyCandidate(material: SketchfabMaterial) {
   const name = material.name || '';
@@ -437,6 +460,7 @@ export default function CarStudio({ content, onBook }: Props) {
   const brandWraps = WRAP_PRODUCTS.filter((p) => p.brand === wrapBrand);
   const applyWrapVariant = (id: string) => { const product = WRAP_PRODUCTS.find((p) => p.id === id); setSelectedWrapId(id); const f = (product?.finish || '').toLowerCase(); setWrapFinish(f.includes('satin') ? 'satin' : f.includes('matte') ? 'matte' : f.includes('metallic') ? 'metallic' : f.includes('texture') || f.includes('carbon') ? 'texture' : f.includes('flip') || f.includes('chameleon') ? 'colorflip' : 'gloss'); };
   const [wrapFinish, setWrapFinish] = useState('gloss');
+  const [chromeDelete, setChromeDelete] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const studioLayoutRef = useRef<HTMLDivElement | null>(null);
   const [isStudioFullscreen, setIsStudioFullscreen] = useState(false);
@@ -538,6 +562,12 @@ export default function CarStudio({ content, onBook }: Props) {
     ]);
   }, [materialRoles.body, materials, manualBodyIds, selectedModelId]);
 
+  const getChromeTargets = useCallback(() => {
+    const ids = new Set(MODEL_CHROME_MATERIAL_IDS[selectedModelId] || []);
+    if (ids.size === 0) return [];
+    return uniqueById(materials.filter((material) => ids.has(material.stateSetID) && !isGlassLikeName(material.name || '')));
+  }, [materials, selectedModelId]);
+
   useEffect(() => {
     const api = apiRef.current;
     if (!api || viewerStatus !== 'ready') return;
@@ -570,10 +600,17 @@ export default function CarStudio({ content, onBook }: Props) {
         if (cancelled || runId !== materialUpdateRunRef.current) return;
         await applyMaterial(paintSurfaceMaterial(original, wrapColor, finish));
       }
+      // Chrome delete: after body, target only dedicated chrome materials, black + no texture.
+      if (chromeDelete) {
+        for (const original of getChromeTargets()) {
+          if (cancelled || runId !== materialUpdateRunRef.current) return;
+          await applyMaterial(chromeDeleteMaterial(original));
+        }
+      }
     };
     void applyBothServices();
     return () => { cancelled = true; };
-  }, [viewerStatus, effectiveGlassVlt, wrapColor, wrapFinish, selectedModelId, getGlassTargets, getBodyTargets]);
+  }, [viewerStatus, effectiveGlassVlt, wrapColor, wrapFinish, chromeDelete, selectedModelId, getGlassTargets, getBodyTargets, getChromeTargets]);
 
   const saveVehicleScreenshot = useCallback(() => {
     const api = apiRef.current;
@@ -737,6 +774,12 @@ export default function CarStudio({ content, onBook }: Props) {
                   <p className="truncate text-xs text-fg-3">{selectedWrap?.brand} · {selectedWrap?.series} · {selectedWrap?.finish}</p>
                 </div>
               </div>
+              {getChromeTargets().length > 0 && (
+                <label className="mt-3 flex items-center gap-3 rounded-[10px] border border-line bg-ink-950 p-3 text-sm text-fg cursor-pointer">
+                  <input type="checkbox" checked={chromeDelete} onChange={(e) => { setService('wrap'); setChromeDelete(e.target.checked); }} className="h-4 w-4 accent-accent" />
+                  <span>Chrome delete — хромот зрнесто црно</span>
+                </label>
+              )}
             </div>
 
           </div>
