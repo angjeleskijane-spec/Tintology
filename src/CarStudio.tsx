@@ -57,12 +57,12 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
 const APPROVED_CAR_MODEL_ORDER = [
-  'audi-rs6-avant', 'skoda-octavia-2005', 'ford-mustang', 'nissan-gtr',
-  'audi-a4', 'porsche-911-930', 'lamborghini-huracan', 'mercedes-g63-2025',
+  'audi-rs6-avant', 'audi-a4', 'audi-s3-2007', 'skoda-octavia-2005',
+  'ford-mustang', 'nissan-gtr', 'porsche-911-930', 'porsche-911-gt3-rs-2019',
+  'lamborghini-huracan', 'lamborghini-urus-performante-2023', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
   'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'fiat-tipo-2021', 'citroen-c3-2020',
-  'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'audi-s3-2007',
-  'bmw-x6-m-2016', 'bmw-m5-e60-2009', 'lamborghini-urus-performante-2023', 'porsche-911-gt3-rs-2019',
-  'mercedes-a45s-amg-4matic-2020'
+  'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-x6-m-2016',
+  'bmw-m5-e60-2009'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
