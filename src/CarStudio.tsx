@@ -364,10 +364,13 @@ function isRoofCandidate(material: SketchfabMaterial) {
 
 // Chrome trim, window surrounds, grille trims and badges. Used for a
 // "chrome delete" (usually satin/gloss black) without touching glass or lights.
+// The exclusion for "window.?trim" has been removed so that exterior window
+// trim mouldings can be recolored for chrome delete, while the later check
+// still prevents the actual glass materials from being affected.
 function isChromeCandidate(material: SketchfabMaterial) {
   const name = material.name || '';
   if (!/(^|[^a-z])(chrome|chrom|chromium|trim|moulding|molding|badge|emblem|grille|grill|surround|adorno|zierleiste|black.?optic)([^a-z]|$)/i.test(name)
-    && !/details[._-]?ext|window.?trim|belt.?moulding|belt.?molding/i.test(name)) return false;
+    && !/details[._-]?ext|belt.?moulding|belt.?molding/i.test(name)) return false;
   if (/glass|lens|tire|tyre|rubber|wheel|rim|interior|seat|dashboard|steering|mirror.?glass|light|headlight|taillight/i.test(name)) return false;
   return true;
 }
