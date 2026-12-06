@@ -110,14 +110,14 @@ function colorLabel(color: string) {
   return (BASIC_COLORS.find((c) => c.color === color) || WRAP_COLORS.find((c) => c.color === color))?.label || color;
 }
 
-// Only restore part colours that still exist in the short palette. Older
-// sessions may hold a colour from the full wrap catalogue; keeping it would
-// show a swatch that does not match the select, which looked like the controls
-// were mixed up.
+// Restore saved part colour. Keep any valid hex so we never silently discard
+// the user's choice (that made controls look "broken"). The selects show the
+// short BASIC_COLORS palette; if an older full-palette value was saved we still
+// restore it and add it to the select as a hidden/extra option via the value.
 function readPartColor(key: string) {
   try {
     const value = window.localStorage.getItem(key) || '';
-    return BASIC_COLORS.some((c) => c.color === value) ? value : '';
+    return /^#[0-9a-fA-F]{6}$/.test(value) ? value : '';
   } catch { return ''; }
 }
 
@@ -801,6 +801,7 @@ export default function CarStudio({ content, onBook }: Props) {
                 <select value={mirrorTargetCount > 0 ? mirrorColor : ''} disabled={mirrorTargetCount === 0} onChange={(e) => setMirrorColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
                   <option value="">Иста како каросеријата</option>
                   {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                  {mirrorColor && !BASIC_COLORS.some((c) => c.color === mirrorColor) && <option value={mirrorColor}>Зачувана боја</option>}
                 </select>
               </div>
               <p className="mt-1 text-[10px] text-slate-500">{mirrorTargetCount > 0 ? `Пронајдени ${mirrorTargetCount} дел(ови) за ретровизори` : 'Моделот ги спојува ретровизорите со каросеријата — нема одделна боја'}</p>
@@ -815,6 +816,7 @@ export default function CarStudio({ content, onBook }: Props) {
                 <select value={roofTargetCount > 0 ? roofColor : ''} disabled={roofTargetCount === 0} onChange={(e) => setRoofColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
                   <option value="">Иста како каросеријата</option>
                   {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                  {roofColor && !BASIC_COLORS.some((c) => c.color === roofColor) && <option value={roofColor}>Зачувана боја</option>}
                 </select>
               </div>
               <p className="mt-1 text-[10px] text-slate-500">{roofTargetCount > 0 ? `Пронајдени ${roofTargetCount} дел(ови) за кров` : 'Моделот го спојува кровот со каросеријата — нема одделна боја'}</p>
@@ -830,6 +832,7 @@ export default function CarStudio({ content, onBook }: Props) {
                   <option value="">Оригинално (хром)</option>
                   <option value="#000000">Chrome delete — црно</option>
                   {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                  {chromeColor && chromeColor !== '#000000' && !BASIC_COLORS.some((c) => c.color === chromeColor) && <option value={chromeColor}>Зачувана боја</option>}
                 </select>
               </div>
               <p className="mt-1 text-[10px] text-slate-500">{chromeTargetCount > 0 ? `Пронајдени ${chromeTargetCount} дел(ови) за хром` : 'Моделот го спојува хромот со каросеријата — нема одделна боја'}</p>
@@ -844,6 +847,7 @@ export default function CarStudio({ content, onBook }: Props) {
                 <select value={spoilerTargetCount > 0 ? spoilerColor : ''} disabled={spoilerTargetCount === 0} onChange={(e) => setSpoilerColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
                   <option value="">Иста како каросеријата</option>
                   {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                  {spoilerColor && !BASIC_COLORS.some((c) => c.color === spoilerColor) && <option value={spoilerColor}>Зачувана боја</option>}
                 </select>
               </div>
               <p className="mt-1 text-[10px] text-slate-500">{spoilerTargetCount > 0 ? `Пронајдени ${spoilerTargetCount} дел(ови) за спојлер` : 'Моделот го спојува спојлерот со каросеријата — нема одделна боја'}</p>
@@ -858,6 +862,7 @@ export default function CarStudio({ content, onBook }: Props) {
                 <select value={wheelTargetCount > 0 ? wheelColor : ''} disabled={wheelTargetCount === 0} onChange={(e) => setWheelColor(e.target.value)} onFocus={() => setService('wrap')} className="w-full rounded-lg bg-[#181824] border border-[#303044] px-3 py-2 text-sm text-white disabled:opacity-40">
                   <option value="">Оригинално</option>
                   {BASIC_COLORS.map((c) => <option key={c.label} value={c.color}>{c.label}</option>)}
+                  {wheelColor && !BASIC_COLORS.some((c) => c.color === wheelColor) && <option value={wheelColor}>Зачувана боја</option>}
                 </select>
               </div>
               <p className="mt-1 text-[10px] text-slate-500">{wheelTargetCount > 0 ? `Пронајдени ${wheelTargetCount} дел(ови) за фелги` : 'Моделот ги спојува фелгите со каросеријата — нема одделна боја'}</p>
