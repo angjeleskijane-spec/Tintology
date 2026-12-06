@@ -739,15 +739,6 @@ export default function CarStudio({ content, onBook }: Props) {
               </div>
             </div>
 
-            <div>
-              {stepTitle(4, 'Завршна обработка')}
-              <label htmlFor="studio-finish" className="sr-only">Завршна обработка</label>
-              <select id="studio-finish" value={wrapFinish} onFocus={() => setService('wrap')} onChange={(e) => { setService('wrap'); setWrapFinish(e.target.value); }} className={selectClass}>
-                {WRAP_FINISHES.map((finish) => <option key={finish.id} value={finish.id}>{finish.label}</option>)}
-              </select>
-              <p className="mt-3 text-xs text-fg-3">Бојата на екранот е приближна</p>
-            </div>
-
           </div>
 
           <div className="mt-8 border-t border-line pt-6">
