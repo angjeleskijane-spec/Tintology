@@ -786,11 +786,11 @@ export default function App() {
                         <React.Fragment key={area}>
                           <tr className="border-t border-line">
                             <td rowSpan={2} className="px-3 py-2 align-top font-medium text-fg">{({ all: tr('Сите стакла (освен предно ветробранско)', 'Të gjitha xhamat (përveç parašoferništa)', 'All glass (except front windshield)'), rear: tr('Заден дел', 'Mbrapa', 'Rear'), front: tr('Преден дел (возач / совозач)', 'Pjesa e përparme (shofer / pasagjer)', 'Front (driver / passenger)'), tif: tr('TIF – заден дел', 'TIF – mbrapa', 'TIF – rear') } as const)[area]}</td>
-                            <td className="px-3 py-2 text-fg-2">Standard · 3 {tr('год.', 'vjet', 'yrs')}</td>
+                            <td className="px-3 py-2 text-fg-2">Standard · 10 {tr('год.', 'vjet', 'yrs')}</td>
                             {VEHICLE_OPTIONS.map((v) => <td key={v.id} className="whitespace-nowrap px-3 py-2 text-right font-mono text-fg">{siteContent.prices[area].standard[v.priceIndex].toLocaleString('mk-MK')} {tr('ден', 'den', 'MKD')}</td>)}
                           </tr>
                           <tr className="border-t border-line">
-                            <td className="px-3 py-2 text-fg-2">Nanoceramic · 6 {tr('год.', 'vjet', 'yrs')}</td>
+                            <td className="px-3 py-2 text-fg-2">Nanoceramic · 15 {tr('год.', 'vjet', 'yrs')}</td>
                             {VEHICLE_OPTIONS.map((v) => <td key={v.id} className="whitespace-nowrap px-3 py-2 text-right font-mono text-fg">{siteContent.prices[area].lux[v.priceIndex].toLocaleString('mk-MK')} {tr('ден', 'den', 'MKD')}</td>)}
                           </tr>
                         </React.Fragment>
