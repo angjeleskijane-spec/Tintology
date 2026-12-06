@@ -30,3 +30,4 @@ The vehicle previews are embedded through the Sketchfab Viewer API. Model creato
 - **BMW M4 Competition M Package** — SRT Performance™ — CC BY 4.0 — https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b
 
 These are creator-made 3D representations, not manufacturer-supplied CAD assets. Tintology is not affiliated with or endorsed by the vehicle manufacturers or Sketchfab. The user will test the newly added models in the live site; model loading and editable material separation can vary by asset and browser. Re-check each Sketchfab license page before redistributing model files or changing assets.
+- **2016 BMW X6 M** (BMW X6 M (2016)) — model by [ddiaz-design](https://sketchfab.com/3d-models/2016-bmw-x6-m-9cba50132a864bd79bfab48bd631574d) — **CC Attribution-NonCommercial-ShareAlike (BY-NC-SA 4.0)** (No commercial use; share-alike).

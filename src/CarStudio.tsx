@@ -46,6 +46,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'toyota-supra-mk4', brand: 'Toyota', model: 'Supra MK4', category: 'coupe', uid: '694c9f59f7494c0eae747828562a6a55', author: 'Blue3D', license: 'CC BY', source: 'https://sketchfab.com/3d-models/toyota-supra-694c9f59f7494c0eae747828562a6a55' },
   { id: 'range-rover-l405', brand: 'Land Rover', model: 'Range Rover (L405)', category: 'suv', uid: '69710b943776432b9f7b9f75842c15ff', author: 'Sloftm_Carz', license: 'CC BY', source: 'https://sketchfab.com/3d-models/range-rover-l405-69710b943776432b9f7b9f75842c15ff' },
   { id: 'mazda-rx7-fc', brand: 'Mazda', model: 'RX-7 FC (1985)', category: 'coupe', uid: 'a8fda6c208b147b6a6344b64a3292d8c', author: 'Res1n', license: 'CC BY', source: 'https://sketchfab.com/3d-models/1985-mazda-rx-7-mk2-fc-coupe-a8fda6c208b147b6a6344b64a3292d8c' },
+  { id: 'bmw-x6-m-2016', brand: 'BMW', model: 'X6 M (2016)', category: 'suv', uid: '9cba50132a864bd79bfab48bd631574d', author: 'ddiaz-design', license: 'CC BY-NC-SA', source: 'https://sketchfab.com/3d-models/2016-bmw-x6-m-9cba50132a864bd79bfab48bd631574d' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -53,7 +54,8 @@ const APPROVED_CAR_MODEL_ORDER = [
   'audi-rs6-avant', 'skoda-octavia-2005', 'ford-mustang', 'nissan-gtr',
   'audi-a4', 'porsche-911-930', 'lamborghini-huracan', 'mercedes-g63-2025',
   'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'fiat-tipo-2021', 'citroen-c3-2020',
-  'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'audi-s3-2007'
+  'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'audi-s3-2007',
+  'bmw-x6-m-2016'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
