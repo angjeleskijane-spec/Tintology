@@ -69,6 +69,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'mercedes-g63-amg-2019', brand: 'Mercedes-Benz', model: 'G 63 AMG (2019)', category: 'suv', uid: 'e3b6615a2fab4389878b2fb92be37e49', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-benz-g63-amg-2019-e3b6615a2fab4389878b2fb92be37e49' },
   { id: 'jaguar-f-pace-svr-2019', brand: 'Jaguar', model: 'F-Pace SVR (2019)', category: 'suv', uid: '71d3af6c297b4d6e97df1aef2dc96a41', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/jaguar-f-pace-svr-2019-71d3af6c297b4d6e97df1aef2dc96a41' },
   { id: 'mercedes-c63s-amg-coupe-2019', brand: 'Mercedes-Benz', model: 'C63 S AMG Coupe (2019)', category: 'coupe', uid: '1c41be4e17144202b085252e5776d054', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-c63-s-amg-coupe-2019-1c41be4e17144202b085252e5776d054' },
+  { id: 'generic-luxury-suv-2019', brand: 'Generic', model: 'Luxury SUV (2019)', category: 'suv', uid: 'dbb56c610f5848aca7b19a072baa9f43', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/generic-luxury-suv-2019-dbb56c610f5848aca7b19a072baa9f43' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -82,7 +83,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'hyundai-veloster-n-2019', 'vw-arteon-2021', 'audi-rs5-sportback-2020', 'bmw-m2-cs-2020',
   'hyundai-tucson-2021', 'alfa-romeo-giulia-gtam-2021', 'bmw-7-series-m-long-2020', 'bmw-6-series-gt-m-sport-2020',
   'toyota-supra-2020', 'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'jaguar-f-pace-svr-2019',
-  'mercedes-c63s-amg-coupe-2019'
+  'mercedes-c63s-amg-coupe-2019', 'generic-luxury-suv-2019'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
