@@ -339,7 +339,7 @@ const MODEL_BODY_MATERIAL_IDS: Record<string, number[]> = {
 // there is no `Callipers*`-named material; `d_red` id5 is the dark-red caliper
 // material. Verify visually. porsche-911-930 has no separate caliper material.
 const MODEL_CALIPER_MATERIAL_IDS: Record<string, number[]> = {
-  'porsche-911-gt3-rs-2019': [5],
+  'porsche-911-gt3-rs-2019': [5, 18],
 };
 
 // Small palette for caliper recoloring.
@@ -641,7 +641,10 @@ export default function CarStudio({ content, onBook }: Props) {
       }
       // Brake-disc recolor: only dedicated brake materials; texture stripped.
       if (caliperColor) {
-        for (const original of getCaliperTargets()) {
+        const caliperTargets = getCaliperTargets();
+        try { (window as unknown as { __tintologyCaliper?: unknown }).__tintologyCaliper = { caliperColor, selectedModelId, targets: caliperTargets.map((m) => ({ id: m.stateSetID, name: m.name })) }; } catch {}
+        console.log('Tintology caliper', caliperColor, selectedModelId, caliperTargets.map((m) => `${m.stateSetID}:${m.name}`));
+        for (const original of caliperTargets) {
           if (cancelled || runId !== materialUpdateRunRef.current) return;
           await applyMaterial(solidMaterial(original, caliperColor, 0.45, 0.3));
         }
