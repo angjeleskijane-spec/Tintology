@@ -53,3 +53,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Jaguar F Pace SVR 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/jaguar-f-pace-svr-2019-71d3af6c297b4d6e97df1aef2dc96a41) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Mercedes C63 S AMG Coupe 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/mercedes-c63-s-amg-coupe-2019-1c41be4e17144202b085252e5776d054) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Generic Luxury SUV 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/generic-luxury-suv-2019-dbb56c610f5848aca7b19a072baa9f43) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Audi SQ8 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/audi-sq8-2019-5b5cd8d52e954ac2bdfbf11480a76c8a) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
