@@ -75,6 +75,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'mercedes-s-class-amg-2021', brand: 'Mercedes-Benz', model: 'S-Class AMG (2021)', category: 'sedan', uid: '47d0f7cb675347529aea747ac38f3fad', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-benz-s-class-amg-2021-47d0f7cb675347529aea747ac38f3fad' },
   { id: 'toyota-land-cruiser-prado-2021', brand: 'Toyota', model: 'Land Cruiser Prado (2021)', category: 'suv', uid: 'b7df62bb069c44a18cebdeaec1d41a03', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/toyota-land-crusier-prado-2021-b7df62bb069c44a18cebdeaec1d41a03' },
   { id: 'audi-e-tron-sportback-sline-2021', brand: 'Audi', model: 'e-tron Sportback S-Line (2021)', category: 'suv', uid: 'af0018f62c62451cbcbd74d769cd686b', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-e-tron-sportback-sline-2021-af0018f62c62451cbcbd74d769cd686b' },
+  { id: 'vw-nivus-2021', brand: 'Volkswagen', model: 'Nivus (2021)', category: 'hatchback', uid: '0c570ea08943467fa519d1823e9a7e53', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volkswagen-nivus-2021-0c570ea08943467fa519d1823e9a7e53' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -89,7 +90,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'hyundai-tucson-2021', 'alfa-romeo-giulia-gtam-2021', 'bmw-7-series-m-long-2020', 'bmw-6-series-gt-m-sport-2020',
   'toyota-supra-2020', 'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'jaguar-f-pace-svr-2019',
   'mercedes-c63s-amg-coupe-2019', 'generic-luxury-suv-2019', 'audi-sq8-2019', 'audi-q3-sportback-2020',
-  'mercedes-s-class-amg-2021', 'toyota-land-cruiser-prado-2021', 'audi-e-tron-sportback-sline-2021'
+  'mercedes-s-class-amg-2021', 'toyota-land-cruiser-prado-2021', 'audi-e-tron-sportback-sline-2021', 'vw-nivus-2021'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
