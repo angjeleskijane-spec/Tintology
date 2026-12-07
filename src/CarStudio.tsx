@@ -245,14 +245,14 @@ function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt'
     85: { color: '#0A0D11', opacity: 0.85, blend: 0.74 },
     95: { color: '#000000', opacity: 0.95, blend: 0.86 },
   };
-  // Golf GTI / RS6 calibrated anchor: percentage-aligned darkness.
+  // Golf GTI / RS6 calibrated anchor: same precise tinting logic as standardStops.
   const sixtyFiveAnchorStops: Record<number, { color: string; opacity: number; blend: number }> = {
     12: { color: '#C2CBD3', opacity: 0.12, blend: 0.10 },
-    30: { color: '#8A959F', opacity: 0.30, blend: 0.24 },
-    50: { color: '#59636D', opacity: 0.50, blend: 0.42 },
-    65: { color: '#343E48', opacity: 0.65, blend: 0.56 },
-    85: { color: '#0A0D11', opacity: 0.85, blend: 0.74 },
-    95: { color: '#000000', opacity: 0.95, blend: 0.86 },
+    30: { color: '#000000', opacity: 0.30, blend: 0.52 },
+    50: { color: '#000000', opacity: 0.70, blend: 0.66 },
+    65: { color: '#000000', opacity: 0.85, blend: 0.76 },
+    85: { color: '#000000', opacity: 0.96, blend: 0.92 },
+    95: { color: '#000000', opacity: 0.99, blend: 0.94 },
   };
   // Passat calibrated anchor: percentage-aligned darkness.
   const eightyFiveAnchorStops: Record<number, { color: string; opacity: number; blend: number }> = {
