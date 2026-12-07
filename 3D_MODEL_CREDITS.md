@@ -60,3 +60,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Audi E-Tron Sportback Sline 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/audi-e-tron-sportback-sline-2021-af0018f62c62451cbcbd74d769cd686b) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Volkswagen Nivus 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/volkswagen-nivus-2021-0c570ea08943467fa519d1823e9a7e53) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Porsche Panamera GTS 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/porsche-panamera-gts-2019-eee4b9e19a3b47eb928388d2745a220a) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Porsche Taycan 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/porsche-taycan-2020-58eabf784de44202b7b73abf9da78549) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
