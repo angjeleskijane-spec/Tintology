@@ -93,27 +93,27 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'lamborghini-huracan-evo-2019', brand: 'Lamborghini', model: 'Huracán EVO (2019)', category: 'coupe', uid: 'b1dc0877da6c490ebf8f8c5464904bc3', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/lamborghini-huracan-evo-2019-b1dc0877da6c490ebf8f8c5464904bc3' },
   { id: 'vw-touareg-2019', brand: 'Volkswagen', model: 'Touareg (2019)', category: 'suv', uid: '7f8f7de393c84ad9a6d456e0d763db5d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volkswagen-touareg-2019-7f8f7de393c84ad9a6d456e0d763db5d' },
   { id: 'audi-a5-coupe-2020', brand: 'Audi', model: 'A5 Coupe (2020)', category: 'coupe', uid: '6fe670b9fb0a466f8d1beef31f289d00', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-a5-coupe-2020-6fe670b9fb0a466f8d1beef31f289d00' },
-  { id: 'mercedes-amg-gt-black-series-2021', brand: 'Mercedes-AMG', model: 'GT Black Series (2021)', category: 'coupe', uid: '5828a1d921ba478f985edbd3debd5338', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-amg-gt-black-series-2021-low-poly-5828a1d921ba478f985edbd3debd5338' },
+  { id: 'mercedes-amg-gt-black-series-2021', brand: 'Mercedes-Benz', model: 'GT Black Series (2021)', category: 'coupe', uid: '5828a1d921ba478f985edbd3debd5338', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-amg-gt-black-series-2021-low-poly-5828a1d921ba478f985edbd3debd5338' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
 const APPROVED_CAR_MODEL_ORDER = [
-  'porsche-911-gt3-rs-2019', 'porsche-911-930', 'audi-rs6-avant', 'audi-a4',
-  'audi-s3-2007', 'skoda-octavia-2005', 'ford-mustang', 'nissan-gtr',
-  'lamborghini-huracan', 'lamborghini-urus-performante-2023', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
-  'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'fiat-tipo-2021', 'citroen-c3-2020',
+  'porsche-911-gt3-rs-2019', 'porsche-911-930', 'porsche-panamera-gts-2019', 'porsche-taycan-2020',
+  'porsche-cayenne-gts-coupe-2020', 'audi-rs6-avant', 'audi-a4', 'audi-s3-2007',
+  'audi-rs5-sportback-2020', 'audi-sq8-2019', 'audi-q3-sportback-2020', 'audi-e-tron-sportback-sline-2021',
+  'audi-q8-sline-2019', 'audi-a5-coupe-2020', 'skoda-octavia-2005', 'ford-mustang',
+  'nissan-gtr', 'lamborghini-huracan', 'lamborghini-urus-performante-2023', 'lamborghini-urus-2019',
+  'lamborghini-aventador-svj-2019', 'lamborghini-huracan-evo-2019', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
+  'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021',
+  'mercedes-amg-gt-black-series-2021', 'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'vw-arteon-2021',
+  'vw-nivus-2021', 'vw-touareg-2019', 'fiat-tipo-2021', 'citroen-c3-2020',
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-x6-m-2016',
-  'bmw-m5-e60-2009', 'lamborghini-urus-2019', 'land-rover-discovery-sport-2020', 'bmw-x5m-competition-2020',
-  'hyundai-veloster-n-2019', 'vw-arteon-2021', 'audi-rs5-sportback-2020', 'bmw-m2-cs-2020',
-  'hyundai-tucson-2021', 'alfa-romeo-giulia-gtam-2021', 'bmw-7-series-m-long-2020', 'bmw-6-series-gt-m-sport-2020',
-  'toyota-supra-2020', 'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'jaguar-f-pace-svr-2019',
-  'mercedes-c63s-amg-coupe-2019', 'generic-luxury-suv-2019', 'audi-sq8-2019', 'audi-q3-sportback-2020',
-  'mercedes-s-class-amg-2021', 'toyota-land-cruiser-prado-2021', 'audi-e-tron-sportback-sline-2021', 'vw-nivus-2021',
-  'porsche-panamera-gts-2019', 'porsche-taycan-2020', 'porsche-cayenne-gts-coupe-2020', 'rolls-royce-cullinan-2019',
-  'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021', 'bmw-x7-2019',
-  'audi-q8-sline-2019', 'lamborghini-aventador-svj-2019', 'mclaren-765lt-2021', 'bugatti-chiron-pur-sport-2021',
-  'land-rover-discovery-sport-hse-2019', 'maserati-levante-trofeo-2019', 'lamborghini-huracan-evo-2019', 'vw-touareg-2019',
-  'audi-a5-coupe-2020', 'mercedes-amg-gt-black-series-2021'
+  'bmw-m5-e60-2009', 'bmw-x5m-competition-2020', 'bmw-m2-cs-2020', 'bmw-7-series-m-long-2020',
+  'bmw-6-series-gt-m-sport-2020', 'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021',
+  'bmw-x7-2019', 'land-rover-discovery-sport-2020', 'land-rover-discovery-sport-hse-2019', 'hyundai-veloster-n-2019',
+  'hyundai-tucson-2021', 'alfa-romeo-giulia-gtam-2021', 'toyota-supra-2020', 'toyota-land-cruiser-prado-2021',
+  'jaguar-f-pace-svr-2019', 'generic-luxury-suv-2019', 'rolls-royce-cullinan-2019', 'mclaren-765lt-2021',
+  'bugatti-chiron-pur-sport-2021', 'maserati-levante-trofeo-2019'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
