@@ -78,6 +78,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'vw-nivus-2021', brand: 'Volkswagen', model: 'Nivus (2021)', category: 'hatchback', uid: '0c570ea08943467fa519d1823e9a7e53', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volkswagen-nivus-2021-0c570ea08943467fa519d1823e9a7e53' },
   { id: 'porsche-panamera-gts-2019', brand: 'Porsche', model: 'Panamera GTS (2019)', category: 'sedan', uid: 'eee4b9e19a3b47eb928388d2745a220a', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/porsche-panamera-gts-2019-eee4b9e19a3b47eb928388d2745a220a' },
   { id: 'porsche-taycan-2020', brand: 'Porsche', model: 'Taycan (2020)', category: 'coupe', uid: '58eabf784de44202b7b73abf9da78549', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/porsche-taycan-2020-58eabf784de44202b7b73abf9da78549' },
+  { id: 'porsche-cayenne-gts-coupe-2020', brand: 'Porsche', model: 'Cayenne GTS Coupe (2020)', category: 'suv', uid: 'c56a010057c84653b300659caed1bd1d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/porsche-cayenne-gts-coupe-2020-c56a010057c84653b300659caed1bd1d' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -93,7 +94,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'toyota-supra-2020', 'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'jaguar-f-pace-svr-2019',
   'mercedes-c63s-amg-coupe-2019', 'generic-luxury-suv-2019', 'audi-sq8-2019', 'audi-q3-sportback-2020',
   'mercedes-s-class-amg-2021', 'toyota-land-cruiser-prado-2021', 'audi-e-tron-sportback-sline-2021', 'vw-nivus-2021',
-  'porsche-panamera-gts-2019', 'porsche-taycan-2020'
+  'porsche-panamera-gts-2019', 'porsche-taycan-2020', 'porsche-cayenne-gts-coupe-2020'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
