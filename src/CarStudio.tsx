@@ -86,6 +86,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'bmw-x7-2019', brand: 'BMW', model: 'X7 (2019)', category: 'suv', uid: 'e38b804794bb4c4083c01049ca5d43a2', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/bmw-x7-2019-e38b804794bb4c4083c01049ca5d43a2' },
   { id: 'audi-q8-sline-2019', brand: 'Audi', model: 'Q8 S-Line (2019)', category: 'suv', uid: 'd205c5a4b65a48a89589d21de6776945', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/lowpoly-audi-q8-s-line-2019-d205c5a4b65a48a89589d21de6776945' },
   { id: 'lamborghini-aventador-svj-2019', brand: 'Lamborghini', model: 'Aventador SVJ (2019)', category: 'coupe', uid: 'c2366f3d17f54276be569efec1a93561', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/lowpoly-lamborghini-aventador-svj-2019-c2366f3d17f54276be569efec1a93561' },
+  { id: 'mclaren-765lt-2021', brand: 'McLaren', model: '765LT (2021)', category: 'coupe', uid: '96c6bb14737f4c7b9862496d9e3eaa4b', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mclaren-765lt-2021-96c6bb14737f4c7b9862496d9e3eaa4b' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -103,7 +104,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'mercedes-s-class-amg-2021', 'toyota-land-cruiser-prado-2021', 'audi-e-tron-sportback-sline-2021', 'vw-nivus-2021',
   'porsche-panamera-gts-2019', 'porsche-taycan-2020', 'porsche-cayenne-gts-coupe-2020', 'rolls-royce-cullinan-2019',
   'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021', 'bmw-x7-2019',
-  'audi-q8-sline-2019', 'lamborghini-aventador-svj-2019'
+  'audi-q8-sline-2019', 'lamborghini-aventador-svj-2019', 'mclaren-765lt-2021'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
