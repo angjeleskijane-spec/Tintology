@@ -581,7 +581,7 @@ export default function CarStudio({ content, onBook }: Props) {
     const applyPlateTexture = (material: SketchfabMaterial, url: string) => new Promise<void>((resolve) => {
       try {
         const addTexture = (api as unknown as { addTexture?: (src: string, cb: (err: unknown, ref: unknown) => void) => void }).addTexture;
-        if (!addTexture) { console.log('Tintology plate: api.addTexture missing'); return resolve(); }
+        if (!addTexture) return resolve();
         void (async () => {
           let srcUrl = url;
           // Convert to a data URI to avoid CORS/format issues; Sketchfab accepts data URIs.
@@ -594,7 +594,6 @@ export default function CarStudio({ content, onBook }: Props) {
             }
           } catch { /* fall back to plain url */ }
           addTexture.call(api, srcUrl, (error: unknown, textureRef: unknown) => {
-          console.log('Tintology plate addTexture result', error, textureRef, url);
           if (error || !textureRef) return resolve();
           const cloned = JSON.parse(JSON.stringify(material)) as SketchfabMaterial;
           cloned.channels = cloned.channels || {};
@@ -602,16 +601,7 @@ export default function CarStudio({ content, onBook }: Props) {
           const old = { ...(cloned.channels[key] || {}) } as Record<string, unknown>;
           delete old.textureUid; delete old.texture_url; delete old.textureUrl;
           cloned.channels[key] = { ...old, enable: true, color: [1, 1, 1], texture: { uid: String(textureRef) } };
-          api.setMaterial(cloned, () => {
-            try {
-              api.getMaterialList((_e2, m2) => {
-                const after = (m2 || []).find((x) => x.stateSetID === material.stateSetID);
-                const ch = after?.channels?.[key] || {};
-                console.log('Tintology plate after setMaterial', key, JSON.stringify({ color: ch.color, texture: ch.texture, enable: ch.enable }));
-                resolve();
-              });
-            } catch { resolve(); }
-          });
+          api.setMaterial(cloned, () => resolve());
           });
         })();
       } catch { resolve(); }
@@ -640,7 +630,6 @@ export default function CarStudio({ content, onBook }: Props) {
       // Optional custom license-plate image on models with a separate plate; automatic, no menu.
       if (PLATE_TEXTURE_URL) {
         const plateTargets = getPlateTargets();
-        console.log('Tintology plate targets', selectedModelId, PLATE_TEXTURE_URL, plateTargets.map((m) => `${m.stateSetID}:${m.name}`));
         for (const original of plateTargets) {
           if (cancelled || runId !== materialUpdateRunRef.current) return;
           await applyPlateTexture(original, PLATE_TEXTURE_URL);
