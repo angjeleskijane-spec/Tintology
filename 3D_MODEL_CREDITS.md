@@ -66,3 +66,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **BMW X6M Competition 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-x6m-competition-2020-163fa6278a41469c9caa68e429864543) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **BMW IX3 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-ix3-2021-36eddd437f72494685623861d8d8bf6d) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **BMW X7 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-x7-2019-e38b804794bb4c4083c01049ca5d43a2) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **LowPoly Lamborghini Aventador SVJ 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/lowpoly-lamborghini-aventador-svj-2019-c2366f3d17f54276be569efec1a93561) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
