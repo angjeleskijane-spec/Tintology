@@ -68,3 +68,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **BMW X7 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-x7-2019-e38b804794bb4c4083c01049ca5d43a2) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **LowPoly Lamborghini Aventador SVJ 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/lowpoly-lamborghini-aventador-svj-2019-c2366f3d17f54276be569efec1a93561) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **McLaren 765LT 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/mclaren-765lt-2021-96c6bb14737f4c7b9862496d9e3eaa4b) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Bugatti Chiron Pur Sport 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/bugatti-chiron-pur-sport-2021-dbba6981d9fc4394a58ef7dcae62ad4d) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
