@@ -221,29 +221,29 @@ function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt'
   // Audi A4 (B5): keep its calibrated tone, with darkness aligned to percentage.
   const audiStops: Record<number, { color: string; opacity: number; blend: number }> = {
     12: { color: '#2A3037', opacity: 0.24, blend: 0.78 },
-    30: { color: '#171B20', opacity: 0.34, blend: 0.82 },
-    50: { color: '#080B0F', opacity: 0.50, blend: 0.88 },
-    65: { color: '#020305', opacity: 0.65, blend: 0.92 },
-    85: { color: '#000000', opacity: 0.85, blend: 0.95 },
-    95: { color: '#000000', opacity: 0.95, blend: 0.97 },
+    30: { color: '#000000', opacity: 0.30, blend: 0.82 },
+    50: { color: '#000000', opacity: 0.70, blend: 0.88 },
+    65: { color: '#000000', opacity: 0.85, blend: 0.92 },
+    85: { color: '#000000', opacity: 0.96, blend: 0.95 },
+    95: { color: '#000000', opacity: 0.99, blend: 0.97 },
   };
   // Nissan GT-R: keep charcoal/glass character, with darkness aligned to percentage.
   const nissanStops: Record<number, { color: string; opacity: number; blend: number }> = {
     12: { color: '#77838E', opacity: 0.22, blend: 0.60 },
-    30: { color: '#56616B', opacity: 0.30, blend: 0.70 },
-    50: { color: '#252D35', opacity: 0.50, blend: 0.80 },
-    65: { color: '#111820', opacity: 0.65, blend: 0.88 },
-    85: { color: '#05080C', opacity: 0.85, blend: 0.94 },
-    95: { color: '#000000', opacity: 0.95, blend: 0.97 },
+    30: { color: '#000000', opacity: 0.30, blend: 0.70 },
+    50: { color: '#000000', opacity: 0.70, blend: 0.80 },
+    65: { color: '#000000', opacity: 0.85, blend: 0.88 },
+    85: { color: '#000000', opacity: 0.96, blend: 0.94 },
+    95: { color: '#000000', opacity: 0.99, blend: 0.97 },
   };
   // Calibrated vehicles: keep tone, but make each percentage visually accurate.
   const mercedesG63Stops: Record<number, { color: string; opacity: number; blend: number }> = {
     12: { color: '#C2CBD3', opacity: 0.12, blend: 0.10 },
-    30: { color: '#8A959F', opacity: 0.30, blend: 0.24 },
-    50: { color: '#59636D', opacity: 0.50, blend: 0.42 },
-    65: { color: '#343E48', opacity: 0.65, blend: 0.56 },
-    85: { color: '#0A0D11', opacity: 0.85, blend: 0.74 },
-    95: { color: '#000000', opacity: 0.95, blend: 0.86 },
+    30: { color: '#000000', opacity: 0.30, blend: 0.24 },
+    50: { color: '#000000', opacity: 0.70, blend: 0.42 },
+    65: { color: '#000000', opacity: 0.85, blend: 0.56 },
+    85: { color: '#000000', opacity: 0.96, blend: 0.74 },
+    95: { color: '#000000', opacity: 0.99, blend: 0.86 },
   };
   // Golf GTI / RS6 calibrated anchor: same precise tinting logic as standardStops.
   const sixtyFiveAnchorStops: Record<number, { color: string; opacity: number; blend: number }> = {
@@ -257,11 +257,11 @@ function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt'
   // Passat calibrated anchor: percentage-aligned darkness.
   const eightyFiveAnchorStops: Record<number, { color: string; opacity: number; blend: number }> = {
     12: { color: '#C2CBD3', opacity: 0.12, blend: 0.10 },
-    30: { color: '#8A959F', opacity: 0.30, blend: 0.24 },
-    50: { color: '#59636D', opacity: 0.50, blend: 0.42 },
-    65: { color: '#343E48', opacity: 0.65, blend: 0.56 },
-    85: { color: '#0A0D11', opacity: 0.85, blend: 0.74 },
-    95: { color: '#000000', opacity: 0.95, blend: 0.86 },
+    30: { color: '#000000', opacity: 0.30, blend: 0.24 },
+    50: { color: '#000000', opacity: 0.70, blend: 0.42 },
+    65: { color: '#000000', opacity: 0.85, blend: 0.56 },
+    85: { color: '#000000', opacity: 0.96, blend: 0.74 },
+    95: { color: '#000000', opacity: 0.99, blend: 0.86 },
   };
   // Nissan GT-R R35 experiment: use the proven Audi A4 visual calibration
   // as the reference instead of the previous Nissan-specific cloudy/glassy
