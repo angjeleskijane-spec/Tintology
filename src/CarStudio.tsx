@@ -602,7 +602,16 @@ export default function CarStudio({ content, onBook }: Props) {
           const old = { ...(cloned.channels[key] || {}) } as Record<string, unknown>;
           delete old.textureUid; delete old.texture_url; delete old.textureUrl;
           cloned.channels[key] = { ...old, enable: true, color: [1, 1, 1], texture: { uid: String(textureRef) } };
-          api.setMaterial(cloned, () => resolve());
+          api.setMaterial(cloned, () => {
+            try {
+              api.getMaterialList((_e2, m2) => {
+                const after = (m2 || []).find((x) => x.stateSetID === material.stateSetID);
+                const ch = after?.channels?.[key] || {};
+                console.log('Tintology plate after setMaterial', key, JSON.stringify({ color: ch.color, texture: ch.texture, enable: ch.enable }));
+                resolve();
+              });
+            } catch { resolve(); }
+          });
           });
         })();
       } catch { resolve(); }
