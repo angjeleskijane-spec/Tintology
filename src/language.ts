@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 
-export type Language = 'mk' | 'sq' | 'en';
+export type Language = 'mk' | 'sq' | 'en' | 'sr';
 
 const STORAGE_KEY = 'tintology_language';
-const isLanguage = (value: unknown): value is Language => value === 'mk' || value === 'sq' || value === 'en';
+const isLanguage = (value: unknown): value is Language => value === 'mk' || value === 'sq' || value === 'en' || value === 'sr';
 
 function readStoredLanguage(): Language {
   try {
