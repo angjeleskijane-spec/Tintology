@@ -65,3 +65,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **BMW M8 Competition Coupe 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-m8-competition-coupe-2020-0c01f4ad5d55461397aef3cb294f0456) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **BMW X6M Competition 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-x6m-competition-2020-163fa6278a41469c9caa68e429864543) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **BMW IX3 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-ix3-2021-36eddd437f72494685623861d8d8bf6d) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **BMW X7 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-x7-2019-e38b804794bb4c4083c01049ca5d43a2) — **Editorial license** (editorial use only; NOT commercial; not downloadable).

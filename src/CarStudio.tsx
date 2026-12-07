@@ -83,6 +83,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'bmw-m8-competition-coupe-2020', brand: 'BMW', model: 'M8 Competition Coupe (2020)', category: 'coupe', uid: '0c01f4ad5d55461397aef3cb294f0456', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/bmw-m8-competition-coupe-2020-0c01f4ad5d55461397aef3cb294f0456' },
   { id: 'bmw-x6m-competition-2020', brand: 'BMW', model: 'X6 M Competition (2020)', category: 'suv', uid: '163fa6278a41469c9caa68e429864543', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/bmw-x6m-competition-2020-163fa6278a41469c9caa68e429864543' },
   { id: 'bmw-ix3-2021', brand: 'BMW', model: 'iX3 (2021)', category: 'suv', uid: '36eddd437f72494685623861d8d8bf6d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/bmw-ix3-2021-36eddd437f72494685623861d8d8bf6d' },
+  { id: 'bmw-x7-2019', brand: 'BMW', model: 'X7 (2019)', category: 'suv', uid: 'e38b804794bb4c4083c01049ca5d43a2', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/bmw-x7-2019-e38b804794bb4c4083c01049ca5d43a2' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -99,7 +100,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'mercedes-c63s-amg-coupe-2019', 'generic-luxury-suv-2019', 'audi-sq8-2019', 'audi-q3-sportback-2020',
   'mercedes-s-class-amg-2021', 'toyota-land-cruiser-prado-2021', 'audi-e-tron-sportback-sline-2021', 'vw-nivus-2021',
   'porsche-panamera-gts-2019', 'porsche-taycan-2020', 'porsche-cayenne-gts-coupe-2020', 'rolls-royce-cullinan-2019',
-  'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021'
+  'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021', 'bmw-x7-2019'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
