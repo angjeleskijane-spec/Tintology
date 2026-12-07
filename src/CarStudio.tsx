@@ -358,6 +358,8 @@ const CALIPER_COLORS = [
 // Chrome that shares the body `paint` material can never be isolated.
 const MODEL_CHROME_MATERIAL_IDS: Record<string, number[]> = {
   'porsche-911-930': [8],
+  // Porsche 911 GT3 RS 2019 (SQUIR3D): separate `chrome` material id 6. NOTE: Editorial license.
+  'porsche-911-gt3-rs-2019': [6],
 };
 
 function isGlassLikeName(name = '') { return /glass|window|windshield|windscreen|glazing|fenster|vitre|parabrisas|стакл|стакло/i.test(name); }
