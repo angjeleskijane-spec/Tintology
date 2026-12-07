@@ -58,6 +58,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'bmw-x5m-competition-2020', brand: 'BMW', model: 'X5 M Competition (2020)', category: 'suv', uid: '19aa46aacc1b480eb2b9868e2cd4c660', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/bmw-x5m-competition-2020-19aa46aacc1b480eb2b9868e2cd4c660' },
   { id: 'hyundai-veloster-n-2019', brand: 'Hyundai', model: 'Veloster N (2019)', category: 'hatchback', uid: '918213b6a2d64d38ad64b68bd8f302fa', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/hyundai-veloster-n-2019-918213b6a2d64d38ad64b68bd8f302fa' },
   { id: 'vw-arteon-2021', brand: 'Volkswagen', model: 'Arteon (2021)', category: 'sedan', uid: '6fd6354a152343f4bc55cb1c2136d0d7', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volkswagen-arteon-2021-6fd6354a152343f4bc55cb1c2136d0d7' },
+  { id: 'audi-rs5-sportback-2020', brand: 'Audi', model: 'RS5 Sportback (2020)', category: 'hatchback', uid: 'e06e71e893a242638654f3992f181016', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-rs5-sportback-2020-e06e71e893a242638654f3992f181016' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -68,7 +69,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'fiat-tipo-2021', 'citroen-c3-2020',
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-x6-m-2016',
   'bmw-m5-e60-2009', 'lamborghini-urus-2019', 'land-rover-discovery-sport-2020', 'bmw-x5m-competition-2020',
-  'hyundai-veloster-n-2019', 'vw-arteon-2021'
+  'hyundai-veloster-n-2019', 'vw-arteon-2021', 'audi-rs5-sportback-2020'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>

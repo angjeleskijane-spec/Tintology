@@ -41,3 +41,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **BMW X5M Competition 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-x5m-competition-2020-19aa46aacc1b480eb2b9868e2cd4c660) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Hyundai Veloster N 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/hyundai-veloster-n-2019-918213b6a2d64d38ad64b68bd8f302fa) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Volkswagen Arteon 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/volkswagen-arteon-2021-6fd6354a152343f4bc55cb1c2136d0d7) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Audi RS5 Sportback 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/audi-rs5-sportback-2020-e06e71e893a242638654f3992f181016) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
