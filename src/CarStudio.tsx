@@ -821,7 +821,7 @@ export default function CarStudio({ content, onBook }: Props) {
               )}
               {getCaliperTargets().length > 0 && (
                 <div className="mt-3 rounded-[10px] border border-line bg-ink-950 p-3">
-                  <label className="mb-2 block text-sm text-fg">Боја на клипестите на кочниците (сепата)</label>
+                  <label className="mb-2 block text-sm text-fg">Боја на клипестите на кочниците</label>
                   <select value={caliperColor} onChange={(e) => { setService('wrap'); setCaliperColor(e.target.value); }} className={selectClass}>
                     <option value="">Оригинално</option>
                     {CALIPER_COLORS.map((c) => <option key={c.color} value={c.color}>{c.label}</option>)}
