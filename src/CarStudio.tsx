@@ -178,7 +178,8 @@ function setMaterialTint(original: SketchfabMaterial, color: string, options: { 
   // the glazing into a solid painted surface and is the main cause of the
   // matte/plastic appearance reported in V16.11.
   const blend = Math.max(0, Math.min(0.96, options.blend ?? 0.38));
-  const mixed = base.slice(0, 3).map((value: number, index: number) => Math.max(0, Math.min(1, value * (1 - blend) + tint[index] * blend)));
+  // No white mixing: color the glass a pure `tint`, never blend in the original (often white) base.
+  const mixed = tint.slice(0, 3).map((value: number) => Math.max(0, Math.min(1, value)));
   material.channels[channelName] = { ...existing, enable: true, color: mixed };
   if (options.roughness !== undefined) material.channels.RoughnessPBR = { ...(material.channels.RoughnessPBR || {}), enable: true, factor: options.roughness };
   if (options.metalness !== undefined) material.channels.MetalnessPBR = { ...(material.channels.MetalnessPBR || {}), enable: true, factor: options.metalness };
