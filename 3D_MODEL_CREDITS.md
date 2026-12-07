@@ -43,3 +43,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Volkswagen Arteon 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/volkswagen-arteon-2021-6fd6354a152343f4bc55cb1c2136d0d7) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Audi RS5 Sportback 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/audi-rs5-sportback-2020-e06e71e893a242638654f3992f181016) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **BMW M2 CS 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-m2-cs-2020-d494504479f843a397dc80c2819e986d) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Hyundai Tucson 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/hyundai-tucson-2021-c564f16d7d3b4b2e8cb3b9a5624bd25e) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
