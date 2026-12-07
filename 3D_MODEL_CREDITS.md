@@ -63,3 +63,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Porsche Taycan 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/porsche-taycan-2020-58eabf784de44202b7b73abf9da78549) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Rolls-Royce Cullinan 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/rolls-royce-cullinan-2019-4f157680d80e400aa0854dbde25b5905) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **BMW M8 Competition Coupe 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-m8-competition-coupe-2020-0c01f4ad5d55461397aef3cb294f0456) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **BMW X6M Competition 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-x6m-competition-2020-163fa6278a41469c9caa68e429864543) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
