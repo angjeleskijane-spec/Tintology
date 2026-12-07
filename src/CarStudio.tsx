@@ -148,6 +148,9 @@ function paintSurfaceMaterial(original: SketchfabMaterial, color: string, finish
   updated.channels[key] = { ...old, enable: true, color: target.slice(0, 3).map((v: number) => Math.max(0, Math.min(1, v))) };
   updated.channels.RoughnessPBR = { ...(updated.channels.RoughnessPBR || {}), enable: true, factor: finish.roughness };
   updated.channels.MetalnessPBR = { ...(updated.channels.MetalnessPBR || {}), enable: true, factor: finish.metalness };
+  // Avoid original red bleeding through emissive layers.
+  updated.channels.EmissiveColor = { ...(updated.channels.EmissiveColor || {}), enable: false, color: [0, 0, 0], factor: 0 };
+  updated.channels.EmissivePBR = { ...(updated.channels.EmissivePBR || {}), enable: false, factor: 0 };
   return updated;
 }
 
