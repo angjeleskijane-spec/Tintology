@@ -211,8 +211,8 @@ function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt'
   // Bare car glass is already 18%; the film adds the difference shown in the UI.
   const standardStops: Record<number, { color: string; opacity: number; blend: number }> = {
     12: { color: '#C2CBD3', opacity: 0.12, blend: 0.10 },
-    30: { color: '#2A3138', opacity: 0.30, blend: 0.52 },
-    50: { color: '#161B21', opacity: 0.50, blend: 0.66 },
+    30: { color: '#000000', opacity: 0.30, blend: 0.52 },
+    50: { color: '#000000', opacity: 0.50, blend: 0.66 },
     65: { color: '#000000', opacity: 0.65, blend: 0.76 },
     // 85 and 95 both clean black (no blue); 95 slightly darker.
     85: { color: '#000000', opacity: 0.65, blend: 0.76 },
