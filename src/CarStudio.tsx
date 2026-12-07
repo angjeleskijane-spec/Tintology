@@ -641,10 +641,7 @@ export default function CarStudio({ content, onBook }: Props) {
       }
       // Brake-disc recolor: only dedicated brake materials; texture stripped.
       if (caliperColor) {
-        const caliperTargets = getCaliperTargets();
-        try { (window as unknown as { __tintologyCaliper?: unknown }).__tintologyCaliper = { caliperColor, selectedModelId, targets: caliperTargets.map((m) => ({ id: m.stateSetID, name: m.name })) }; } catch {}
-        console.log('Tintology caliper', caliperColor, selectedModelId, caliperTargets.map((m) => `${m.stateSetID}:${m.name}`));
-        for (const original of caliperTargets) {
+        for (const original of getCaliperTargets()) {
           if (cancelled || runId !== materialUpdateRunRef.current) return;
           await applyMaterial(solidMaterial(original, caliperColor, 0.45, 0.3));
         }
