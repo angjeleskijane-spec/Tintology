@@ -55,3 +55,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Generic Luxury SUV 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/generic-luxury-suv-2019-dbb56c610f5848aca7b19a072baa9f43) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Audi SQ8 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/audi-sq8-2019-5b5cd8d52e954ac2bdfbf11480a76c8a) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Audi Q3 Sportback 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/audi-q3-sportback-2020-dca907a79cd74a25b284d8d12e3732ae) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Mercedes-Benz S-Class AMG 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/mercedes-benz-s-class-amg-2021-47d0f7cb675347529aea747ac38f3fad) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
