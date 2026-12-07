@@ -213,7 +213,7 @@ function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt'
     12: { color: '#C2CBD3', opacity: 0.12, blend: 0.10 },
     30: { color: '#000000', opacity: 0.30, blend: 0.52 },
     50: { color: '#000000', opacity: 0.50, blend: 0.66 },
-    65: { color: '#000000', opacity: 0.65, blend: 0.76 },
+    65: { color: '#000000', opacity: 0.99, blend: 0.76 },
     // 85 clean black, slightly lighter than 95.
     85: { color: '#000000', opacity: 0.85, blend: 0.92 },
     95: { color: '#000000', opacity: 0.99, blend: 0.94 },
