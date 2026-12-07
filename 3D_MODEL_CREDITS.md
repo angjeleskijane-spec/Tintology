@@ -73,3 +73,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Maserati Levante Trofeo 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/maserati-levante-trofeo-2019-7941c076227b4599ad8f95974b59302e) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Lamborghini Huracan Evo 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/lamborghini-huracan-evo-2019-b1dc0877da6c490ebf8f8c5464904bc3) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Volkswagen Touareg 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/volkswagen-touareg-2019-7f8f7de393c84ad9a6d456e0d763db5d) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Audi RS6 Avant 2020** - model by [SQUIR3D](https://sketchfab.com/3d-models/audi-rs6-avant-2020-d39668258b854aafbb64fd6229e15c53) - **Editorial license** (editorial use only; NOT commercial; not downloadable).
