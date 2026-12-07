@@ -69,7 +69,7 @@ const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
   ARCHIVED_CAR_MODELS.filter((car) => car.id === id),
 );
 
-const VLT_OPTIONS = [30, 50, 65, 85, 95];
+const VLT_OPTIONS = [95];
 const BASE_GLASS_DARKNESS = 18;
 const WRAP_FINISHES = [
   { id: 'gloss', label: 'Gloss / Сјај', roughness: 0.18, metalness: 0.18 },
@@ -201,7 +201,7 @@ function setMaterialTint(original: SketchfabMaterial, color: string, options: { 
   }
   return material;
 }
-function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt' | 'xr88' | 'chameleon' = 'vlt', options: { applyOpacity?: boolean; blendOverride?: number; calibration?: 'audi-a4' | 'nissan-gtr' | 'mercedes-g63' | 'vw-golf-gti-mk2' | 'audi-rs6-avant' | 'vw-passat-pro-2025' } = {}) {
+function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt' = 'vlt', options: { applyOpacity?: boolean; blendOverride?: number; calibration?: 'audi-a4' | 'nissan-gtr' | 'mercedes-g63' | 'vw-golf-gti-mk2' | 'audi-rs6-avant' | 'vw-passat-pro-2025' } = {}) {
   // The user-facing percentage is the total darkness of glass + film.
   // Bare car glass is already 18%; the film adds the difference shown in the UI.
   const standardStops: Record<number, { color: string; opacity: number; blend: number }> = {
@@ -281,9 +281,9 @@ function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt'
   const audiBlendStops: Record<number, number> = { 12: 0.10, 30: 0.24, 50: 0.42, 65: 0.56, 85: 0.74, 95: 0.86 };
   const audiBlend = mix(audiBlendStops[lower], audiBlendStops[upper]);
   const calibratedBlend = mix(stops[lower].blend, stops[upper].blend);
-  const tint = film === 'chameleon' ? '#7187b8' : film === 'xr88' ? '#c5d0da' : color;
+  const tint = color;
   return setMaterialTint(original, tint, {
-    blend: options.blendOverride ?? ((options.calibration === 'nissan-gtr' || options.calibration === 'mercedes-g63' || options.calibration === 'vw-golf-gti-mk2' || options.calibration === 'audi-rs6-avant' || options.calibration === 'vw-passat-pro-2025') ? calibratedBlend : options.calibration === 'audi-a4' ? audiBlend : film === 'chameleon' ? 0.42 : film === 'xr88' ? 0.32 : calibratedBlend),
+    blend: options.blendOverride ?? ((options.calibration === 'nissan-gtr' || options.calibration === 'mercedes-g63' || options.calibration === 'vw-golf-gti-mk2' || options.calibration === 'audi-rs6-avant' || options.calibration === 'vw-passat-pro-2025') ? calibratedBlend : options.calibration === 'audi-a4' ? audiBlend : calibratedBlend),
     // Keep glazing glossy and non-metallic to avoid a pale, plastic haze.
     // Real tinted glass stays reflective, so every model gets a low roughness
     // and zero metalness unless it has a dedicated calibration preset.
@@ -422,7 +422,7 @@ export default function CarStudio({ content, onBook }: Props) {
       const saved = Number(window.localStorage.getItem('tintology-glass-vlt'));
       if (VLT_OPTIONS.includes(saved)) return saved;
     } catch {}
-    return 50;
+    return 95;
   });
   // The selected percentage applies to every car model.
   const effectiveGlassVlt = glassVlt;
