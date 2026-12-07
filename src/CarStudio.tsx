@@ -63,6 +63,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'hyundai-tucson-2021', brand: 'Hyundai', model: 'Tucson (2021)', category: 'suv', uid: 'c564f16d7d3b4b2e8cb3b9a5624bd25e', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/hyundai-tucson-2021-c564f16d7d3b4b2e8cb3b9a5624bd25e' },
   { id: 'alfa-romeo-giulia-gtam-2021', brand: 'Alfa Romeo', model: 'Giulia GTAm (2021)', category: 'sedan', uid: '00e0900f0b644b87bf0013588c121f21', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/alfa-romeo-giulia-gtam-2021-00e0900f0b644b87bf0013588c121f21' },
   { id: 'bmw-7-series-m-long-2020', brand: 'BMW', model: '7 Series M Long (2020)', category: 'sedan', uid: '20c533d253f643beb719cfa2b7023d2b', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/bmw-7-series-m-long-2020-20c533d253f643beb719cfa2b7023d2b' },
+  { id: 'bmw-6-series-gt-m-sport-2020', brand: 'BMW', model: '6 Series GT M-sport (2020)', category: 'hatchback', uid: '6d0d1d2356884685863e858894b6364e', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/bmw-6-series-gt-m-sport-2020-6d0d1d2356884685863e858894b6364e' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -74,7 +75,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-x6-m-2016',
   'bmw-m5-e60-2009', 'lamborghini-urus-2019', 'land-rover-discovery-sport-2020', 'bmw-x5m-competition-2020',
   'hyundai-veloster-n-2019', 'vw-arteon-2021', 'audi-rs5-sportback-2020', 'bmw-m2-cs-2020',
-  'hyundai-tucson-2021', 'alfa-romeo-giulia-gtam-2021', 'bmw-7-series-m-long-2020'
+  'hyundai-tucson-2021', 'alfa-romeo-giulia-gtam-2021', 'bmw-7-series-m-long-2020', 'bmw-6-series-gt-m-sport-2020'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
