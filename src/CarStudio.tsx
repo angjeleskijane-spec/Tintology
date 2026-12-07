@@ -322,6 +322,17 @@ const MODEL_BODY_MATERIAL_IDS: Record<string, number[]> = {
   'mercedes-a45s-amg-4matic-2020': [9, 6],
 };
 
+// Per-model license-plate materials that receive a custom plate image, applied
+// automatically (no menu control) only when a separate plate material exists.
+const MODEL_PLATE_MATERIAL_IDS: Record<string, number[]> = {
+  'porsche-911-930': [3],
+  'porsche-911-gt3-rs-2019': [8],
+};
+
+// Optional custom plate image URL (same-origin + CORS-friendly). Empty = leave
+// the original plate. NOT a user-facing control.
+const PLATE_TEXTURE_URL = '/tintology-plate.png';
+
 //function isGlassLikeName(name = '') { return /glass|window|windshield|windscreen|glazing|fenster|vitre|parabrisas|стакл|стакло/i.test(name); }
 function isGlassLikeName(name = '') { return /glass|window|windshield|windscreen|glazing|fenster|vitre|parabrisas|стакл|стакло/i.test(name); }
 function isSafeBodyCandidate(material: SketchfabMaterial) {
@@ -550,6 +561,12 @@ export default function CarStudio({ content, onBook }: Props) {
     ]);
   }, [materialRoles.body, materials, manualBodyIds, selectedModelId]);
 
+  const getPlateTargets = useCallback(() => {
+    const ids = new Set(MODEL_PLATE_MATERIAL_IDS[selectedModelId] || []);
+    if (ids.size === 0) return [];
+    return uniqueById(materials.filter((material) => ids.has(material.stateSetID) && !isGlassLikeName(material.name || '')));
+  }, [materials, selectedModelId]);
+
   useEffect(() => {
     const api = apiRef.current;
     if (!api || viewerStatus !== 'ready') return;
@@ -560,6 +577,22 @@ export default function CarStudio({ content, onBook }: Props) {
         if (error) console.error('Tintology: material update failed', error);
         resolve();
       });
+    });
+    const applyPlateTexture = (material: SketchfabMaterial, url: string) => new Promise<void>((resolve) => {
+      try {
+        const addTexture = (api as unknown as { addTexture?: (src: string, cb: (err: unknown, ref: unknown) => void) => void }).addTexture;
+        if (!addTexture) return resolve();
+        addTexture.call(api, url, (error: unknown, textureRef: unknown) => {
+          if (error || !textureRef) return resolve();
+          const cloned = JSON.parse(JSON.stringify(material)) as SketchfabMaterial;
+          cloned.channels = cloned.channels || {};
+          const key = materialColorChannel(cloned);
+          const old = { ...(cloned.channels[key] || {}) } as Record<string, unknown>;
+          delete old.textureUid; delete old.texture_url; delete old.textureUrl;
+          cloned.channels[key] = { ...old, enable: true, color: [1, 1, 1], texture: textureRef };
+          api.setMaterial(cloned, () => resolve());
+        });
+      } catch { resolve(); }
     });
     const applyBothServices = async () => {
       // Serialize the complete material pass. Sketchfab may process setMaterial
@@ -582,10 +615,17 @@ export default function CarStudio({ content, onBook }: Props) {
         if (cancelled || runId !== materialUpdateRunRef.current) return;
         await applyMaterial(paintSurfaceMaterial(original, wrapColor, finish));
       }
+      // Optional custom license-plate image on models with a separate plate; automatic, no menu.
+      if (PLATE_TEXTURE_URL) {
+        for (const original of getPlateTargets()) {
+          if (cancelled || runId !== materialUpdateRunRef.current) return;
+          await applyPlateTexture(original, PLATE_TEXTURE_URL);
+        }
+      }
     };
     void applyBothServices();
     return () => { cancelled = true; };
-  }, [viewerStatus, effectiveGlassVlt, wrapColor, wrapFinish, selectedModelId, getGlassTargets, getBodyTargets]);
+  }, [viewerStatus, effectiveGlassVlt, wrapColor, wrapFinish, selectedModelId, getGlassTargets, getBodyTargets, getPlateTargets]);
 
   const saveVehicleScreenshot = useCallback(() => {
     const api = apiRef.current;
