@@ -215,7 +215,7 @@ function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt'
     50: { color: '#000000', opacity: 0.50, blend: 0.66 },
     65: { color: '#000000', opacity: 0.99, blend: 0.76 },
     // 85 clean black, slightly lighter than 95.
-    85: { color: '#000000', opacity: 0.99, blend: 0.92 },
+    85: { color: '#000000', opacity: 0.85, blend: 0.92 },
     95: { color: '#000000', opacity: 0.99, blend: 0.94 },
   };
   // Audi A4 (B5): keep its calibrated tone, with darkness aligned to percentage.
