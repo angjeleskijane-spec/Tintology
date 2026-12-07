@@ -49,3 +49,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **BMW 6-Series GT M-sport 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-6-series-gt-m-sport-2020-6d0d1d2356884685863e858894b6364e) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Toyota Supra 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/toyota-supra-2020-a375407213d6405bbd07bb8a04bffe28) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Mercedes S-Class Coupe 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/mercedes-s-class-coupe-2019-40082e8a307b4333bfd768bb366583c5) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Mercedes-Benz G63 AMG 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/mercedes-benz-g63-amg-2019-e3b6615a2fab4389878b2fb92be37e49) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
