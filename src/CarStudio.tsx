@@ -71,6 +71,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'mercedes-c63s-amg-coupe-2019', brand: 'Mercedes-Benz', model: 'C63 S AMG Coupe (2019)', category: 'coupe', uid: '1c41be4e17144202b085252e5776d054', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-c63-s-amg-coupe-2019-1c41be4e17144202b085252e5776d054' },
   { id: 'generic-luxury-suv-2019', brand: 'Generic', model: 'Luxury SUV (2019)', category: 'suv', uid: 'dbb56c610f5848aca7b19a072baa9f43', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/generic-luxury-suv-2019-dbb56c610f5848aca7b19a072baa9f43' },
   { id: 'audi-sq8-2019', brand: 'Audi', model: 'SQ8 (2019)', category: 'suv', uid: '5b5cd8d52e954ac2bdfbf11480a76c8a', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-sq8-2019-5b5cd8d52e954ac2bdfbf11480a76c8a' },
+  { id: 'audi-q3-sportback-2020', brand: 'Audi', model: 'Q3 Sportback (2020)', category: 'suv', uid: 'dca907a79cd74a25b284d8d12e3732ae', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-q3-sportback-2020-dca907a79cd74a25b284d8d12e3732ae' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -84,7 +85,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'hyundai-veloster-n-2019', 'vw-arteon-2021', 'audi-rs5-sportback-2020', 'bmw-m2-cs-2020',
   'hyundai-tucson-2021', 'alfa-romeo-giulia-gtam-2021', 'bmw-7-series-m-long-2020', 'bmw-6-series-gt-m-sport-2020',
   'toyota-supra-2020', 'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'jaguar-f-pace-svr-2019',
-  'mercedes-c63s-amg-coupe-2019', 'generic-luxury-suv-2019', 'audi-sq8-2019'
+  'mercedes-c63s-amg-coupe-2019', 'generic-luxury-suv-2019', 'audi-sq8-2019', 'audi-q3-sportback-2020'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
