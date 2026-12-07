@@ -582,7 +582,18 @@ export default function CarStudio({ content, onBook }: Props) {
       try {
         const addTexture = (api as unknown as { addTexture?: (src: string, cb: (err: unknown, ref: unknown) => void) => void }).addTexture;
         if (!addTexture) { console.log('Tintology plate: api.addTexture missing'); return resolve(); }
-        addTexture.call(api, url, (error: unknown, textureRef: unknown) => {
+        void (async () => {
+          let srcUrl = url;
+          // Convert to a data URI to avoid CORS/format issues; Sketchfab accepts data URIs.
+          try {
+            const resp = await fetch(url);
+            if (resp.ok) {
+              const blob = await resp.blob();
+              const dataUrl = await new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result || '')); r.onerror = rej; r.readAsDataURL(blob); });
+              if (dataUrl.startsWith('data:')) srcUrl = dataUrl;
+            }
+          } catch { /* fall back to plain url */ }
+          addTexture.call(api, srcUrl, (error: unknown, textureRef: unknown) => {
           console.log('Tintology plate addTexture result', error, textureRef, url);
           if (error || !textureRef) return resolve();
           const cloned = JSON.parse(JSON.stringify(material)) as SketchfabMaterial;
@@ -592,7 +603,8 @@ export default function CarStudio({ content, onBook }: Props) {
           delete old.textureUid; delete old.texture_url; delete old.textureUrl;
           cloned.channels[key] = { ...old, enable: true, color: [1, 1, 1], texture: { uid: String(textureRef) } };
           api.setMaterial(cloned, () => resolve());
-        });
+          });
+        })();
       } catch { resolve(); }
     });
     const applyBothServices = async () => {
