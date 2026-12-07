@@ -67,6 +67,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'toyota-supra-2020', brand: 'Toyota', model: 'Supra (2020)', category: 'coupe', uid: 'a375407213d6405bbd07bb8a04bffe28', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/toyota-supra-2020-a375407213d6405bbd07bb8a04bffe28' },
   { id: 'mercedes-s-class-coupe-2019', brand: 'Mercedes-Benz', model: 'S-Class Coupe (2019)', category: 'coupe', uid: '40082e8a307b4333bfd768bb366583c5', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-s-class-coupe-2019-40082e8a307b4333bfd768bb366583c5' },
   { id: 'mercedes-g63-amg-2019', brand: 'Mercedes-Benz', model: 'G 63 AMG (2019)', category: 'suv', uid: 'e3b6615a2fab4389878b2fb92be37e49', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-benz-g63-amg-2019-e3b6615a2fab4389878b2fb92be37e49' },
+  { id: 'jaguar-f-pace-svr-2019', brand: 'Jaguar', model: 'F-Pace SVR (2019)', category: 'suv', uid: '71d3af6c297b4d6e97df1aef2dc96a41', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/jaguar-f-pace-svr-2019-71d3af6c297b4d6e97df1aef2dc96a41' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -79,7 +80,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'bmw-m5-e60-2009', 'lamborghini-urus-2019', 'land-rover-discovery-sport-2020', 'bmw-x5m-competition-2020',
   'hyundai-veloster-n-2019', 'vw-arteon-2021', 'audi-rs5-sportback-2020', 'bmw-m2-cs-2020',
   'hyundai-tucson-2021', 'alfa-romeo-giulia-gtam-2021', 'bmw-7-series-m-long-2020', 'bmw-6-series-gt-m-sport-2020',
-  'toyota-supra-2020', 'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019'
+  'toyota-supra-2020', 'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'jaguar-f-pace-svr-2019'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
