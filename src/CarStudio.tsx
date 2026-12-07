@@ -93,6 +93,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'lamborghini-huracan-evo-2019', brand: 'Lamborghini', model: 'Huracán EVO (2019)', category: 'coupe', uid: 'b1dc0877da6c490ebf8f8c5464904bc3', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/lamborghini-huracan-evo-2019-b1dc0877da6c490ebf8f8c5464904bc3' },
   { id: 'vw-touareg-2019', brand: 'Volkswagen', model: 'Touareg (2019)', category: 'suv', uid: '7f8f7de393c84ad9a6d456e0d763db5d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volkswagen-touareg-2019-7f8f7de393c84ad9a6d456e0d763db5d' },
   { id: 'audi-a5-coupe-2020', brand: 'Audi', model: 'A5 Coupe (2020)', category: 'coupe', uid: '6fe670b9fb0a466f8d1beef31f289d00', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-a5-coupe-2020-6fe670b9fb0a466f8d1beef31f289d00' },
+  { id: 'mercedes-amg-gt-black-series-2021', brand: 'Mercedes-AMG', model: 'GT Black Series (2021)', category: 'coupe', uid: '5828a1d921ba478f985edbd3debd5338', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-amg-gt-black-series-2021-low-poly-5828a1d921ba478f985edbd3debd5338' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -112,7 +113,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021', 'bmw-x7-2019',
   'audi-q8-sline-2019', 'lamborghini-aventador-svj-2019', 'mclaren-765lt-2021', 'bugatti-chiron-pur-sport-2021',
   'land-rover-discovery-sport-hse-2019', 'maserati-levante-trofeo-2019', 'lamborghini-huracan-evo-2019', 'vw-touareg-2019',
-  'audi-a5-coupe-2020'
+  'audi-a5-coupe-2020', 'mercedes-amg-gt-black-series-2021'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
