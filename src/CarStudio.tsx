@@ -178,9 +178,13 @@ function setMaterialTint(original: SketchfabMaterial, color: string, options: { 
   // the glazing into a solid painted surface and is the main cause of the
   // matte/plastic appearance reported in V16.11.
   const blend = Math.max(0, Math.min(0.96, options.blend ?? 0.38));
-  // No white mixing: color the glass a pure `tint`, never blend in the original (often white) base.
+  // No white/blue mixing: pure `tint`, no original base + no original glass texture/emissive.
   const mixed = tint.slice(0, 3).map((value: number) => Math.max(0, Math.min(1, value)));
-  material.channels[channelName] = { ...existing, enable: true, color: mixed };
+  const cleaned = { ...(existing as Record<string, unknown>) };
+  delete cleaned.texture; delete cleaned.textureUid; delete cleaned.texture_url; delete cleaned.textureUrl;
+  material.channels[channelName] = { ...cleaned, enable: true, color: mixed };
+  material.channels.EmissiveColor = { ...(material.channels.EmissiveColor || {}), enable: false, color: [0, 0, 0], factor: 0 };
+  material.channels.EmissivePBR = { ...(material.channels.EmissivePBR || {}), enable: false, factor: 0 };
   if (options.roughness !== undefined) material.channels.RoughnessPBR = { ...(material.channels.RoughnessPBR || {}), enable: true, factor: options.roughness };
   if (options.metalness !== undefined) material.channels.MetalnessPBR = { ...(material.channels.MetalnessPBR || {}), enable: true, factor: options.metalness };
   // Opacity is the actual material alpha (1 = opaque). V16.11 used
