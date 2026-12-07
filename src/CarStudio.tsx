@@ -89,6 +89,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'mclaren-765lt-2021', brand: 'McLaren', model: '765LT (2021)', category: 'coupe', uid: '96c6bb14737f4c7b9862496d9e3eaa4b', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mclaren-765lt-2021-96c6bb14737f4c7b9862496d9e3eaa4b' },
   { id: 'bugatti-chiron-pur-sport-2021', brand: 'Bugatti', model: 'Chiron Pur Sport (2021)', category: 'coupe', uid: 'dbba6981d9fc4394a58ef7dcae62ad4d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/bugatti-chiron-pur-sport-2021-dbba6981d9fc4394a58ef7dcae62ad4d' },
   { id: 'land-rover-discovery-sport-hse-2019', brand: 'Land Rover', model: 'Discovery Sport HSE (2019)', category: 'suv', uid: 'e669243f0a2f479dad2a2b59f7152c9d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/land-rover-discovery-sport-hse-2019-e669243f0a2f479dad2a2b59f7152c9d' },
+  { id: 'maserati-levante-trofeo-2019', brand: 'Maserati', model: 'Levante Trofeo (2019)', category: 'suv', uid: '7941c076227b4599ad8f95974b59302e', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/maserati-levante-trofeo-2019-7941c076227b4599ad8f95974b59302e' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -107,7 +108,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'porsche-panamera-gts-2019', 'porsche-taycan-2020', 'porsche-cayenne-gts-coupe-2020', 'rolls-royce-cullinan-2019',
   'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021', 'bmw-x7-2019',
   'audi-q8-sline-2019', 'lamborghini-aventador-svj-2019', 'mclaren-765lt-2021', 'bugatti-chiron-pur-sport-2021',
-  'land-rover-discovery-sport-hse-2019'
+  'land-rover-discovery-sport-hse-2019', 'maserati-levante-trofeo-2019'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
