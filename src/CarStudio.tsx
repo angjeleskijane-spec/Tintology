@@ -91,6 +91,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'land-rover-discovery-sport-hse-2019', brand: 'Land Rover', model: 'Discovery Sport HSE (2019)', category: 'suv', uid: 'e669243f0a2f479dad2a2b59f7152c9d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/land-rover-discovery-sport-hse-2019-e669243f0a2f479dad2a2b59f7152c9d' },
   { id: 'maserati-levante-trofeo-2019', brand: 'Maserati', model: 'Levante Trofeo (2019)', category: 'suv', uid: '7941c076227b4599ad8f95974b59302e', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/maserati-levante-trofeo-2019-7941c076227b4599ad8f95974b59302e' },
   { id: 'lamborghini-huracan-evo-2019', brand: 'Lamborghini', model: 'Huracán EVO (2019)', category: 'coupe', uid: 'b1dc0877da6c490ebf8f8c5464904bc3', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/lamborghini-huracan-evo-2019-b1dc0877da6c490ebf8f8c5464904bc3' },
+  { id: 'vw-touareg-2019', brand: 'Volkswagen', model: 'Touareg (2019)', category: 'suv', uid: '7f8f7de393c84ad9a6d456e0d763db5d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volkswagen-touareg-2019-7f8f7de393c84ad9a6d456e0d763db5d' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -109,7 +110,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'porsche-panamera-gts-2019', 'porsche-taycan-2020', 'porsche-cayenne-gts-coupe-2020', 'rolls-royce-cullinan-2019',
   'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021', 'bmw-x7-2019',
   'audi-q8-sline-2019', 'lamborghini-aventador-svj-2019', 'mclaren-765lt-2021', 'bugatti-chiron-pur-sport-2021',
-  'land-rover-discovery-sport-hse-2019', 'maserati-levante-trofeo-2019', 'lamborghini-huracan-evo-2019'
+  'land-rover-discovery-sport-hse-2019', 'maserati-levante-trofeo-2019', 'lamborghini-huracan-evo-2019', 'vw-touareg-2019'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
