@@ -55,6 +55,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'mercedes-a45s-amg-4matic-2020', brand: 'Mercedes-Benz', model: 'A45 S AMG 4Matic (2020)', category: 'hatchback', uid: 'e8b8c7a1f083407b9eb5772bc61dcac1', author: 'ddiaz-design', license: 'CC BY-NC-SA', source: 'https://sketchfab.com/3d-models/2020-mercedes-benz-a45-s-amg-4matic-e8b8c7a1f083407b9eb5772bc61dcac1' },
   { id: 'lamborghini-urus-2019', brand: 'Lamborghini', model: 'Urus (2019)', category: 'suv', uid: 'de9daa01eaf84f3f930fe5143501de44', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/lamborghini-urus-2019-de9daa01eaf84f3f930fe5143501de44' },
   { id: 'land-rover-discovery-sport-2020', brand: 'Land Rover', model: 'Discovery Sport (2020)', category: 'suv', uid: '2d0466b7f4a7403da48970307b43626f', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/land-rover-discovery-sport-2020-2d0466b7f4a7403da48970307b43626f' },
+  { id: 'bmw-x5m-competition-2020', brand: 'BMW', model: 'X5 M Competition (2020)', category: 'suv', uid: '19aa46aacc1b480eb2b9868e2cd4c660', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/bmw-x5m-competition-2020-19aa46aacc1b480eb2b9868e2cd4c660' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -64,7 +65,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'lamborghini-huracan', 'lamborghini-urus-performante-2023', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
   'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'fiat-tipo-2021', 'citroen-c3-2020',
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-x6-m-2016',
-  'bmw-m5-e60-2009', 'lamborghini-urus-2019', 'land-rover-discovery-sport-2020'
+  'bmw-m5-e60-2009', 'lamborghini-urus-2019', 'land-rover-discovery-sport-2020', 'bmw-x5m-competition-2020'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
@@ -558,11 +559,11 @@ export default function CarStudio({ content, onBook }: Props) {
   }, [materialRoles.body, materials, manualBodyIds, selectedModelId]);
 
   const getPlateTargets = useCallback(() => {
-    // Separate plate materials across models: `plate`, `plate_front`, `plate_rear`.
+    // Separate plate materials across models: `plate`, `plate_front`, `plate_rear`,
+    // `Newplate`, `Newplate_0`, etc. Match any material whose name contains `plate`.
     return uniqueById(materials.filter((material) => {
-      const name = material.name || '';
-      const isPlate = name === 'plate' || name === 'plate_front' || name === 'plate_rear';
-      return isPlate && !isGlassLikeName(name);
+      const name = (material.name || '').toLowerCase();
+      return name.includes('plate') && !isGlassLikeName(material.name || '');
     }));
   }, [materials]);
 
