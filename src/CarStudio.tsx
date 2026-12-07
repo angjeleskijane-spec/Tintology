@@ -322,15 +322,9 @@ const MODEL_BODY_MATERIAL_IDS: Record<string, number[]> = {
   'mercedes-a45s-amg-4matic-2020': [9, 6],
 };
 
-// Per-model license-plate materials that receive a custom plate image, applied
-// automatically (no menu control) only when a separate plate material exists.
-const MODEL_PLATE_MATERIAL_IDS: Record<string, number[]> = {
-  'porsche-911-930': [3],
-  'porsche-911-gt3-rs-2019': [8],
-};
-
 // Optional custom plate image URL (same-origin + CORS-friendly). Empty = leave
-// the original plate. NOT a user-facing control.
+// the original plate. NOT a user-facing control. Applied to every model that
+// exposes a separate `plate` material.
 const PLATE_TEXTURE_URL = '/tintology-plate.png';
 
 //function isGlassLikeName(name = '') { return /glass|window|windshield|windscreen|glazing|fenster|vitre|parabrisas|стакл|стакло/i.test(name); }
@@ -562,10 +556,9 @@ export default function CarStudio({ content, onBook }: Props) {
   }, [materialRoles.body, materials, manualBodyIds, selectedModelId]);
 
   const getPlateTargets = useCallback(() => {
-    const ids = new Set(MODEL_PLATE_MATERIAL_IDS[selectedModelId] || []);
-    if (ids.size === 0) return [];
-    return uniqueById(materials.filter((material) => ids.has(material.stateSetID) && !isGlassLikeName(material.name || '')));
-  }, [materials, selectedModelId]);
+    // Every listed model exposes a separate `plate` material; recolor it for all.
+    return uniqueById(materials.filter((material) => (material.name || '') === 'plate' && !isGlassLikeName(material.name || '')));
+  }, [materials]);
 
   useEffect(() => {
     const api = apiRef.current;
