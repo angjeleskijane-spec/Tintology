@@ -69,7 +69,7 @@ const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
   ARCHIVED_CAR_MODELS.filter((car) => car.id === id),
 );
 
-const VLT_OPTIONS = [95];
+const VLT_OPTIONS = [30, 50, 65, 85, 95];
 const BASE_GLASS_DARKNESS = 18;
 const WRAP_FINISHES = [
   { id: 'gloss', label: 'Gloss / Сјај', roughness: 0.18, metalness: 0.18 },
@@ -422,7 +422,7 @@ export default function CarStudio({ content, onBook }: Props) {
       const saved = Number(window.localStorage.getItem('tintology-glass-vlt'));
       if (VLT_OPTIONS.includes(saved)) return saved;
     } catch {}
-    return 95;
+    return 50;
   });
   // The selected percentage applies to every car model.
   const effectiveGlassVlt = glassVlt;
