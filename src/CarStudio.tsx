@@ -590,7 +590,7 @@ export default function CarStudio({ content, onBook }: Props) {
           const key = materialColorChannel(cloned);
           const old = { ...(cloned.channels[key] || {}) } as Record<string, unknown>;
           delete old.textureUid; delete old.texture_url; delete old.textureUrl;
-          cloned.channels[key] = { ...old, enable: true, color: [1, 1, 1], texture: textureRef };
+          cloned.channels[key] = { ...old, enable: true, color: [1, 1, 1], texture: { uid: String(textureRef) } };
           api.setMaterial(cloned, () => resolve());
         });
       } catch { resolve(); }
