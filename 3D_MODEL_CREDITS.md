@@ -45,3 +45,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **BMW M2 CS 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-m2-cs-2020-d494504479f843a397dc80c2819e986d) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Hyundai Tucson 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/hyundai-tucson-2021-c564f16d7d3b4b2e8cb3b9a5624bd25e) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Alfa Romeo Giulia GTAm 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/alfa-romeo-giulia-gtam-2021-00e0900f0b644b87bf0013588c121f21) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **BMW 7-series M long 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/bmw-7-series-m-long-2020-20c533d253f643beb719cfa2b7023d2b) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
