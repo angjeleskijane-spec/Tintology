@@ -53,6 +53,8 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'porsche-911-gt3-rs-2019', brand: 'Porsche', model: '911 GT3 RS (2019)', category: 'coupe', uid: '3081d37254f840a491cbacffae952b04', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/porsche-911-gt3-rs-2019-3081d37254f840a491cbacffae952b04' },
   { id: 'mercedes-a45-amg-2018', brand: 'Mercedes-Benz', model: 'A45 AMG (2018)', category: 'hatchback', uid: '9482f251f9c34a6e91d7777db5934cfc', author: 'Lexyc16', license: 'CC BY-NC', source: 'https://sketchfab.com/3d-models/mercedes-benz-a45-amg-2018-9482f251f9c34a6e91d7777db5934cfc' },
   { id: 'mercedes-a45s-amg-4matic-2020', brand: 'Mercedes-Benz', model: 'A45 S AMG 4Matic (2020)', category: 'hatchback', uid: 'e8b8c7a1f083407b9eb5772bc61dcac1', author: 'ddiaz-design', license: 'CC BY-NC-SA', source: 'https://sketchfab.com/3d-models/2020-mercedes-benz-a45-s-amg-4matic-e8b8c7a1f083407b9eb5772bc61dcac1' },
+  { id: 'lamborghini-urus-2019', brand: 'Lamborghini', model: 'Urus (2019)', category: 'suv', uid: 'de9daa01eaf84f3f930fe5143501de44', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/lamborghini-urus-2019-de9daa01eaf84f3f930fe5143501de44' },
+  { id: 'land-rover-discovery-sport-2020', brand: 'Land Rover', model: 'Discovery Sport (2020)', category: 'suv', uid: '2d0466b7f4a7403da48970307b43626f', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/land-rover-discovery-sport-2020-2d0466b7f4a7403da48970307b43626f' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -62,7 +64,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'lamborghini-huracan', 'lamborghini-urus-performante-2023', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
   'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'fiat-tipo-2021', 'citroen-c3-2020',
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-x6-m-2016',
-  'bmw-m5-e60-2009'
+  'bmw-m5-e60-2009', 'lamborghini-urus-2019', 'land-rover-discovery-sport-2020'
 ];
 
 const CAR_MODELS: CarModel[] = APPROVED_CAR_MODEL_ORDER.flatMap((id) =>
@@ -556,8 +558,12 @@ export default function CarStudio({ content, onBook }: Props) {
   }, [materialRoles.body, materials, manualBodyIds, selectedModelId]);
 
   const getPlateTargets = useCallback(() => {
-    // Every listed model exposes a separate `plate` material; recolor it for all.
-    return uniqueById(materials.filter((material) => (material.name || '') === 'plate' && !isGlassLikeName(material.name || '')));
+    // Separate plate materials across models: `plate`, `plate_front`, `plate_rear`.
+    return uniqueById(materials.filter((material) => {
+      const name = material.name || '';
+      const isPlate = name === 'plate' || name === 'plate_front' || name === 'plate_rear';
+      return isPlate && !isGlassLikeName(name);
+    }));
   }, [materials]);
 
   useEffect(() => {
