@@ -193,15 +193,19 @@ function paintSurfaceMaterial(original: SketchfabMaterial, color: string, finish
   const updated = JSON.parse(JSON.stringify(original)) as SketchfabMaterial;
   updated.channels = updated.channels || {};
   const key = materialColorChannel(updated);
-  const old = updated.channels[key] || {};
+  const old = { ...(updated.channels[key] || {}) } as Record<string, unknown>;
+  // Strip any original painted texture so it cannot bleed into / mix with the chosen wrap color.
+  delete old.texture; delete old.textureUid; delete old.texture_url; delete old.textureUrl;
   const target = rgb(color);
   // Paint the body a pure target color — do not mix in the original base color.
   updated.channels[key] = { ...old, enable: true, color: target.slice(0, 3).map((v: number) => Math.max(0, Math.min(1, v))) };
   updated.channels.RoughnessPBR = { ...(updated.channels.RoughnessPBR || {}), enable: true, factor: finish.roughness };
   updated.channels.MetalnessPBR = { ...(updated.channels.MetalnessPBR || {}), enable: true, factor: finish.metalness };
-  // Avoid original red bleeding through emissive layers.
+  // Avoid original color bleeding through emissive / matcap / legacy color paths.
+  updated.channels.EmitColor = { ...(updated.channels.EmitColor || {}), enable: false, color: [0, 0, 0], factor: 0 };
   updated.channels.EmissiveColor = { ...(updated.channels.EmissiveColor || {}), enable: false, color: [0, 0, 0], factor: 0 };
   updated.channels.EmissivePBR = { ...(updated.channels.EmissivePBR || {}), enable: false, factor: 0 };
+  updated.channels.Matcap = { ...(updated.channels.Matcap || {}), enable: false };
   return updated;
 }
 
