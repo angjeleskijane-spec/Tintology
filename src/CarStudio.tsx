@@ -197,8 +197,15 @@ function paintSurfaceMaterial(original: SketchfabMaterial, color: string, finish
   // Strip any original painted texture so it cannot bleed into / mix with the chosen wrap color.
   delete old.texture; delete old.textureUid; delete old.texture_url; delete old.textureUrl;
   const target = rgb(color);
+  const targetRgb = target.slice(0, 3).map((v: number) => Math.max(0, Math.min(1, v)));
   // Paint the body a pure target color — do not mix in the original base color.
-  updated.channels[key] = { ...old, enable: true, color: target.slice(0, 3).map((v: number) => Math.max(0, Math.min(1, v))) };
+  updated.channels[key] = { ...old, enable: true, color: targetRgb };
+  // Some Sketchfab models keep original paint in legacy `DiffuseColor`, PBR `DiffusePBR`,
+  // and `DiffuseIntensity`, even when `AlbedoPBR` exists. Reset every original-color path
+  // to the chosen wrap color instead of letting the factory hue bleed through / mix.
+  updated.channels.DiffuseColor = { ...(updated.channels.DiffuseColor || {}), enable: true, color: targetRgb };
+  updated.channels.DiffusePBR = { ...(updated.channels.DiffusePBR || {}), enable: true, color: targetRgb };
+  updated.channels.DiffuseIntensity = { ...(updated.channels.DiffuseIntensity || {}), enable: true, factor: 1, color: [1, 1, 1] };
   updated.channels.RoughnessPBR = { ...(updated.channels.RoughnessPBR || {}), enable: true, factor: finish.roughness };
   updated.channels.MetalnessPBR = { ...(updated.channels.MetalnessPBR || {}), enable: true, factor: finish.metalness };
   // Avoid original color bleeding through emissive / matcap / legacy color paths.
