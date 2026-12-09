@@ -403,9 +403,18 @@ function isSafeBodyCandidate(material: SketchfabMaterial) {
   return !isGlassLikeName(name) && !/(sill|threshold|rocker|step|door.?step|door.?sill|trim|moulding|molding|seal|rubber|weatherstrip|frame|pillar|wheel|tire|tyre|rim|mirror|head.?light|tail.?light|lamp|lens|interior|seat|dashboard|steering|grille|exhaust|underbody|chassis.?under)/i.test(name) && /car.?paint|body.?paint|paint|bodywork|body|exterior|shell|main.?color|kuzov|karoser|lak|fender|bonnet|hood|bumper|vehicle.?paint|outer.?body|mesh.?body|painted/i.test(name);
 }
 
+function isNonWindowLightMaterial(material: SketchfabMaterial) {
+  const name = material.name || '';
+  // Headlights, taillights, stop lights, lamps, lenses, indicators, fog/day/running
+  // lights and similar light housings are NOT window glass. Never darken them
+  // together with side/rear windows. Covers common Sketchfab names (`lights`,
+  // `r_lights`, `d_lights`, `stop`, `farovi`, `stopovi`, `farov`, `lamp`, etc.).
+  return /(head.?light|headlamp|tail.?light|rear.?light|front.?light|fog.?light|day.?light|running.?light|parking.?light|indicator|turn.?signal|side.?light|stop.?light|brake.?light|stop|farovi|farov|stopovi|lampi|light|lights|lamp|lens|reflector)/i.test(name);
+}
+
 function isSafeGlassCandidate(material: SketchfabMaterial) {
   const name = material.name || '';
-  return !NON_GLASS_MATERIAL_NAME.test(name) && !/mirror.?glass|head.?light|tail.?light|lamp.?lens/i.test(name);
+  return !isNonWindowLightMaterial(material) && !NON_GLASS_MATERIAL_NAME.test(name) && !/mirror.?glass/i.test(name);
 }
 function isFrontWindshieldCandidate(material: SketchfabMaterial) { return /windshield|windscreen|front.?glass|glass.?front|ws.?glass|parabrisas/i.test(material.name || '') && !/rear|back/i.test(material.name || ''); }
 
@@ -611,7 +620,8 @@ export default function CarStudio({ content, onBook }: Props) {
       : [];
     const savedIds = manualGlassByModel[selectedModelId]?.combined || [];
     const manual = materials.filter((material) => savedIds.includes(material.stateSetID) && isSafeGlassCandidate(material) && !isFrontWindshieldCandidate(material));
-    return uniqueById([...namedSideAndRear, ...genericFallback, ...manual]);
+    return uniqueById([...namedSideAndRear, ...genericFallback, ...manual])
+      .filter((material) => !isNonWindowLightMaterial(material));
   }, [materialRoles, materials, manualGlassByModel, selectedModelId]);
   const getBodyTargets = useCallback(() => {
     const confirmedGlassIds = new Set((MODEL_GLASS_MATERIAL_IDS[selectedModelId]?.all || []));
