@@ -208,6 +208,13 @@ function paintSurfaceMaterial(original: SketchfabMaterial, color: string, finish
   updated.channels.DiffuseIntensity = { ...(updated.channels.DiffuseIntensity || {}), enable: true, factor: 1, color: [1, 1, 1] };
   updated.channels.RoughnessPBR = { ...(updated.channels.RoughnessPBR || {}), enable: true, factor: finish.roughness };
   updated.channels.MetalnessPBR = { ...(updated.channels.MetalnessPBR || {}), enable: true, factor: finish.metalness };
+  // Reset original factory clearcoat tint / extra reflection paths. Comparison with
+  // working `Car Paint - All Colors` (Audi A4 B5): neutral tint, no reflectivity,
+  // thickness reset, low clearcoat; do not leave original paint clearcoat tint.
+  updated.channels.ClearCoat = { ...(updated.channels.ClearCoat || {}), factor: 0.1, tint: [0, 0, 0], thickness: 1, reflectivity: 0 };
+  updated.channels.ClearCoatRoughness = { ...(updated.channels.ClearCoatRoughness || {}), enable: true, factor: 0.04 };
+  // RoughnessPBR + GlossinessPBR are mutually exclusive; use roughness chosen by wrap finish.
+  updated.channels.GlossinessPBR = { ...(updated.channels.GlossinessPBR || {}), enable: false };
   // Avoid original color bleeding through emissive / matcap / legacy color paths.
   updated.channels.EmitColor = { ...(updated.channels.EmitColor || {}), enable: false, color: [0, 0, 0], factor: 0 };
   updated.channels.EmissiveColor = { ...(updated.channels.EmissiveColor || {}), enable: false, color: [0, 0, 0], factor: 0 };
