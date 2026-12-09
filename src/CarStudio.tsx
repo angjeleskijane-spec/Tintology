@@ -682,6 +682,52 @@ export default function CarStudio({ content, onBook }: Props) {
         })();
       } catch { resolve(); }
     });
+    const applyGlassMaterial = async (original: SketchfabMaterial, updated: SketchfabMaterial) => {
+      const api = apiRef.current;
+      if (!api) return;
+      let nodes: any[] = [];
+      try {
+        nodes = await new Promise<any[]>((resolve) => {
+          api.getNodeMap((error, nodeMap) => {
+            if (error || !nodeMap) return resolve([]);
+            if (Array.isArray(nodeMap)) return resolve(nodeMap);
+            if (typeof nodeMap === 'object') return resolve(Object.values(nodeMap));
+            return resolve([]);
+          });
+        });
+      } catch { nodes = []; }
+      if (nodes.length === 0) { await applyMaterial(updated); return; }
+
+      const originalMaterialID = original.id || original.materialID || original.uuid || original.name;
+      const sharing = nodes.filter((node) => node?.type === 'Geometry' && node.materialID === originalMaterialID);
+      if (sharing.length === 0) { await applyMaterial(updated); return; }
+
+      const nodeName = (node: any) => String(node?.name || '');
+      const isBlockedNode = (node: any) => {
+        const named = { name: nodeName(node) } as SketchfabMaterial;
+        return isNonWindowLightMaterial(named) || isFrontWindshieldCandidate(named) || /mirror/i.test(named.name || '');
+      };
+      const paintTargets = sharing.filter((node) => !isBlockedNode(node));
+      if (paintTargets.length === 0) return; // shared original remains restored
+      if (paintTargets.length === sharing.length) { await applyMaterial(updated); return; }
+
+      // Conflict: this material is shared by window + non-window nodes. Do NOT
+      // call setMaterial(original.id) for the whole shared material. Clone a
+      // painted material + assign it only to paintable window nodes; lights,
+      // stopovi/farovi, lenses, front windshield and other shared nodes keep original.
+      await applyMaterial(original); // restore shared original first
+      const cloned = JSON.parse(JSON.stringify(updated)) as SketchfabMaterial;
+      cloned.name = `${original.name || 'glass'}_tintology_window`;
+      const created = await new Promise<SketchfabMaterial | null>((resolve) => {
+        api.createMaterial(cloned, (error, material) => resolve(error || !material ? null : material));
+      });
+      const createdID = created?.id || created?.materialID || created?.stateSetID;
+      if (!createdID) return; // avoid accidentally darkening shared lights
+      for (const target of paintTargets) {
+        await new Promise<void>((resolve) => { api.assignMaterial(target, createdID, () => resolve()); });
+      }
+    };
+
     const applyBothServices = async () => {
       // Serialize the complete material pass. Sketchfab may process setMaterial
       // asynchronously; issuing restore and tint/wrap calls together can cause
@@ -696,7 +742,7 @@ export default function CarStudio({ content, onBook }: Props) {
         const updated = tintMaterial(original, effectiveGlassVlt, 'vlt', {
           calibration: selectedModelId === 'audi-a4' ? 'audi-a4' : selectedModelId === 'nissan-gtr' ? 'nissan-gtr' : selectedModelId === 'mercedes-g63-2025' ? 'mercedes-g63' : selectedModelId === 'vw-golf-gti-mk2' ? 'vw-golf-gti-mk2' : selectedModelId === 'audi-rs6-avant' ? 'audi-rs6-avant' : selectedModelId === 'vw-passat-pro-2025' ? 'vw-passat-pro-2025' : undefined,
         });
-        await applyMaterial(updated);
+        await applyGlassMaterial(original, updated);
       }
       const finish = WRAP_FINISHES.find((item) => item.id === wrapFinish) || WRAP_FINISHES[0];
       for (const original of getBodyTargets()) {
