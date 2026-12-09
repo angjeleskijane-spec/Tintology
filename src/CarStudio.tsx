@@ -711,6 +711,14 @@ export default function CarStudio({ content, onBook }: Props) {
           await applyPlateTexture(original, PLATE_TEXTURE_URL);
         }
       }
+      // Safety restore: headlights, taillights, stop/farovi, lamps, lenses,
+      // light housings and front windshield must never remain darkened by
+      // window tint or shared-material side effects. Re-apply originals last.
+      const restoreOriginalsLast = originalMaterialsRef.current.filter((original) => isNonWindowLightMaterial(original) || isFrontWindshieldCandidate(original));
+      for (const original of restoreOriginalsLast) {
+        if (cancelled || runId !== materialUpdateRunRef.current) return;
+        await applyMaterial(original);
+      }
     };
     void applyBothServices();
     return () => { cancelled = true; };
