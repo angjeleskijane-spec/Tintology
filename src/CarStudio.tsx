@@ -103,6 +103,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'renault-clio-rs-line-2020', brand: 'Renault', model: 'Clio RS Line (2020)', category: 'hatchback', uid: '18d981937b944fa6bc07d54230ae4972', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/renault-clio-rs-line-2020-18d981937b944fa6bc07d54230ae4972' },
   { id: 'audi-rs-q8', brand: 'Audi', model: 'RS Q8', category: 'suv', uid: '5de00c3c72d14050b4baedf0897ade23', author: 'NLM-Group', license: 'Standard', source: 'https://sketchfab.com/3d-models/audi-rs-q8-5de00c3c72d14050b4baedf0897ade23' },
   { id: 'volvo-xc40-recharge-2020', brand: 'Volvo', model: 'XC40 Recharge (2020)', category: 'suv', uid: 'c6c616c37d024d7b8f35720b179e58ef', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volvo-xc40-recharge-2020-c6c616c37d024d7b8f35720b179e58ef' },
+  { id: 'volvo-xc90-r-design-2020', brand: 'Volvo', model: 'XC90 R-Design (2020)', category: 'suv', uid: '22db827577944600b8dc336ba9db5646', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volvo-xc90-r-design-2020-22db827577944600b8dc336ba9db5646' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -115,7 +116,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'lamborghini-aventador-svj-2019', 'lamborghini-huracan-evo-2019', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
   'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021', 'mercedes-s-class-long-2021',
   'mercedes-amg-gt-black-series-2021', 'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'vw-arteon-2021',
-  'vw-nivus-2021', 'vw-touareg-2019', 'volvo-xc40-recharge-2020', 'fiat-tipo-2021', 'citroen-c3-2020',
+  'vw-nivus-2021', 'vw-touareg-2019', 'volvo-xc40-recharge-2020', 'volvo-xc90-r-design-2020', 'fiat-tipo-2021', 'citroen-c3-2020',
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-e28-525i-1986', 'bmw-x6-m-2016',
   'bmw-m5-e60-2009', 'bmw-x5m-competition-2020', 'bmw-m2-cs-2020', 'bmw-7-series-m-long-2020',
   'bmw-6-series-gt-m-sport-2020', 'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021',
