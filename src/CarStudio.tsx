@@ -95,6 +95,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'audi-a5-coupe-2020', brand: 'Audi', model: 'A5 Coupe (2020)', category: 'coupe', uid: '6fe670b9fb0a466f8d1beef31f289d00', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-a5-coupe-2020-6fe670b9fb0a466f8d1beef31f289d00' },
   { id: 'mercedes-amg-gt-black-series-2021', brand: 'Mercedes-Benz', model: 'GT Black Series (2021)', category: 'coupe', uid: '5828a1d921ba478f985edbd3debd5338', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-amg-gt-black-series-2021-low-poly-5828a1d921ba478f985edbd3debd5338' },
   { id: 'mercedes-s-class-long-2021', brand: 'Mercedes-Benz', model: 'S-Class Long (2021)', category: 'sedan', uid: 'b6ada0ff62bb43079aa64773902dad32', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-benz-s-class-long-2021-b6ada0ff62bb43079aa64773902dad32' },
+  { id: 'bmw-e28-525i-1986', brand: 'BMW', model: 'E28 525i (1986)', category: 'sedan', uid: '16c7b3bd0d4f41019d5c0b8f98c13981', author: 'rickymovement', license: 'Verify on Sketchfab', source: 'https://sketchfab.com/3d-models/1986-bmw-e28-525i-16c7b3bd0d4f41019d5c0b8f98c13981' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -108,7 +109,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021', 'mercedes-s-class-long-2021',
   'mercedes-amg-gt-black-series-2021', 'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'vw-arteon-2021',
   'vw-nivus-2021', 'vw-touareg-2019', 'fiat-tipo-2021', 'citroen-c3-2020',
-  'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-x6-m-2016',
+  'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-e28-525i-1986', 'bmw-x6-m-2016',
   'bmw-m5-e60-2009', 'bmw-x5m-competition-2020', 'bmw-m2-cs-2020', 'bmw-7-series-m-long-2020',
   'bmw-6-series-gt-m-sport-2020', 'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021',
   'bmw-x7-2019', 'land-rover-discovery-sport-2020', 'land-rover-discovery-sport-hse-2019', 'hyundai-veloster-n-2019',
@@ -637,10 +638,12 @@ export default function CarStudio({ content, onBook }: Props) {
 
   const getPlateTargets = useCallback(() => {
     // Separate plate materials across models: `plate`, `plate_front`, `plate_rear`,
-    // `Newplate`, `Newplate_0`, etc. Match any material whose name contains `plate`.
+    // `Newplate`, `Newplate_0`, `Registry_Plate`, etc. Match any material whose
+    // name contains `plate`, but exclude plate holders / mounts / frames, not
+    // actual printed license-plate surfaces. (Also tolerate `Registry_Plate_Holer`.)
     return uniqueById(materials.filter((material) => {
       const name = (material.name || '').toLowerCase();
-      return name.includes('plate') && !isGlassLikeName(material.name || '');
+      return name.includes('plate') && !isGlassLikeName(material.name || '') && !/(holder|holer|frame|mount|support|fixing)/i.test(name);
     }));
   }, [materials]);
 
