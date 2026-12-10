@@ -82,3 +82,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Skoda Octavia Sedan 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/skoda-octavia-sedan-2020-0a6f0193b2e445c49e5b596b3468752d); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Alfa Romeo Stelvio Ti 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/alfa-romeo-stelvio-ti-2020-df99564e71fb449d99f69c0bbf791bf6); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Renault Megane 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/renault-megane-2020-a03771e6ccc1411d84aad84d80a6dd97); **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Renault Clio RS Line 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/renault-clio-rs-line-2020-18d981937b944fa6bc07d54230ae4972); **Editorial license** (editorial use only; NOT commercial; not downloadable).
