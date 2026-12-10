@@ -97,3 +97,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Honda Civic Sedan 2022** — model by [SQUIR3D](https://sketchfab.com/3d-models/honda-civic-sedan-2022-db60ed8ca5074803b8225fd213c423ea); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Seat Arona 2022** — model by [SQUIR3D](https://sketchfab.com/3d-models/seat-arona-2022-7dfe02b492904c3c8649d238f257c54c); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Seat Ibiza 2022** — model by [SQUIR3D](https://sketchfab.com/3d-models/seat-ibiza-2022-f5a578ada9f246c399cc6805aa0a31ca); **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Skoda Kodiaq RS 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/skoda-kodiaq-rs-2019-ec321d6b4eb44be3b8b249dbfab75ca1); **Editorial license** (editorial use only; NOT commercial; not downloadable).
