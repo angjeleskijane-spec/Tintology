@@ -118,6 +118,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'skoda-kodiaq-rs-2019', brand: 'Škoda', model: 'Kodiaq RS (2019)', category: 'suv', uid: 'ec321d6b4eb44be3b8b249dbfab75ca1', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/skoda-kodiaq-rs-2019-ec321d6b4eb44be3b8b249dbfab75ca1' },
   { id: 'skoda-superb-2020', brand: 'Škoda', model: 'Superb (2020)', category: 'sedan', uid: '4987649aaa1142c3b21e0e5dc60db972', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/skoda-superb-2020-4987649aaa1142c3b21e0e5dc60db972' },
   { id: 'skoda-scala-2019', brand: 'Škoda', model: 'Scala (2019)', category: 'hatchback', uid: '7c38b9db28024c8b9ffb0f1dee398a36', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/skoda-scala-2019-7c38b9db28024c8b9ffb0f1dee398a36' },
+  { id: 'skoda-octavia-sedan-rs-2020', brand: 'Škoda', model: 'Octavia Sedan RS (2020)', category: 'sedan', uid: 'a5b1aa4f5f9548289af21c6e69ad6a8b', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/skoda-octavia-sedan-rs-2020-a5b1aa4f5f9548289af21c6e69ad6a8b' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -125,7 +126,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'porsche-911-gt3-rs-2019', 'porsche-911-930', 'porsche-panamera-gts-2019', 'porsche-taycan-2020',
   'porsche-cayenne-gts-coupe-2020', 'audi-rs6-avant', 'audi-a4', 'audi-s3-2007',
   'audi-rs5-sportback-2020', 'audi-sq8-2019', 'audi-q3-sportback-2020', 'audi-e-tron-sportback-sline-2021',
-  'audi-q8-sline-2019', 'audi-rs-q8', 'audi-a5-coupe-2020', 'seat-arona-2022', 'seat-ibiza-2022', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'smart-eq-fortwo-2020', 'skoda-kushaq-2021', 'skoda-scala-2019', 'skoda-superb-2020', 'skoda-kodiaq-rs-2019', 'ford-mustang',
+  'audi-q8-sline-2019', 'audi-rs-q8', 'audi-a5-coupe-2020', 'seat-arona-2022', 'seat-ibiza-2022', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'skoda-octavia-sedan-rs-2020', 'smart-eq-fortwo-2020', 'skoda-kushaq-2021', 'skoda-scala-2019', 'skoda-superb-2020', 'skoda-kodiaq-rs-2019', 'ford-mustang',
   'nissan-gtr', 'lamborghini-huracan', 'lamborghini-urus-performante-2023', 'lamborghini-urus-2019',
   'lamborghini-aventador-svj-2019', 'lamborghini-huracan-evo-2019', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
   'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021', 'mercedes-s-class-long-2021',
