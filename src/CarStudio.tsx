@@ -105,6 +105,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'volvo-xc40-recharge-2020', brand: 'Volvo', model: 'XC40 Recharge (2020)', category: 'suv', uid: 'c6c616c37d024d7b8f35720b179e58ef', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volvo-xc40-recharge-2020-c6c616c37d024d7b8f35720b179e58ef' },
   { id: 'volvo-xc90-r-design-2020', brand: 'Volvo', model: 'XC90 R-Design (2020)', category: 'suv', uid: '22db827577944600b8dc336ba9db5646', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volvo-xc90-r-design-2020-22db827577944600b8dc336ba9db5646' },
   { id: 'volvo-xc60-2022', brand: 'Volvo', model: 'XC60 (2022)', category: 'suv', uid: 'd882db0be5f84b7b85b85a334054a55d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volvo-xc60-2022-d882db0be5f84b7b85b85a334054a55d' },
+  { id: 'smart-eq-fortwo-2020', brand: 'Smart', model: 'EQ Fortwo (2020)', category: 'hatchback', uid: '2edb7c9060f241b1afc6a36c7b7cd1c2', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/smart-eq-fortwo-2020-2edb7c9060f241b1afc6a36c7b7cd1c2' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -112,7 +113,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'porsche-911-gt3-rs-2019', 'porsche-911-930', 'porsche-panamera-gts-2019', 'porsche-taycan-2020',
   'porsche-cayenne-gts-coupe-2020', 'audi-rs6-avant', 'audi-a4', 'audi-s3-2007',
   'audi-rs5-sportback-2020', 'audi-sq8-2019', 'audi-q3-sportback-2020', 'audi-e-tron-sportback-sline-2021',
-  'audi-q8-sline-2019', 'audi-rs-q8', 'audi-a5-coupe-2020', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'skoda-kushaq-2021', 'ford-mustang',
+  'audi-q8-sline-2019', 'audi-rs-q8', 'audi-a5-coupe-2020', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'smart-eq-fortwo-2020', 'skoda-kushaq-2021', 'ford-mustang',
   'nissan-gtr', 'lamborghini-huracan', 'lamborghini-urus-performante-2023', 'lamborghini-urus-2019',
   'lamborghini-aventador-svj-2019', 'lamborghini-huracan-evo-2019', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
   'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021', 'mercedes-s-class-long-2021',

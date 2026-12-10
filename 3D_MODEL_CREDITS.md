@@ -87,3 +87,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Volvo XC40 Recharge 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/volvo-xc40-recharge-2020-c6c616c37d024d7b8f35720b179e58ef); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Volvo XC90 R-Design 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/volvo-xc90-r-design-2020-22db827577944600b8dc336ba9db5646); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Volvo XC60 2022** — model by [SQUIR3D](https://sketchfab.com/3d-models/volvo-xc60-2022-d882db0be5f84b7b85b85a334054a55d); **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Smart EQ Fortwo 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/smart-eq-fortwo-2020-2edb7c9060f241b1afc6a36c7b7cd1c2); **Editorial license** (editorial use only; NOT commercial; not downloadable).
