@@ -96,3 +96,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Hyundai Bayon 2022** — model by [SQUIR3D](https://sketchfab.com/3d-models/hyundai-bayon-2022-e075522ff7d547e38d0cb4e1279a8782); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Honda Civic Sedan 2022** — model by [SQUIR3D](https://sketchfab.com/3d-models/honda-civic-sedan-2022-db60ed8ca5074803b8225fd213c423ea); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Seat Arona 2022** — model by [SQUIR3D](https://sketchfab.com/3d-models/seat-arona-2022-7dfe02b492904c3c8649d238f257c54c); **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Seat Ibiza 2022** — model by [SQUIR3D](https://sketchfab.com/3d-models/seat-ibiza-2022-f5a578ada9f246c399cc6805aa0a31ca); **Editorial license** (editorial use only; NOT commercial; not downloadable).
