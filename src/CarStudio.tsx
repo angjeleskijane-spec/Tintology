@@ -110,6 +110,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'vw-id4-1st-edition-regular-2021', brand: 'Volkswagen', model: 'ID.4 1st Edition Regular (2021)', category: 'suv', uid: '4f05f4518f554ef188d2ddd49e226df4', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volkswagen-id4-1st-edition-regular-2021-4f05f4518f554ef188d2ddd49e226df4' },
   { id: 'land-rover-defender-110-2020', brand: 'Land Rover', model: 'Defender 110 (2020)', category: 'suv', uid: '1aa1683d9b1845e7ab631e65aa63ae1f', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/land-rover-defender-110-2020-1aa1683d9b1845e7ab631e65aa63ae1f' },
   { id: 'toyota-c-hr-gr-sport-2021', brand: 'Toyota', model: 'C-HR GR Sport (2021)', category: 'suv', uid: 'f426a2f495fc41c8aaef33574d232567', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/toyota-c-hr-gr-sport-2021-f426a2f495fc41c8aaef33574d232567' },
+  { id: 'mitsubishi-eclipse-cross-us-2022', brand: 'Mitsubishi', model: 'Eclipse Cross US (2022)', category: 'suv', uid: 'a421f4e505c945e7b8fd81cd40be027d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mitsubishi-eclipse-cross-us-2022-a421f4e505c945e7b8fd81cd40be027d' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -121,7 +122,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'nissan-gtr', 'lamborghini-huracan', 'lamborghini-urus-performante-2023', 'lamborghini-urus-2019',
   'lamborghini-aventador-svj-2019', 'lamborghini-huracan-evo-2019', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
   'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021', 'mercedes-s-class-long-2021',
-  'mercedes-amg-gt-black-series-2021', 'mini-cooper-s-5-door-2022', 'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'vw-arteon-2021',
+  'mercedes-amg-gt-black-series-2021', 'mini-cooper-s-5-door-2022', 'mitsubishi-eclipse-cross-us-2022', 'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'vw-arteon-2021',
   'vw-nivus-2021', 'vw-id4-1st-edition-regular-2021', 'vw-touareg-2019', 'volvo-xc40-recharge-2020', 'volvo-xc60-2022', 'volvo-xc90-r-design-2020', 'fiat-tipo-2021', 'citroen-c3-2020',
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-e28-525i-1986', 'bmw-x6-m-2016',
   'bmw-m5-e60-2009', 'bmw-x5m-competition-2020', 'bmw-m2-cs-2020', 'bmw-7-series-m-long-2020',
