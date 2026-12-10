@@ -94,6 +94,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'vw-touareg-2019', brand: 'Volkswagen', model: 'Touareg (2019)', category: 'suv', uid: '7f8f7de393c84ad9a6d456e0d763db5d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volkswagen-touareg-2019-7f8f7de393c84ad9a6d456e0d763db5d' },
   { id: 'audi-a5-coupe-2020', brand: 'Audi', model: 'A5 Coupe (2020)', category: 'coupe', uid: '6fe670b9fb0a466f8d1beef31f289d00', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-a5-coupe-2020-6fe670b9fb0a466f8d1beef31f289d00' },
   { id: 'mercedes-amg-gt-black-series-2021', brand: 'Mercedes-Benz', model: 'GT Black Series (2021)', category: 'coupe', uid: '5828a1d921ba478f985edbd3debd5338', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-amg-gt-black-series-2021-low-poly-5828a1d921ba478f985edbd3debd5338' },
+  { id: 'mercedes-s-class-long-2021', brand: 'Mercedes-Benz', model: 'S-Class Long (2021)', category: 'sedan', uid: 'b6ada0ff62bb43079aa64773902dad32', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-benz-s-class-long-2021-b6ada0ff62bb43079aa64773902dad32' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -104,7 +105,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'audi-q8-sline-2019', 'audi-a5-coupe-2020', 'skoda-octavia-2005', 'ford-mustang',
   'nissan-gtr', 'lamborghini-huracan', 'lamborghini-urus-performante-2023', 'lamborghini-urus-2019',
   'lamborghini-aventador-svj-2019', 'lamborghini-huracan-evo-2019', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
-  'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021',
+  'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021', 'mercedes-s-class-long-2021',
   'mercedes-amg-gt-black-series-2021', 'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'vw-arteon-2021',
   'vw-nivus-2021', 'vw-touareg-2019', 'fiat-tipo-2021', 'citroen-c3-2020',
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-x6-m-2016',
