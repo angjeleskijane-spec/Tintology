@@ -89,3 +89,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Volvo XC60 2022** — model by [SQUIR3D](https://sketchfab.com/3d-models/volvo-xc60-2022-d882db0be5f84b7b85b85a334054a55d); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Smart EQ Fortwo 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/smart-eq-fortwo-2020-2edb7c9060f241b1afc6a36c7b7cd1c2); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Mini Cooper S 5-door 2022** — model by [SQUIR3D](https://sketchfab.com/3d-models/mini-cooper-s-5-door-2022-ef8094417c5a43d09279379c327051c7); **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Volkswagen ID4 1st Edition Regular 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/volkswagen-id4-1st-edition-regular-2021-4f05f4518f554ef188d2ddd49e226df4); **Editorial license** (editorial use only; NOT commercial; not downloadable).
