@@ -78,3 +78,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Mercedes AMG GT Black Series 2021 Low Poly** — model by [SQUIR3D](https://sketchfab.com/3d-models/mercedes-amg-gt-black-series-2021-low-poly-5828a1d921ba478f985edbd3debd5338) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Mercedes-Benz S-Class long 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/mercedes-benz-s-class-long-2021-b6ada0ff62bb43079aa64773902dad32) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **1986 BMW E28 525i** — model by [rickymovement](https://sketchfab.com/3d-models/1986-bmw-e28-525i-16c7b3bd0d4f41019d5c0b8f98c13981); **license: verify original Sketchfab license**.
+- **Skoda Kushaq 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/skoda-kushaq-2021-31fe41facdd14b8c8456c4f206694f63); **Editorial license** (editorial use only; NOT commercial; not downloadable).
