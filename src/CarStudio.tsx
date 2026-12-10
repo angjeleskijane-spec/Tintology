@@ -97,6 +97,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'mercedes-s-class-long-2021', brand: 'Mercedes-Benz', model: 'S-Class Long (2021)', category: 'sedan', uid: 'b6ada0ff62bb43079aa64773902dad32', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-benz-s-class-long-2021-b6ada0ff62bb43079aa64773902dad32' },
   { id: 'bmw-e28-525i-1986', brand: 'BMW', model: 'E28 525i (1986)', category: 'sedan', uid: '16c7b3bd0d4f41019d5c0b8f98c13981', author: 'rickymovement', license: 'Verify on Sketchfab', source: 'https://sketchfab.com/3d-models/1986-bmw-e28-525i-16c7b3bd0d4f41019d5c0b8f98c13981' },
   { id: 'skoda-kushaq-2021', brand: 'Škoda', model: 'Kushaq (2021)', category: 'suv', uid: '31fe41facdd14b8c8456c4f206694f63', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/skoda-kushaq-2021-31fe41facdd14b8c8456c4f206694f63' },
+  { id: 'skoda-octavia-sedan-2020', brand: 'Škoda', model: 'Octavia Sedan (2020)', category: 'sedan', uid: '0a6f0193b2e445c49e5b596b3468752d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/skoda-octavia-sedan-2020-0a6f0193b2e445c49e5b596b3468752d' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -104,7 +105,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'porsche-911-gt3-rs-2019', 'porsche-911-930', 'porsche-panamera-gts-2019', 'porsche-taycan-2020',
   'porsche-cayenne-gts-coupe-2020', 'audi-rs6-avant', 'audi-a4', 'audi-s3-2007',
   'audi-rs5-sportback-2020', 'audi-sq8-2019', 'audi-q3-sportback-2020', 'audi-e-tron-sportback-sline-2021',
-  'audi-q8-sline-2019', 'audi-a5-coupe-2020', 'skoda-octavia-2005', 'skoda-kushaq-2021', 'ford-mustang',
+  'audi-q8-sline-2019', 'audi-a5-coupe-2020', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'skoda-kushaq-2021', 'ford-mustang',
   'nissan-gtr', 'lamborghini-huracan', 'lamborghini-urus-performante-2023', 'lamborghini-urus-2019',
   'lamborghini-aventador-svj-2019', 'lamborghini-huracan-evo-2019', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
   'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021', 'mercedes-s-class-long-2021',
