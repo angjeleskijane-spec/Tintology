@@ -96,6 +96,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'mercedes-amg-gt-black-series-2021', brand: 'Mercedes-Benz', model: 'GT Black Series (2021)', category: 'coupe', uid: '5828a1d921ba478f985edbd3debd5338', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-amg-gt-black-series-2021-low-poly-5828a1d921ba478f985edbd3debd5338' },
   { id: 'mercedes-s-class-long-2021', brand: 'Mercedes-Benz', model: 'S-Class Long (2021)', category: 'sedan', uid: 'b6ada0ff62bb43079aa64773902dad32', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mercedes-benz-s-class-long-2021-b6ada0ff62bb43079aa64773902dad32' },
   { id: 'bmw-e28-525i-1986', brand: 'BMW', model: 'E28 525i (1986)', category: 'sedan', uid: '16c7b3bd0d4f41019d5c0b8f98c13981', author: 'rickymovement', license: 'Verify on Sketchfab', source: 'https://sketchfab.com/3d-models/1986-bmw-e28-525i-16c7b3bd0d4f41019d5c0b8f98c13981' },
+  { id: 'bmw-e46-m3-nightryder', brand: 'BMW', model: "E46 M3 'NightRyder'", category: 'coupe', uid: 'b28c766ffa714a1f9fc96392662e18a0', author: 'BaseOptimal', license: 'CC BY', source: 'https://sketchfab.com/3d-models/bmw-e46-m3-nightryder-sports-car-b28c766ffa714a1f9fc96392662e18a0' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -110,7 +111,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'mercedes-amg-gt-black-series-2021', 'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'vw-arteon-2021',
   'vw-nivus-2021', 'vw-touareg-2019', 'fiat-tipo-2021', 'citroen-c3-2020',
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-e28-525i-1986', 'bmw-x6-m-2016',
-  'bmw-m5-e60-2009', 'bmw-x5m-competition-2020', 'bmw-m2-cs-2020', 'bmw-7-series-m-long-2020',
+  'bmw-m5-e60-2009', 'bmw-e46-m3-nightryder', 'bmw-x5m-competition-2020', 'bmw-m2-cs-2020', 'bmw-7-series-m-long-2020',
   'bmw-6-series-gt-m-sport-2020', 'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021',
   'bmw-x7-2019', 'land-rover-discovery-sport-2020', 'land-rover-discovery-sport-hse-2019', 'hyundai-veloster-n-2019',
   'hyundai-tucson-2021', 'alfa-romeo-giulia-gtam-2021', 'toyota-supra-2020', 'toyota-land-cruiser-prado-2021',
