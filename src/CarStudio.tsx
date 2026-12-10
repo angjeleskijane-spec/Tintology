@@ -119,6 +119,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'skoda-superb-2020', brand: 'Škoda', model: 'Superb (2020)', category: 'sedan', uid: '4987649aaa1142c3b21e0e5dc60db972', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/skoda-superb-2020-4987649aaa1142c3b21e0e5dc60db972' },
   { id: 'skoda-scala-2019', brand: 'Škoda', model: 'Scala (2019)', category: 'hatchback', uid: '7c38b9db28024c8b9ffb0f1dee398a36', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/skoda-scala-2019-7c38b9db28024c8b9ffb0f1dee398a36' },
   { id: 'skoda-octavia-sedan-rs-2020', brand: 'Škoda', model: 'Octavia Sedan RS (2020)', category: 'sedan', uid: 'a5b1aa4f5f9548289af21c6e69ad6a8b', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/skoda-octavia-sedan-rs-2020-a5b1aa4f5f9548289af21c6e69ad6a8b' },
+  { id: 'fiat-500-2021', brand: 'Fiat', model: '500 (2021)', category: 'hatchback', uid: '169f7f1f28224a028d420268e74576d9', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/fiat-500-2021-169f7f1f28224a028d420268e74576d9' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -131,7 +132,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'lamborghini-aventador-svj-2019', 'lamborghini-huracan-evo-2019', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
   'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021', 'mercedes-s-class-long-2021',
   'mercedes-amg-gt-black-series-2021', 'mini-cooper-s-5-door-2022', 'mitsubishi-eclipse-cross-us-2022', 'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'vw-arteon-2021',
-  'vw-nivus-2021', 'vw-id4-1st-edition-regular-2021', 'vw-touareg-2019', 'volvo-xc40-recharge-2020', 'volvo-xc60-2022', 'volvo-xc90-r-design-2020', 'fiat-tipo-2021', 'citroen-c3-2020',
+  'vw-nivus-2021', 'vw-id4-1st-edition-regular-2021', 'vw-touareg-2019', 'volvo-xc40-recharge-2020', 'volvo-xc60-2022', 'volvo-xc90-r-design-2020', 'fiat-tipo-2021', 'fiat-500-2021', 'citroen-c3-2020',
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-e28-525i-1986', 'bmw-x6-m-2016',
   'bmw-m5-e60-2009', 'bmw-x5m-competition-2020', 'bmw-m2-cs-2020', 'bmw-7-series-m-long-2020',
   'bmw-6-series-gt-m-sport-2020', 'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021',
