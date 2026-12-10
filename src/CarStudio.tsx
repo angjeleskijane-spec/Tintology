@@ -113,6 +113,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'mitsubishi-eclipse-cross-us-2022', brand: 'Mitsubishi', model: 'Eclipse Cross US (2022)', category: 'suv', uid: 'a421f4e505c945e7b8fd81cd40be027d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mitsubishi-eclipse-cross-us-2022-a421f4e505c945e7b8fd81cd40be027d' },
   { id: 'hyundai-bayon-2022', brand: 'Hyundai', model: 'Bayon (2022)', category: 'suv', uid: 'e075522ff7d547e38d0cb4e1279a8782', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/hyundai-bayon-2022-e075522ff7d547e38d0cb4e1279a8782' },
   { id: 'honda-civic-sedan-2022', brand: 'Honda', model: 'Civic Sedan (2022)', category: 'sedan', uid: 'db60ed8ca5074803b8225fd213c423ea', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/honda-civic-sedan-2022-db60ed8ca5074803b8225fd213c423ea' },
+  { id: 'seat-arona-2022', brand: 'SEAT', model: 'Arona (2022)', category: 'suv', uid: '7dfe02b492904c3c8649d238f257c54c', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/seat-arona-2022-7dfe02b492904c3c8649d238f257c54c' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -120,7 +121,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'porsche-911-gt3-rs-2019', 'porsche-911-930', 'porsche-panamera-gts-2019', 'porsche-taycan-2020',
   'porsche-cayenne-gts-coupe-2020', 'audi-rs6-avant', 'audi-a4', 'audi-s3-2007',
   'audi-rs5-sportback-2020', 'audi-sq8-2019', 'audi-q3-sportback-2020', 'audi-e-tron-sportback-sline-2021',
-  'audi-q8-sline-2019', 'audi-rs-q8', 'audi-a5-coupe-2020', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'smart-eq-fortwo-2020', 'skoda-kushaq-2021', 'ford-mustang',
+  'audi-q8-sline-2019', 'audi-rs-q8', 'audi-a5-coupe-2020', 'seat-arona-2022', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'smart-eq-fortwo-2020', 'skoda-kushaq-2021', 'ford-mustang',
   'nissan-gtr', 'lamborghini-huracan', 'lamborghini-urus-performante-2023', 'lamborghini-urus-2019',
   'lamborghini-aventador-svj-2019', 'lamborghini-huracan-evo-2019', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
   'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021', 'mercedes-s-class-long-2021',
