@@ -103,3 +103,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Skoda Octavia Sedan RS 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/skoda-octavia-sedan-rs-2020-a5b1aa4f5f9548289af21c6e69ad6a8b); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Fiat 500 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/fiat-500-2021-169f7f1f28224a028d420268e74576d9); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Fiat 126p** — model by [TinoD2](https://sketchfab.com/3d-models/polski-fiat-fiat-126p-edc1b9d866484e048b4c54d917cca900); **CC BY / CC Attribution**.
+- **1965 Fiat 500F** — model by [ddiaz-design](https://sketchfab.com/3d-models/1965-fiat-500f-91c9a625d0c24026b266fbe68352e6fa); **CC BY-NC-SA** (NonCommercial + ShareAlike; verify permissions). **Base model only; insufficient separate `body`, `plate`, verified window materials.**
