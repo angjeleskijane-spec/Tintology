@@ -99,3 +99,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Seat Ibiza 2022** — model by [SQUIR3D](https://sketchfab.com/3d-models/seat-ibiza-2022-f5a578ada9f246c399cc6805aa0a31ca); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Skoda Kodiaq RS 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/skoda-kodiaq-rs-2019-ec321d6b4eb44be3b8b249dbfab75ca1); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Skoda Superb 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/skoda-superb-2020-4987649aaa1142c3b21e0e5dc60db972); **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Skoda Scala 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/skoda-scala-2019-7c38b9db28024c8b9ffb0f1dee398a36); **Editorial license** (editorial use only; NOT commercial; not downloadable).
