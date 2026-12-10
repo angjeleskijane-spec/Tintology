@@ -101,6 +101,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'alfa-romeo-stelvio-ti-2020', brand: 'Alfa Romeo', model: 'Stelvio Ti (2020)', category: 'suv', uid: 'df99564e71fb449d99f69c0bbf791bf6', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/alfa-romeo-stelvio-ti-2020-df99564e71fb449d99f69c0bbf791bf6' },
   { id: 'renault-megane-2020', brand: 'Renault', model: 'Megane (2020)', category: 'hatchback', uid: 'a03771e6ccc1411d84aad84d80a6dd97', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/renault-megane-2020-a03771e6ccc1411d84aad84d80a6dd97' },
   { id: 'renault-clio-rs-line-2020', brand: 'Renault', model: 'Clio RS Line (2020)', category: 'hatchback', uid: '18d981937b944fa6bc07d54230ae4972', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/renault-clio-rs-line-2020-18d981937b944fa6bc07d54230ae4972' },
+  { id: 'audi-rs-q8', brand: 'Audi', model: 'RS Q8', category: 'suv', uid: '5de00c3c72d14050b4baedf0897ade23', author: 'NLM-Group', license: 'Standard', source: 'https://sketchfab.com/3d-models/audi-rs-q8-5de00c3c72d14050b4baedf0897ade23' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -108,7 +109,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'porsche-911-gt3-rs-2019', 'porsche-911-930', 'porsche-panamera-gts-2019', 'porsche-taycan-2020',
   'porsche-cayenne-gts-coupe-2020', 'audi-rs6-avant', 'audi-a4', 'audi-s3-2007',
   'audi-rs5-sportback-2020', 'audi-sq8-2019', 'audi-q3-sportback-2020', 'audi-e-tron-sportback-sline-2021',
-  'audi-q8-sline-2019', 'audi-a5-coupe-2020', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'skoda-kushaq-2021', 'ford-mustang',
+  'audi-q8-sline-2019', 'audi-rs-q8', 'audi-a5-coupe-2020', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'skoda-kushaq-2021', 'ford-mustang',
   'nissan-gtr', 'lamborghini-huracan', 'lamborghini-urus-performante-2023', 'lamborghini-urus-2019',
   'lamborghini-aventador-svj-2019', 'lamborghini-huracan-evo-2019', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
   'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021', 'mercedes-s-class-long-2021',
@@ -648,7 +649,8 @@ export default function CarStudio({ content, onBook }: Props) {
     // actual printed license-plate surfaces. (Also tolerate `Registry_Plate_Holer`.)
     return uniqueById(materials.filter((material) => {
       const name = (material.name || '').toLowerCase();
-      return name.includes('plate') && !isGlassLikeName(material.name || '') && !/(holder|holer|frame|mount|support|fixing)/i.test(name);
+      const plateName = name.includes('plate') || /(car.?number|number.?plate|registry.?plate|registration.?plate|registration|license.?plate|licen[sc]e|nummernschild|nummer.?schild)/i.test(name);
+      return plateName && !isGlassLikeName(material.name || '') && !/(holder|holer|frame|mount|support|fixing)/i.test(name);
     }));
   }, [materials]);
 
