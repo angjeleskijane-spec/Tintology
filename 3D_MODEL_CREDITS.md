@@ -10,7 +10,6 @@ The vehicle previews are embedded through the Sketchfab Viewer API. Model creato
 - **Ford Mustang (Improved)** — WolfGames36 — CC BY — https://sketchfab.com/3d-models/ford-mustang--improved-88775b874f094f9eb946d198cf851786
 - **Toyota Supra MK4** — Blue3D — CC BY — https://sketchfab.com/3d-models/toyota-supra-694c9f59f7494c0eae747828562a6a55
 - **Nissan GT-R R35** — Ciasny — CC BY — https://sketchfab.com/3d-models/nissan-gtr-r35-51c912a8310c4e00a82ad7673d84228a
-- **Lamborghini Huracán LP 610-4** — MdMahib — CC BY — https://sketchfab.com/3d-models/lamborghini-huracan-lp-6104-2014-4b7b162bcb4f48849f30b1c25b3102a3
 - **Range Rover L405** — Sloftm_Carz — CC BY — https://sketchfab.com/3d-models/range-rover-l405-69710b943776432b9f7b9f75842c15ff
 - **Porsche 911 (1970s)** — Philipp Busse — CC BY — https://sketchfab.com/3d-models/porsche-911-e5d5f35870344bd4a005ef5599a63313
 - **Honda Civic Type R (EK9)** — tiedtke — CC BY — https://sketchfab.com/3d-models/honda-civic-type-r-98-free-asset-b9604dd71c6546ec842702682019492a

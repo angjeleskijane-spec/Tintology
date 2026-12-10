@@ -23,7 +23,6 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'nissan-gtr', brand: 'Nissan', model: 'GT-R R35', category: 'coupe', uid: '51c912a8310c4e00a82ad7673d84228a', author: 'Ciasny', license: 'CC BY', source: 'https://sketchfab.com/3d-models/nissan-gtr-r35-51c912a8310c4e00a82ad7673d84228a' },
   { id: 'audi-a4', brand: 'Audi', model: 'A4 (B5)', category: 'sedan', uid: 'b5861ddefcb8478b858b3150aa44cd7f', author: 'MMC Works', license: 'CC BY', source: 'https://sketchfab.com/models/b5861ddefcb8478b858b3150aa44cd7f' },
   { id: 'porsche-911-930', brand: 'Porsche', model: '911 (930) Turbo', category: 'coupe', uid: '8568d9d14a994b9cae59499f0dbed21e', author: 'Lionsharp Studios', license: 'CC BY', source: 'https://sketchfab.com/3d-models/free-1975-porsche-911-930-turbo-8568d9d14a994b9cae59499f0dbed21e' },
-  { id: 'lamborghini-huracan', brand: 'Lamborghini', model: 'Huracán LP 610-4', category: 'coupe', uid: '4b7b162bcb4f48849f30b1c25b3102a3', author: 'MdMahib', license: 'CC BY', source: 'https://sketchfab.com/3d-models/lamborghini-huracan-lp-6104-2014-4b7b162bcb4f48849f30b1c25b3102a3' },
 
   // Restored models previously approved by the user. Material calibration must be checked per model.
   { id: 'audi-rs6-avant', brand: 'Audi', model: 'RS6 Avant (2020)', category: 'sedan', uid: 'd39668258b854aafbb64fd6229e15c53', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-rs6-avant-2020-d39668258b854aafbb64fd6229e15c53' },
@@ -129,7 +128,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'porsche-cayenne-gts-coupe-2020', 'audi-rs6-avant', 'audi-a4', 'audi-s3-2007',
   'audi-rs5-sportback-2020', 'audi-sq8-2019', 'audi-q3-sportback-2020', 'audi-e-tron-sportback-sline-2021',
   'audi-q8-sline-2019', 'audi-rs-q8', 'audi-a5-coupe-2020', 'seat-arona-2022', 'seat-ibiza-2022', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'skoda-octavia-sedan-rs-2020', 'smart-eq-fortwo-2020', 'skoda-kushaq-2021', 'skoda-scala-2019', 'skoda-superb-2020', 'skoda-kodiaq-rs-2019', 'ford-mustang',
-  'nissan-gtr', 'lamborghini-huracan', 'lamborghini-urus-2019',
+  'nissan-gtr', 'lamborghini-urus-2019',
   'lamborghini-aventador-svj-2019', 'lamborghini-huracan-evo-2019', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
   'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021', 'mercedes-s-class-long-2021',
   'mercedes-amg-gt-black-series-2021', 'mini-cooper-s-5-door-2022', 'mitsubishi-eclipse-cross-us-2022', 'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'vw-arteon-2021',
