@@ -116,6 +116,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'seat-arona-2022', brand: 'SEAT', model: 'Arona (2022)', category: 'suv', uid: '7dfe02b492904c3c8649d238f257c54c', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/seat-arona-2022-7dfe02b492904c3c8649d238f257c54c' },
   { id: 'seat-ibiza-2022', brand: 'SEAT', model: 'Ibiza (2022)', category: 'hatchback', uid: 'f5a578ada9f246c399cc6805aa0a31ca', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/seat-ibiza-2022-f5a578ada9f246c399cc6805aa0a31ca' },
   { id: 'skoda-kodiaq-rs-2019', brand: 'Škoda', model: 'Kodiaq RS (2019)', category: 'suv', uid: 'ec321d6b4eb44be3b8b249dbfab75ca1', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/skoda-kodiaq-rs-2019-ec321d6b4eb44be3b8b249dbfab75ca1' },
+  { id: 'skoda-superb-2020', brand: 'Škoda', model: 'Superb (2020)', category: 'sedan', uid: '4987649aaa1142c3b21e0e5dc60db972', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/skoda-superb-2020-4987649aaa1142c3b21e0e5dc60db972' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -123,7 +124,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'porsche-911-gt3-rs-2019', 'porsche-911-930', 'porsche-panamera-gts-2019', 'porsche-taycan-2020',
   'porsche-cayenne-gts-coupe-2020', 'audi-rs6-avant', 'audi-a4', 'audi-s3-2007',
   'audi-rs5-sportback-2020', 'audi-sq8-2019', 'audi-q3-sportback-2020', 'audi-e-tron-sportback-sline-2021',
-  'audi-q8-sline-2019', 'audi-rs-q8', 'audi-a5-coupe-2020', 'seat-arona-2022', 'seat-ibiza-2022', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'smart-eq-fortwo-2020', 'skoda-kushaq-2021', 'skoda-kodiaq-rs-2019', 'ford-mustang',
+  'audi-q8-sline-2019', 'audi-rs-q8', 'audi-a5-coupe-2020', 'seat-arona-2022', 'seat-ibiza-2022', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'smart-eq-fortwo-2020', 'skoda-kushaq-2021', 'skoda-superb-2020', 'skoda-kodiaq-rs-2019', 'ford-mustang',
   'nissan-gtr', 'lamborghini-huracan', 'lamborghini-urus-performante-2023', 'lamborghini-urus-2019',
   'lamborghini-aventador-svj-2019', 'lamborghini-huracan-evo-2019', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
   'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021', 'mercedes-s-class-long-2021',
