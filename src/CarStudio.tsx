@@ -108,6 +108,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'smart-eq-fortwo-2020', brand: 'Smart', model: 'EQ Fortwo (2020)', category: 'hatchback', uid: '2edb7c9060f241b1afc6a36c7b7cd1c2', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/smart-eq-fortwo-2020-2edb7c9060f241b1afc6a36c7b7cd1c2' },
   { id: 'mini-cooper-s-5-door-2022', brand: 'Mini', model: 'Cooper S 5-Door (2022)', category: 'hatchback', uid: 'ef8094417c5a43d09279379c327051c7', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mini-cooper-s-5-door-2022-ef8094417c5a43d09279379c327051c7' },
   { id: 'vw-id4-1st-edition-regular-2021', brand: 'Volkswagen', model: 'ID.4 1st Edition Regular (2021)', category: 'suv', uid: '4f05f4518f554ef188d2ddd49e226df4', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volkswagen-id4-1st-edition-regular-2021-4f05f4518f554ef188d2ddd49e226df4' },
+  { id: 'land-rover-defender-110-2020', brand: 'Land Rover', model: 'Defender 110 (2020)', category: 'suv', uid: '1aa1683d9b1845e7ab631e65aa63ae1f', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/land-rover-defender-110-2020-1aa1683d9b1845e7ab631e65aa63ae1f' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -124,7 +125,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-e28-525i-1986', 'bmw-x6-m-2016',
   'bmw-m5-e60-2009', 'bmw-x5m-competition-2020', 'bmw-m2-cs-2020', 'bmw-7-series-m-long-2020',
   'bmw-6-series-gt-m-sport-2020', 'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021',
-  'bmw-x7-2019', 'land-rover-discovery-sport-2020', 'land-rover-discovery-sport-hse-2019', 'hyundai-veloster-n-2019',
+  'bmw-x7-2019', 'land-rover-discovery-sport-2020', 'land-rover-discovery-sport-hse-2019', 'land-rover-defender-110-2020', 'hyundai-veloster-n-2019',
   'hyundai-tucson-2021', 'alfa-romeo-giulia-gtam-2021', 'alfa-romeo-stelvio-ti-2020', 'toyota-supra-2020', 'toyota-land-cruiser-prado-2021',
   'jaguar-f-pace-svr-2019', 'generic-luxury-suv-2019', 'renault-megane-2020', 'renault-clio-rs-line-2020', 'rolls-royce-cullinan-2019', 'mclaren-765lt-2021',
   'bugatti-chiron-pur-sport-2021', 'maserati-levante-trofeo-2019'
