@@ -111,6 +111,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'land-rover-defender-110-2020', brand: 'Land Rover', model: 'Defender 110 (2020)', category: 'suv', uid: '1aa1683d9b1845e7ab631e65aa63ae1f', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/land-rover-defender-110-2020-1aa1683d9b1845e7ab631e65aa63ae1f' },
   { id: 'toyota-c-hr-gr-sport-2021', brand: 'Toyota', model: 'C-HR GR Sport (2021)', category: 'suv', uid: 'f426a2f495fc41c8aaef33574d232567', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/toyota-c-hr-gr-sport-2021-f426a2f495fc41c8aaef33574d232567' },
   { id: 'mitsubishi-eclipse-cross-us-2022', brand: 'Mitsubishi', model: 'Eclipse Cross US (2022)', category: 'suv', uid: 'a421f4e505c945e7b8fd81cd40be027d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/mitsubishi-eclipse-cross-us-2022-a421f4e505c945e7b8fd81cd40be027d' },
+  { id: 'hyundai-bayon-2022', brand: 'Hyundai', model: 'Bayon (2022)', category: 'suv', uid: 'e075522ff7d547e38d0cb4e1279a8782', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/hyundai-bayon-2022-e075522ff7d547e38d0cb4e1279a8782' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -127,7 +128,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-e28-525i-1986', 'bmw-x6-m-2016',
   'bmw-m5-e60-2009', 'bmw-x5m-competition-2020', 'bmw-m2-cs-2020', 'bmw-7-series-m-long-2020',
   'bmw-6-series-gt-m-sport-2020', 'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021',
-  'bmw-x7-2019', 'land-rover-discovery-sport-2020', 'land-rover-discovery-sport-hse-2019', 'land-rover-defender-110-2020', 'hyundai-veloster-n-2019',
+  'bmw-x7-2019', 'land-rover-discovery-sport-2020', 'land-rover-discovery-sport-hse-2019', 'land-rover-defender-110-2020', 'hyundai-veloster-n-2019', 'hyundai-bayon-2022',
   'hyundai-tucson-2021', 'alfa-romeo-giulia-gtam-2021', 'alfa-romeo-stelvio-ti-2020', 'toyota-supra-2020', 'toyota-c-hr-gr-sport-2021', 'toyota-land-cruiser-prado-2021',
   'jaguar-f-pace-svr-2019', 'generic-luxury-suv-2019', 'renault-megane-2020', 'renault-clio-rs-line-2020', 'rolls-royce-cullinan-2019', 'mclaren-765lt-2021',
   'bugatti-chiron-pur-sport-2021', 'maserati-levante-trofeo-2019'
