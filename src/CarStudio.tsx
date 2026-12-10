@@ -98,6 +98,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'bmw-e28-525i-1986', brand: 'BMW', model: 'E28 525i (1986)', category: 'sedan', uid: '16c7b3bd0d4f41019d5c0b8f98c13981', author: 'rickymovement', license: 'Verify on Sketchfab', source: 'https://sketchfab.com/3d-models/1986-bmw-e28-525i-16c7b3bd0d4f41019d5c0b8f98c13981' },
   { id: 'skoda-kushaq-2021', brand: 'Škoda', model: 'Kushaq (2021)', category: 'suv', uid: '31fe41facdd14b8c8456c4f206694f63', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/skoda-kushaq-2021-31fe41facdd14b8c8456c4f206694f63' },
   { id: 'skoda-octavia-sedan-2020', brand: 'Škoda', model: 'Octavia Sedan (2020)', category: 'sedan', uid: '0a6f0193b2e445c49e5b596b3468752d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/skoda-octavia-sedan-2020-0a6f0193b2e445c49e5b596b3468752d' },
+  { id: 'alfa-romeo-stelvio-ti-2020', brand: 'Alfa Romeo', model: 'Stelvio Ti (2020)', category: 'suv', uid: 'df99564e71fb449d99f69c0bbf791bf6', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/alfa-romeo-stelvio-ti-2020-df99564e71fb449d99f69c0bbf791bf6' },
 ];
 
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
@@ -115,7 +116,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'bmw-m5-e60-2009', 'bmw-x5m-competition-2020', 'bmw-m2-cs-2020', 'bmw-7-series-m-long-2020',
   'bmw-6-series-gt-m-sport-2020', 'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021',
   'bmw-x7-2019', 'land-rover-discovery-sport-2020', 'land-rover-discovery-sport-hse-2019', 'hyundai-veloster-n-2019',
-  'hyundai-tucson-2021', 'alfa-romeo-giulia-gtam-2021', 'toyota-supra-2020', 'toyota-land-cruiser-prado-2021',
+  'hyundai-tucson-2021', 'alfa-romeo-giulia-gtam-2021', 'alfa-romeo-stelvio-ti-2020', 'toyota-supra-2020', 'toyota-land-cruiser-prado-2021',
   'jaguar-f-pace-svr-2019', 'generic-luxury-suv-2019', 'rolls-royce-cullinan-2019', 'mclaren-765lt-2021',
   'bugatti-chiron-pur-sport-2021', 'maserati-levante-trofeo-2019'
 ];
