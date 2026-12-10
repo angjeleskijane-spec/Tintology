@@ -84,3 +84,4 @@ These are creator-made 3D representations, not manufacturer-supplied CAD assets.
 - **Renault Megane 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/renault-megane-2020-a03771e6ccc1411d84aad84d80a6dd97); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Renault Clio RS Line 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/renault-clio-rs-line-2020-18d981937b944fa6bc07d54230ae4972); **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Audi RS Q8** — model by [NLM-Group](https://sketchfab.com/3d-models/audi-rs-q8-5de00c3c72d14050b4baedf0897ade23); **Sketchfab Standard license** (verify permissions before commercial use).
+- **Volvo XC40 Recharge 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/volvo-xc40-recharge-2020-c6c616c37d024d7b8f35720b179e58ef); **Editorial license** (editorial use only; NOT commercial; not downloadable).
