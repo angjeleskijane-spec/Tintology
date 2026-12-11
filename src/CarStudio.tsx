@@ -60,6 +60,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'land-rover-discovery-sport-2020', brand: 'Land Rover', model: 'Discovery Sport (2020)', category: 'suv', uid: '2d0466b7f4a7403da48970307b43626f', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/land-rover-discovery-sport-2020-2d0466b7f4a7403da48970307b43626f' },
   { id: 'bmw-x5m-competition-2020', brand: 'BMW', model: 'X5 M Competition (2020)', category: 'suv', uid: '19aa46aacc1b480eb2b9868e2cd4c660', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/bmw-x5m-competition-2020-19aa46aacc1b480eb2b9868e2cd4c660' },
   { id: 'hyundai-veloster-n-2019', brand: 'Hyundai', model: 'Veloster N (2019)', category: 'hatchback', uid: '918213b6a2d64d38ad64b68bd8f302fa', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/hyundai-veloster-n-2019-918213b6a2d64d38ad64b68bd8f302fa' },
+  { id: 'hyundai-i30-hatchback-2021', brand: 'Hyundai', model: 'i30 Hatchback (2021)', category: 'hatchback', uid: 'e6099de2b6e44a5ca55352c9bb07a671', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/hyundai-i30-hatchback-2021-e6099de2b6e44a5ca55352c9bb07a671' },
   { id: 'vw-arteon-2021', brand: 'Volkswagen', model: 'Arteon (2021)', category: 'sedan', uid: '6fd6354a152343f4bc55cb1c2136d0d7', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/volkswagen-arteon-2021-6fd6354a152343f4bc55cb1c2136d0d7' },
   { id: 'audi-rs5-sportback-2020', brand: 'Audi', model: 'RS5 Sportback (2020)', category: 'hatchback', uid: 'e06e71e893a242638654f3992f181016', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-rs5-sportback-2020-e06e71e893a242638654f3992f181016' },
   { id: 'bmw-m2-cs-2020', brand: 'BMW', model: 'M2 CS (2020)', category: 'coupe', uid: 'd494504479f843a397dc80c2819e986d', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/bmw-m2-cs-2020-d494504479f843a397dc80c2819e986d' },
@@ -143,7 +144,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'opel-corsa-gsi-2019', 'opel-insignia-2020', 'opel-grandland-x-2019', 'bmw-e28-525i-1986', 'bmw-x6-m-2016',
   'bmw-m5-e60-2009', 'bmw-x5m-competition-2020', 'bmw-m2-cs-2020', 'bmw-7-series-m-long-2020',
   'bmw-6-series-gt-m-sport-2020', 'bmw-m8-competition-coupe-2020', 'bmw-x6m-competition-2020', 'bmw-ix3-2021',
-  'bmw-x7-2019', 'land-rover-discovery-sport-2020', 'land-rover-discovery-sport-hse-2019', 'land-rover-defender-110-2020', 'hyundai-veloster-n-2019', 'honda-civic-sedan-2022', 'hyundai-bayon-2022',
+  'bmw-x7-2019', 'land-rover-discovery-sport-2020', 'land-rover-discovery-sport-hse-2019', 'land-rover-defender-110-2020', 'hyundai-veloster-n-2019', 'hyundai-i30-hatchback-2021', 'honda-civic-sedan-2022', 'hyundai-bayon-2022',
   'hyundai-tucson-2021', 'alfa-romeo-giulia-gtam-2021', 'alfa-romeo-stelvio-ti-2020', 'toyota-supra-2020', 'toyota-c-hr-gr-sport-2021', 'toyota-land-cruiser-prado-2021',
   'jaguar-f-pace-svr-2019', 'generic-luxury-suv-2019', 'renault-megane-2020', 'renault-clio-rs-line-2020', 'rolls-royce-cullinan-2019', 'mclaren-765lt-2021',
   'bugatti-chiron-pur-sport-2021', 'maserati-levante-trofeo-2019'
