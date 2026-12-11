@@ -20,7 +20,6 @@ interface CarModel {
 const ARCHIVED_CAR_MODELS: CarModel[] = [
   // Confirmed retained models from the user's approved vehicle list.
   { id: 'ford-mustang', brand: 'Ford', model: 'Mustang (Improved)', category: 'coupe', uid: '88775b874f094f9eb946d198cf851786', author: 'WolfGames36', license: 'CC BY', source: 'https://sketchfab.com/3d-models/ford-mustang--improved-88775b874f094f9eb946d198cf851786' },
-  { id: 'nissan-gtr', brand: 'Nissan', model: 'GT-R R35', category: 'coupe', uid: '51c912a8310c4e00a82ad7673d84228a', author: 'Ciasny', license: 'CC BY', source: 'https://sketchfab.com/3d-models/nissan-gtr-r35-51c912a8310c4e00a82ad7673d84228a' },
   { id: 'audi-a4', brand: 'Audi', model: 'A4 (B5)', category: 'sedan', uid: 'b5861ddefcb8478b858b3150aa44cd7f', author: 'MMC Works', license: 'CC BY', source: 'https://sketchfab.com/models/b5861ddefcb8478b858b3150aa44cd7f' },
   { id: 'audi-a4-sedan-2020', brand: 'Audi', model: 'A4 Sedan (2020)', category: 'sedan', uid: 'f3eaa959bbd1444f85b186832b852b53', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-a4-sedan-2020-f3eaa959bbd1444f85b186832b852b53' },
   { id: 'audi-a6-s-line-2019', brand: 'Audi', model: 'A6 S-Line (2019)', category: 'sedan', uid: '4a818693da764664b1176e3bf580dca9', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-a6-s-line-2019-4a818693da764664b1176e3bf580dca9' },
@@ -131,7 +130,7 @@ const APPROVED_CAR_MODEL_ORDER = [
   'porsche-cayenne-gts-coupe-2020', 'audi-rs6-avant', 'audi-a4', 'audi-a4-sedan-2020', 'audi-a6-s-line-2019', 'audi-s3-2007',
   'audi-rs5-sportback-2020', 'audi-sq8-2019', 'audi-q3-sportback-2020', 'audi-e-tron-sportback-sline-2021',
   'audi-q8-sline-2019', 'audi-rs-q8', 'audi-a5-coupe-2020', 'seat-arona-2022', 'seat-ibiza-2022', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'skoda-octavia-sedan-rs-2020', 'smart-eq-fortwo-2020', 'skoda-kushaq-2021', 'skoda-scala-2019', 'skoda-superb-2020', 'skoda-kodiaq-rs-2019', 'ford-mustang',
-  'nissan-gtr', 'lamborghini-urus-2019',
+  'lamborghini-urus-2019',
   'lamborghini-aventador-svj-2019', 'lamborghini-huracan-evo-2019', 'mercedes-g63-2025', 'mercedes-a45s-amg-4matic-2020',
   'mercedes-s-class-coupe-2019', 'mercedes-g63-amg-2019', 'mercedes-c63s-amg-coupe-2019', 'mercedes-s-class-amg-2021', 'mercedes-s-class-long-2021',
   'mercedes-amg-gt-black-series-2021', 'mini-cooper-s-5-door-2022', 'mitsubishi-eclipse-cross-us-2022', 'vw-golf-gti-mk2', 'vw-passat-pro-2025', 'vw-passat-gte-2020', 'vw-arteon-2021',
@@ -307,7 +306,7 @@ function setMaterialTint(original: SketchfabMaterial, color: string, options: { 
   }
   return material;
 }
-function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt' = 'vlt', options: { applyOpacity?: boolean; blendOverride?: number; calibration?: 'audi-a4' | 'nissan-gtr' | 'mercedes-g63' | 'vw-golf-gti-mk2' | 'audi-rs6-avant' | 'vw-passat-pro-2025' } = {}) {
+function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt' = 'vlt', options: { applyOpacity?: boolean; blendOverride?: number; calibration?: 'audi-a4' | 'mercedes-g63' | 'vw-golf-gti-mk2' | 'audi-rs6-avant' | 'vw-passat-pro-2025' } = {}) {
   // The user-facing percentage is the total darkness of glass + film.
   // Bare car glass is already 18%; the film adds the difference shown in the UI.
   const standardStops: Record<number, { color: string; opacity: number; blend: number }> = {
@@ -326,15 +325,6 @@ function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt'
     50: { color: '#000000', opacity: 0.70, blend: 0.88 },
     65: { color: '#000000', opacity: 0.85, blend: 0.92 },
     85: { color: '#000000', opacity: 0.96, blend: 0.95 },
-    95: { color: '#000000', opacity: 0.99, blend: 0.97 },
-  };
-  // Nissan GT-R: keep charcoal/glass character, with darkness aligned to percentage.
-  const nissanStops: Record<number, { color: string; opacity: number; blend: number }> = {
-    12: { color: '#77838E', opacity: 0.22, blend: 0.60 },
-    30: { color: '#000000', opacity: 0.30, blend: 0.70 },
-    50: { color: '#000000', opacity: 0.70, blend: 0.80 },
-    65: { color: '#000000', opacity: 0.85, blend: 0.88 },
-    85: { color: '#000000', opacity: 0.96, blend: 0.94 },
     95: { color: '#000000', opacity: 0.99, blend: 0.97 },
   };
   // Calibrated vehicles: keep tone, but make each percentage visually accurate.
@@ -364,14 +354,9 @@ function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt'
     85: { color: '#000000', opacity: 0.96, blend: 0.74 },
     95: { color: '#000000', opacity: 0.99, blend: 0.86 },
   };
-  // Nissan GT-R R35 experiment: use the proven Audi A4 visual calibration
-  // as the reference instead of the previous Nissan-specific cloudy/glassy
-  // values. The Nissan model keeps its own geometry and texture maps; only
-  // the tint response and PBR surface tuning are matched to the Audi preset.
   const stops = options.calibration === 'mercedes-g63' || options.calibration === 'vw-golf-gti-mk2' || options.calibration === 'audi-rs6-avant'
     ? (options.calibration === 'mercedes-g63' ? mercedesG63Stops : sixtyFiveAnchorStops)
     : options.calibration === 'vw-passat-pro-2025' ? eightyFiveAnchorStops
-    : options.calibration === 'nissan-gtr' ? nissanStops
     : options.calibration === 'audi-a4' ? audiStops : standardStops;
   const levels = Object.keys(stops).map(Number).sort((a, b) => a - b);
   const value = Math.max(12, Math.min(95, darkness));
@@ -390,11 +375,11 @@ function tintMaterial(original: SketchfabMaterial, darkness: number, film: 'vlt'
   const calibratedBlend = mix(stops[lower].blend, stops[upper].blend);
   const tint = color;
   return setMaterialTint(original, tint, {
-    blend: options.blendOverride ?? ((options.calibration === 'nissan-gtr' || options.calibration === 'mercedes-g63' || options.calibration === 'vw-golf-gti-mk2' || options.calibration === 'audi-rs6-avant' || options.calibration === 'vw-passat-pro-2025') ? calibratedBlend : options.calibration === 'audi-a4' ? audiBlend : calibratedBlend),
+    blend: options.blendOverride ?? ((options.calibration === 'mercedes-g63' || options.calibration === 'vw-golf-gti-mk2' || options.calibration === 'audi-rs6-avant' || options.calibration === 'vw-passat-pro-2025') ? calibratedBlend : options.calibration === 'audi-a4' ? audiBlend : calibratedBlend),
     // Keep glazing glossy and non-metallic to avoid a pale, plastic haze.
     // Real tinted glass stays reflective, so every model gets a low roughness
     // and zero metalness unless it has a dedicated calibration preset.
-    roughness: options.calibration === 'nissan-gtr' ? 0.05 : options.calibration === 'audi-a4' ? 0.08 : 0.04,
+    roughness: options.calibration === 'audi-a4' ? 0.08 : 0.04,
     metalness: 0,
     opacity: film === 'vlt' && options.applyOpacity !== false ? opacity : undefined,
   });
@@ -772,7 +757,7 @@ export default function CarStudio({ content, onBook }: Props) {
       for (const original of glassTargets) {
         if (cancelled || runId !== materialUpdateRunRef.current) return;
         const updated = tintMaterial(original, effectiveGlassVlt, 'vlt', {
-          calibration: selectedModelId === 'audi-a4' ? 'audi-a4' : selectedModelId === 'nissan-gtr' ? 'nissan-gtr' : selectedModelId === 'mercedes-g63-2025' ? 'mercedes-g63' : selectedModelId === 'vw-golf-gti-mk2' ? 'vw-golf-gti-mk2' : selectedModelId === 'audi-rs6-avant' ? 'audi-rs6-avant' : selectedModelId === 'vw-passat-pro-2025' ? 'vw-passat-pro-2025' : undefined,
+          calibration: selectedModelId === 'audi-a4' ? 'audi-a4' : selectedModelId === 'mercedes-g63-2025' ? 'mercedes-g63' : selectedModelId === 'vw-golf-gti-mk2' ? 'vw-golf-gti-mk2' : selectedModelId === 'audi-rs6-avant' ? 'audi-rs6-avant' : selectedModelId === 'vw-passat-pro-2025' ? 'vw-passat-pro-2025' : undefined,
         });
         await applyGlassMaterial(original, updated);
       }
