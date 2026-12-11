@@ -23,6 +23,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
   { id: 'audi-a4', brand: 'Audi', model: 'A4 (B5)', category: 'sedan', uid: 'b5861ddefcb8478b858b3150aa44cd7f', author: 'MMC Works', license: 'CC BY', source: 'https://sketchfab.com/models/b5861ddefcb8478b858b3150aa44cd7f' },
   { id: 'audi-a4-sedan-2020', brand: 'Audi', model: 'A4 Sedan (2020)', category: 'sedan', uid: 'f3eaa959bbd1444f85b186832b852b53', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-a4-sedan-2020-f3eaa959bbd1444f85b186832b852b53' },
   { id: 'audi-a6-s-line-2019', brand: 'Audi', model: 'A6 S-Line (2019)', category: 'sedan', uid: '4a818693da764664b1176e3bf580dca9', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-a6-s-line-2019-4a818693da764664b1176e3bf580dca9' },
+  { id: 'audi-tt-coupe-2019', brand: 'Audi', model: 'TT Coupe (2019)', category: 'coupe', uid: 'bcea83720ed74299b565b3ee1300c576', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-tt-coupe-2019-bcea83720ed74299b565b3ee1300c576' },
   { id: 'porsche-911-930', brand: 'Porsche', model: '911 (930) Turbo', category: 'coupe', uid: '8568d9d14a994b9cae59499f0dbed21e', author: 'Lionsharp Studios', license: 'CC BY', source: 'https://sketchfab.com/3d-models/free-1975-porsche-911-930-turbo-8568d9d14a994b9cae59499f0dbed21e' },
 
   // Restored models previously approved by the user. Material calibration must be checked per model.
@@ -127,7 +128,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
 const APPROVED_CAR_MODEL_ORDER = [
   'porsche-911-gt3-rs-2019', 'porsche-911-930', 'porsche-panamera-gts-2019', 'porsche-taycan-2020',
-  'porsche-cayenne-gts-coupe-2020', 'audi-rs6-avant', 'audi-a4', 'audi-a4-sedan-2020', 'audi-a6-s-line-2019', 'audi-s3-2007',
+  'porsche-cayenne-gts-coupe-2020', 'audi-rs6-avant', 'audi-a4', 'audi-a4-sedan-2020', 'audi-a6-s-line-2019', 'audi-tt-coupe-2019', 'audi-s3-2007',
   'audi-rs5-sportback-2020', 'audi-sq8-2019', 'audi-q3-sportback-2020', 'audi-e-tron-sportback-sline-2021',
   'audi-q8-sline-2019', 'audi-rs-q8', 'audi-a5-coupe-2020', 'seat-arona-2022', 'seat-ibiza-2022', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'skoda-octavia-sedan-rs-2020', 'smart-eq-fortwo-2020', 'skoda-kushaq-2021', 'skoda-scala-2019', 'skoda-superb-2020', 'skoda-kodiaq-rs-2019', 'ford-mustang',
   'lamborghini-urus-2019',
