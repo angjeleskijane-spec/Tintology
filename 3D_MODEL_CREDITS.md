@@ -25,6 +25,7 @@ The vehicle previews are embedded through the Sketchfab Viewer API. Model creato
 - **2022 Porsche Cayenne Turbo GT** — Ddiaz Design — CC BY — https://sketchfab.com/3d-models/2022-porsche-cayenne-turbo-gt-74fbea5a4dfc4197839fdd2bf654369a
 - **Audi A4 (B5)** — MMC Works — CC BY — https://sketchfab.com/models/b5861ddefcb8478b858b3150aa44cd7f
 - **Audi A4 Sedan 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/audi-a4-sedan-2020-f3eaa959bbd1444f85b186832b852b53) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
+- **Audi A6 S-Line 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/audi-a6-s-line-2019-4a818693da764664b1176e3bf580dca9) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Volkswagen Golf 7 MK7** — DR1KING100K — CC BY — https://sketchfab.com/3d-models/volkswagen-golf-7-mk7-3c86d324d56f4027b08cbd7ba5f10bbb
 - **Mercedes GLB AMG** — RADMATTER12 — CC BY — https://sketchfab.com/3d-models/mercedes-glb-amg-8e5418418908427b997e429e02dfafc4
 - **BMW M4 Competition M Package** — SRT Performance™ — CC BY 4.0 — https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b
