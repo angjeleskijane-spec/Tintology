@@ -22,6 +22,7 @@ The vehicle previews are embedded through the Sketchfab Viewer API. Model creato
 ## Existing models retained
 
 - **2022 Porsche Cayenne Turbo GT** — Ddiaz Design — CC BY — https://sketchfab.com/3d-models/2022-porsche-cayenne-turbo-gt-74fbea5a4dfc4197839fdd2bf654369a
+- **Audi A3 2021** — model by [SQUIR3D](https://sketchfab.com/3d-models/audi-a3-2021-2ac76a196dbc4cb791608f0bbb390745) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Audi A4 (B5)** — MMC Works — CC BY — https://sketchfab.com/models/b5861ddefcb8478b858b3150aa44cd7f
 - **Audi A4 Sedan 2020** — model by [SQUIR3D](https://sketchfab.com/3d-models/audi-a4-sedan-2020-f3eaa959bbd1444f85b186832b852b53) — **Editorial license** (editorial use only; NOT commercial; not downloadable).
 - **Audi A6 S-Line 2019** — model by [SQUIR3D](https://sketchfab.com/3d-models/audi-a6-s-line-2019-4a818693da764664b1176e3bf580dca9) — **Editorial license** (editorial use only; NOT commercial; not downloadable).

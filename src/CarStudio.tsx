@@ -20,6 +20,7 @@ interface CarModel {
 const ARCHIVED_CAR_MODELS: CarModel[] = [
   // Confirmed retained models from the user's approved vehicle list.
   { id: 'ford-mustang', brand: 'Ford', model: 'Mustang (Improved)', category: 'coupe', uid: '88775b874f094f9eb946d198cf851786', author: 'WolfGames36', license: 'CC BY', source: 'https://sketchfab.com/3d-models/ford-mustang--improved-88775b874f094f9eb946d198cf851786' },
+  { id: 'audi-a3-2021', brand: 'Audi', model: 'A3 (2021)', category: 'hatchback', uid: '2ac76a196dbc4cb791608f0bbb390745', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-a3-2021-2ac76a196dbc4cb791608f0bbb390745' },
   { id: 'audi-a4', brand: 'Audi', model: 'A4 (B5)', category: 'sedan', uid: 'b5861ddefcb8478b858b3150aa44cd7f', author: 'MMC Works', license: 'CC BY', source: 'https://sketchfab.com/models/b5861ddefcb8478b858b3150aa44cd7f' },
   { id: 'audi-a4-sedan-2020', brand: 'Audi', model: 'A4 Sedan (2020)', category: 'sedan', uid: 'f3eaa959bbd1444f85b186832b852b53', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-a4-sedan-2020-f3eaa959bbd1444f85b186832b852b53' },
   { id: 'audi-a6-s-line-2019', brand: 'Audi', model: 'A6 S-Line (2019)', category: 'sedan', uid: '4a818693da764664b1176e3bf580dca9', author: 'SQUIR3D', license: 'Editorial', source: 'https://sketchfab.com/3d-models/audi-a6-s-line-2019-4a818693da764664b1176e3bf580dca9' },
@@ -128,7 +129,7 @@ const ARCHIVED_CAR_MODELS: CarModel[] = [
 // Mustang Improved remains first and untouched. Every other candidate is individually calibrated after live material inspection.
 const APPROVED_CAR_MODEL_ORDER = [
   'porsche-911-gt3-rs-2019', 'porsche-911-930', 'porsche-panamera-gts-2019', 'porsche-taycan-2020',
-  'porsche-cayenne-gts-coupe-2020', 'audi-rs6-avant', 'audi-a4', 'audi-a4-sedan-2020', 'audi-a6-s-line-2019', 'audi-tt-coupe-2019', 'audi-s3-2007',
+  'porsche-cayenne-gts-coupe-2020', 'audi-rs6-avant', 'audi-a3-2021', 'audi-a4', 'audi-a4-sedan-2020', 'audi-a6-s-line-2019', 'audi-tt-coupe-2019', 'audi-s3-2007',
   'audi-rs5-sportback-2020', 'audi-sq8-2019', 'audi-q3-sportback-2020', 'audi-e-tron-sportback-sline-2021',
   'audi-q8-sline-2019', 'audi-rs-q8', 'audi-a5-coupe-2020', 'seat-arona-2022', 'seat-ibiza-2022', 'skoda-octavia-2005', 'skoda-octavia-sedan-2020', 'skoda-octavia-sedan-rs-2020', 'smart-eq-fortwo-2020', 'skoda-kushaq-2021', 'skoda-scala-2019', 'skoda-superb-2020', 'skoda-kodiaq-rs-2019', 'ford-mustang',
   'lamborghini-urus-2019',
