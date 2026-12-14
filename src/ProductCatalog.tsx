@@ -53,7 +53,18 @@ export default function ProductCatalog() {
   const [showFilters,setShowFilters] = useState(true);
   const [publicPrices,setPublicPrices] = useState<Record<string, number>>({});
   const [publicWrapPrices,setPublicWrapPrices] = useState<Record<string, number>>(WRAP_PRICE_FALLBACK);
+  const [lightbox,setLightbox] = useState<{images:string[]; index:number; title:string} | null>(null);
   useEffect(() => { fetch('/api/catalog-prices').then(r => r.ok ? r.json() : {}).then(data => setPublicPrices(data || {})).catch(() => {}); fetch('/api/wrap-catalog-prices').then(r => r.ok ? r.json() : {}).then(data => { if (data && Object.keys(data).length) setPublicWrapPrices({ ...WRAP_PRICE_FALLBACK, ...data }); }).catch(() => {}); }, []);
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'ArrowRight') setLightbox(lb => lb ? ({ ...lb, index: (lb.index + 1) % lb.images.length }) : lb);
+      if (e.key === 'ArrowLeft') setLightbox(lb => lb ? ({ ...lb, index: (lb.index - 1 + lb.images.length) % lb.images.length }) : lb);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
   const brands = useMemo(()=>[...WRAP_BRAND_ORDER.filter(b=>PRODUCTS.some(p=>p.brand===b)),...UNIQUE(PRODUCTS.map(p=>p.brand)).filter(b=>!WRAP_BRAND_ORDER.includes(b as any))],[]);
   const colors = useMemo(()=>UNIQUE(PRODUCTS.filter(p=>category==='all'||p.category===category).map(p=>p.color)),[category]);
   const finishes = useMemo(()=>UNIQUE(PRODUCTS.filter(p=>category==='all'||p.category===category).map(p=>p.finish)),[category]);
@@ -86,29 +97,32 @@ export default function ProductCatalog() {
           return <React.Fragment key={p.id}>{showBrandHeading&&<div className="flex w-48 shrink-0 snap-start flex-col justify-end rounded-2xl border border-[#293448] bg-gradient-to-br from-[#14243a] to-[#0b1019] p-5"><p className="text-[10px] font-bold uppercase tracking-[.2em] text-blue-400">TINTOLOGY WRAP COLLECTION</p><h3 className="mt-2 text-xl font-extrabold text-white">{publicBrandLabel(p.brand)}</h3><span className="mt-2 text-xs font-semibold text-slate-400">{brandCount} варијанти</span><span className="mt-5 text-[11px] text-slate-500">Повлечи лево или десно</span></div>}<article className="w-[min(82vw,320px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#252b39] bg-[#11151e] hover:border-blue-500/50 transition-colors">
             <div className="relative h-44 flex items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,_rgba(37,99,235,.18),_rgba(10,14,22,.2)_65%)]">
               {p.image?(
-                <a href={p.image} target="_blank" rel="noreferrer" className="block h-full w-full">
+                <button type="button" onClick={() => setLightbox({ images: [p.image!, ...(p.additionalImages || [])], index: 0, title: `${publicBrandLabel(p.brand)} ${p.name}` })} className="block h-full w-full">
                   <img
                     src={p.image}
                     alt={`${publicBrandLabel(p.brand)} ${p.name}`}
                     className="h-full w-full object-cover"
                     loading="lazy"
+                    decoding="async"
                   />
-                </a>
+                </button>
               ):p.swatch?(
                 <div className="h-full w-full" style={{background:p.swatch}}><div className="h-full w-full bg-gradient-to-br from-white/15 via-transparent to-black/30"/></div>
               ):(
                 <Icon className="h-12 w-12 text-blue-300/80"/>
               )}
               {p.additionalImages && p.additionalImages.length > 0 && (
-                <div className="absolute bottom-2 right-2 flex gap-2 text-xs">
-                  {p.additionalImages.map((img, i) => (
-                    <a key={i} href={img} target="_blank" rel="noreferrer" className="block" onClick={(e) => e.stopPropagation()}>
+                <div className="absolute bottom-2 right-2 flex max-w-[72%] flex-wrap justify-end gap-1.5 text-xs">
+                  {p.additionalImages.slice(0, 4).map((img, i) => (
+                    <button key={i} type="button" className="block" onClick={(e) => { e.stopPropagation(); setLightbox({ images: [p.image!, ...(p.additionalImages || [])], index: i + 1, title: `${publicBrandLabel(p.brand)} ${p.name}` }); }}>
                       <img
                         src={img}
                         alt={`${publicBrandLabel(p.brand)} ${p.name} dodatna ${i+1}`}
-                        className="h-10 w-14 rounded-md border border-white/20 bg-black/65 p-1 object-cover hover:opacity-90"
+                        className="h-9 w-12 rounded-md border border-white/20 bg-black/40 object-cover hover:opacity-90"
+                        loading="lazy"
+                        decoding="async"
                       />
-                    </a>
+                    </button>
                   ))}
                 </div>
               )}
@@ -130,6 +144,41 @@ export default function ProductCatalog() {
       </div>
       {filtered.length===0&&<div className="rounded-xl border border-dashed border-slate-700 py-14 text-center text-sm text-slate-500">Нема производи што одговараат на пребарувањето.</div>}
       <div className="mt-8 flex items-start gap-3 rounded-xl border border-blue-900/40 bg-blue-950/15 p-4 text-xs leading-relaxed text-slate-400"><Info className="h-4 w-4 shrink-0 text-blue-300"/><span>Боите на екранот се ориентативни и може да се разликуваат од реалниот материјал поради осветлување, екран и печатење. За точна нијанса користи физички примерок. Достапноста и можноста за нарачка се потврдуваат пред монтажа.</span></div>
+
+      {lightbox && (
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/85 p-4" onClick={() => setLightbox(null)} role="dialog" aria-modal="true">
+          <div className="relative w-full max-w-6xl" onClick={(e) => e.stopPropagation()}>
+            <div className="mb-3 flex items-center justify-between gap-4 text-white">
+              <div className="min-w-0">
+                <div className="truncate text-sm font-semibold">{lightbox.title}</div>
+                <div className="text-xs text-slate-300">{lightbox.index + 1} / {lightbox.images.length}</div>
+              </div>
+              <div className="flex items-center gap-2">
+                <a href={lightbox.images[lightbox.index]} target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-3 py-2 text-xs font-semibold text-white hover:bg-white/10">Отвори</a>
+                <button type="button" onClick={() => setLightbox(null)} className="rounded-lg border border-white/20 px-3 py-2 text-xs font-semibold text-white hover:bg-white/10">Затвори</button>
+              </div>
+            </div>
+            <div className="relative flex items-center justify-center">
+              {lightbox.images.length > 1 && (
+                <button type="button" aria-label="Претходна" onClick={() => setLightbox(lb => lb ? ({ ...lb, index: (lb.index - 1 + lb.images.length) % lb.images.length }) : lb)} className="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/20 bg-black/50 px-3 py-2 text-white hover:bg-black/70">‹</button>
+              )}
+              <img src={lightbox.images[lightbox.index]} alt={lightbox.title} className="max-h-[78vh] w-auto max-w-full rounded-xl border border-white/10 object-contain bg-black/30" />
+              {lightbox.images.length > 1 && (
+                <button type="button" aria-label="Следна" onClick={() => setLightbox(lb => lb ? ({ ...lb, index: (lb.index + 1) % lb.images.length }) : lb)} className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-full border border-white/20 bg-black/50 px-3 py-2 text-white hover:bg-black/70">›</button>
+              )}
+            </div>
+            {lightbox.images.length > 1 && (
+              <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+                {lightbox.images.map((img, i) => (
+                  <button key={img + i} type="button" onClick={() => setLightbox(lb => lb ? ({ ...lb, index: i }) : lb)} className={`shrink-0 rounded-md border ${i === lightbox.index ? 'border-blue-400' : 'border-white/15'} p-0.5`}>
+                    <img src={img} alt="" className="h-14 w-20 rounded object-cover" loading="lazy" decoding="async" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   </section>;
 }
