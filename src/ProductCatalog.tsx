@@ -32,7 +32,9 @@ export const WRAP_BRAND_ORDER = ['Metamark', '3M', 'Avery Dennison', 'KPMF', 'OR
 export const WRAP_FINISH_ORDER = ['Gloss', 'High Gloss', 'Gloss Metallic', 'Gloss Pearl', 'Gloss Metallic Pearl', 'Gloss Chrome', 'ColorFlow Gloss', 'ColorFlow Matte', 'ColorFlow Satin', 'Satin', 'Satin Metallic', 'Satin Pearl', 'Matte', 'Matte Metallic', 'Matte Pearl', 'Matte Chrome', 'Glitter Gloss', 'Glitter Matte', 'Brushed Aluminium Gloss', 'Brushed Aluminium Matte', '3D Carbon'] as const;
 const wrapBrandRank = (brand: string) => { const index = WRAP_BRAND_ORDER.indexOf(brand as typeof WRAP_BRAND_ORDER[number]); return index < 0 ? 999 : index; };
 const wrapFinishRank = (finish?: string) => { const index = WRAP_FINISH_ORDER.indexOf((finish || '') as typeof WRAP_FINISH_ORDER[number]); return index < 0 ? 999 : index; };
-export const WRAP_PRODUCTS: Product[] = PRODUCTS.filter((product) => product.category === 'wrap').sort((a,b) => wrapBrandRank(a.brand)-wrapBrandRank(b.brand) || wrapFinishRank(a.finish)-wrapFinishRank(b.finish) || a.name.localeCompare(b.name));
+// Colours that have a real car photo are shown first, then brand/finish order.
+const wrapImageRank = (product: Product) => (product.image ? 0 : 1);
+export const WRAP_PRODUCTS: Product[] = PRODUCTS.filter((product) => product.category === 'wrap').sort((a,b) => wrapImageRank(a)-wrapImageRank(b) || wrapBrandRank(a.brand)-wrapBrandRank(b.brand) || wrapFinishRank(a.finish)-wrapFinishRank(b.finish) || a.name.localeCompare(b.name));
 
 const CATEGORIES: {id:ProductCategory;label:string}[] = [
   {id:'all',label:'Сите бои'}, {id:'wrap',label:'Car Wrap'},
@@ -55,7 +57,7 @@ export default function ProductCatalog() {
   const brands = useMemo(()=>[...WRAP_BRAND_ORDER.filter(b=>PRODUCTS.some(p=>p.brand===b)),...UNIQUE(PRODUCTS.map(p=>p.brand)).filter(b=>!WRAP_BRAND_ORDER.includes(b as any))],[]);
   const colors = useMemo(()=>UNIQUE(PRODUCTS.filter(p=>category==='all'||p.category===category).map(p=>p.color)),[category]);
   const finishes = useMemo(()=>UNIQUE(PRODUCTS.filter(p=>category==='all'||p.category===category).map(p=>p.finish)),[category]);
-  const filtered = useMemo(()=>PRODUCTS.filter(p=>(category==='all'||p.category===category)&&(brand==='all'||p.brand===brand)&&(color==='all'||p.color===color)&&(finish==='all'||p.finish===finish)&&`${p.name} ${p.brand} ${p.series} ${p.code||''} ${p.description} ${p.specs.join(' ')} ${p.color||''} ${p.finish||''}`.toLowerCase().includes(query.toLowerCase())).sort((a,b)=>a.category==='wrap'&&b.category==='wrap'?(wrapBrandRank(a.brand)-wrapBrandRank(b.brand)||wrapFinishRank(a.finish)-wrapFinishRank(b.finish)||a.name.localeCompare(b.name)):0),[category,brand,color,finish,query]);
+  const filtered = useMemo(()=>PRODUCTS.filter(p=>(category==='all'||p.category===category)&&(brand==='all'||p.brand===brand)&&(color==='all'||p.color===color)&&(finish==='all'||p.finish===finish)&&`${p.name} ${p.brand} ${p.series} ${p.code||''} ${p.description} ${p.specs.join(' ')} ${p.color||''} ${p.finish||''}`.toLowerCase().includes(query.toLowerCase())).sort((a,b)=>a.category==='wrap'&&b.category==='wrap'?(wrapImageRank(a)-wrapImageRank(b)||wrapBrandRank(a.brand)-wrapBrandRank(b.brand)||wrapFinishRank(a.finish)-wrapFinishRank(b.finish)||a.name.localeCompare(b.name)):0),[category,brand,color,finish,query]);
   const clear = () => {setCategory('all');setBrand('all');setColor('all');setFinish('all');setQuery('');setExpanded(null);};
   return <section id="product-catalog" className="py-20 border-t border-[#1c1c28] bg-[#090b11]">
     <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -84,7 +86,7 @@ export default function ProductCatalog() {
           return <React.Fragment key={p.id}>{showBrandHeading&&<div className="flex w-48 shrink-0 snap-start flex-col justify-end rounded-2xl border border-[#293448] bg-gradient-to-br from-[#14243a] to-[#0b1019] p-5"><p className="text-[10px] font-bold uppercase tracking-[.2em] text-blue-400">TINTOLOGY WRAP COLLECTION</p><h3 className="mt-2 text-xl font-extrabold text-white">{publicBrandLabel(p.brand)}</h3><span className="mt-2 text-xs font-semibold text-slate-400">{brandCount} варијанти</span><span className="mt-5 text-[11px] text-slate-500">Повлечи лево или десно</span></div>}<article className="w-[min(82vw,320px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#252b39] bg-[#11151e] hover:border-blue-500/50 transition-colors">
             <div className="relative h-44 flex items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,_rgba(37,99,235,.18),_rgba(10,14,22,.2)_65%)]">
               {p.image?<img src={p.image} alt={`${publicBrandLabel(p.brand)} ${p.name}`} className="h-full w-full object-cover" loading="lazy"/>:p.swatch?<div className="h-full w-full" style={{background:p.swatch}}><div className="h-full w-full bg-gradient-to-br from-white/15 via-transparent to-black/30"/></div>:<Icon className="h-12 w-12 text-blue-300/80"/>}
-              {p.category==='wrap'&&<span className="absolute top-3 left-3 rounded-full border border-white/20 bg-black/65 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-white backdrop-blur">Материјал</span>}
+              {p.category==='wrap'&&p.image&&<span className="absolute top-3 left-3 rounded-full border border-white/20 bg-black/65 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-white backdrop-blur">Пример на автомобил</span>}
               {p.finish&&<span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-black/65 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur">{p.finish}</span>}
             </div>
             <div className="p-5">
