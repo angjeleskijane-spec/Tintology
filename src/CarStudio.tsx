@@ -541,16 +541,37 @@ export default function CarStudio({ content, onBook }: Props) {
   const effectiveGlassVlt = glassVlt;
   useEffect(() => { try { window.localStorage.setItem('tintology-glass-vlt', String(glassVlt)); } catch {} }, [glassVlt]);
   const [wrapBrand, setWrapBrand] = useState('3M');
-  const [selectedWrapId, setSelectedWrapId] = useState('3m-gloss-black');
+  const [selectedWrapId, setSelectedWrapId] = useState('3m-2080-gloss-black');
   const selectedWrap = WRAP_PRODUCTS.find((p) => p.id === selectedWrapId) || WRAP_PRODUCTS[0];
-  const rawWrapColor = selectedWrap?.swatch && /^#[0-9a-fA-F]{6}$/.test(selectedWrap.swatch) ? selectedWrap.swatch : '#202329';
+  // Gradient swatches (e.g. ColorFlow) fall back to their first colour so the
+  // 3D body still renders a real shade instead of a placeholder grey.
+  const swatchValue = selectedWrap?.swatch || '';
+  const flatSwatch = /^#[0-9a-fA-F]{6}$/.test(swatchValue)
+    ? swatchValue
+    : (swatchValue.match(/#[0-9a-fA-F]{6}/) || [])[0] || '#202329';
+  const rawWrapColor = flatSwatch;
   // Normalize near-black wrap swatches to true black so the render does not
   // become charcoal after the original material color is blended in.
   const isBlackWrap = /black/i.test(`${selectedWrap?.name || ''} ${selectedWrap?.color || ''} ${selectedWrap?.id || ''}`) && !/carbon/i.test(`${selectedWrap?.name || ''} ${selectedWrap?.color || ''} ${selectedWrap?.id || ''}`);
   const wrapColor = isBlackWrap ? '#000000' : rawWrapColor;
   const wrapBrands = WRAP_BRAND_ORDER.filter((brand) => WRAP_PRODUCTS.some((p) => p.brand === brand));
   const brandWraps = WRAP_PRODUCTS.filter((p) => p.brand === wrapBrand);
-  const applyWrapVariant = (id: string) => { const product = WRAP_PRODUCTS.find((p) => p.id === id); setSelectedWrapId(id); const f = (product?.finish || '').toLowerCase(); setWrapFinish(f.includes('satin') ? 'satin' : f.includes('matte') ? 'matte' : f.includes('metallic') ? 'metallic' : f.includes('texture') || f.includes('carbon') ? 'texture' : f.includes('flip') || f.includes('chameleon') ? 'colorflip' : 'gloss'); };
+  const applyWrapVariant = (id: string) => {
+    const product = WRAP_PRODUCTS.find((p) => p.id === id);
+    setSelectedWrapId(id);
+    const f = (product?.finish || '').toLowerCase();
+    setWrapFinish(
+      f.includes('colorflow') || f.includes('flip') || f.includes('chameleon') || f.includes('iridescent') ? 'colorflip'
+        : f.includes('chrome') ? 'chrome'
+        : f.includes('high gloss') ? 'highGloss'
+        : f.includes('glitter') || f.includes('brushed') ? 'metallic'
+        : f.includes('satin') ? 'satin'
+        : f.includes('matte') ? 'matte'
+        : f.includes('metallic') || f.includes('pearl') ? 'metallic'
+        : f.includes('carbon') || f.includes('texture') ? 'texture'
+        : 'gloss',
+    );
+  };
   const [wrapFinish, setWrapFinish] = useState('gloss');
 // Only glass tint + body wrap remain.
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
