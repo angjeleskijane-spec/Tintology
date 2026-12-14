@@ -955,13 +955,7 @@ export default function CarStudio({ content, onBook }: Props) {
         </div>
 
         <div className={`${isStudioFullscreen ? 'min-h-0 min-w-0 lg:col-span-1 lg:overflow-y-auto lg:max-h-[calc(100dvh-48px)]' : 'lg:col-span-5'} flex flex-col rounded-2xl border border-line bg-ink-850 p-5 sm:p-6`}>
-          {isStudioFullscreen && <div className="sticky top-0 z-20 mb-4 grid grid-cols-2 gap-1 rounded-[10px] border border-line bg-ink-950/95 p-1 backdrop-blur">
-            {([['windows', 'Затемнување', Film], ['wrap', 'Wrap', Palette]] as const).map(([mode, label, Icon]) => (
-              <button key={mode} type="button" onClick={() => setService(mode)} aria-pressed={service === mode} className={`inline-flex h-9 items-center justify-center gap-2 rounded-md text-sm transition-colors duration-150 cursor-pointer ${service === mode ? 'bg-ink-750 text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]' : 'text-fg-2 hover:text-fg'}`}>
-                <Icon className="h-4 w-4 text-fg-3" />{label}
-              </button>
-            ))}
-          </div>}
+
 
           <div className="space-y-8">
             <div>
