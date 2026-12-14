@@ -94,30 +94,30 @@ function validateProductPrices(input: any) {
     if (!/^[a-z0-9][a-z0-9-]{1,100}$/i.test(id) || !raw || typeof raw !== 'object') return null;
     const p: any = raw;
     const sellingMarkupPct = Number(p.sellingMarkupPct);
-    if (p.cfsRegularPriceRSD !== undefined) {
-      const cfsRegularPriceRSD = Number(p.cfsRegularPriceRSD);
+    if (p.purchasePriceRSD !== undefined) {
+      const purchasePriceRSD = Number(p.purchasePriceRSD);
       const eurRsdRate = Number(p.eurRsdRate);
       const manualSellingPriceEUR = p.manualSellingPriceEUR === null || p.manualSellingPriceEUR === '' || p.manualSellingPriceEUR === undefined ? null : Number(p.manualSellingPriceEUR);
       const rateDate = typeof p.rateDate === 'string' ? p.rateDate.slice(0, 10) : '';
-      if (![cfsRegularPriceRSD, eurRsdRate, sellingMarkupPct].every(Number.isFinite) || cfsRegularPriceRSD < 0 || cfsRegularPriceRSD > 100000000 || eurRsdRate <= 0 || eurRsdRate > 100000 || sellingMarkupPct < 0 || sellingMarkupPct > 500 || (manualSellingPriceEUR !== null && (!Number.isFinite(manualSellingPriceEUR) || manualSellingPriceEUR < 0 || manualSellingPriceEUR > 100000000)) || !/^\d{4}-\d{2}-\d{2}$/.test(rateDate)) return null;
-      output[id] = { cfsRegularPriceRSD, eurRsdRate, rateDate, sellingMarkupPct, manualSellingPriceEUR };
+      if (![purchasePriceRSD, eurRsdRate, sellingMarkupPct].every(Number.isFinite) || purchasePriceRSD < 0 || purchasePriceRSD > 100000000 || eurRsdRate <= 0 || eurRsdRate > 100000 || sellingMarkupPct < 0 || sellingMarkupPct > 500 || (manualSellingPriceEUR !== null && (!Number.isFinite(manualSellingPriceEUR) || manualSellingPriceEUR < 0 || manualSellingPriceEUR > 100000000)) || !/^\d{4}-\d{2}-\d{2}$/.test(rateDate)) return null;
+      output[id] = { purchasePriceRSD, eurRsdRate, rateDate, sellingMarkupPct, manualSellingPriceEUR };
       continue;
     }
-    const cfsRegularPrice = Number(p.cfsRegularPrice);
+    const purchasePrice = Number(p.purchasePrice);
     const exchangeRate = Number(p.exchangeRate);
     const supplierDiscountPct = Number(p.supplierDiscountPct);
     const manualSellingPriceMKD = p.manualSellingPriceMKD === null || p.manualSellingPriceMKD === '' ? null : Number(p.manualSellingPriceMKD);
-    if (![cfsRegularPrice, exchangeRate, supplierDiscountPct, sellingMarkupPct].every(Number.isFinite) || cfsRegularPrice < 0 || cfsRegularPrice > 100000000 || exchangeRate <= 0 || exchangeRate > 100000 || supplierDiscountPct < 0 || supplierDiscountPct > 100 || sellingMarkupPct < 0 || sellingMarkupPct > 500 || (manualSellingPriceMKD !== null && (!Number.isFinite(manualSellingPriceMKD) || manualSellingPriceMKD < 0 || manualSellingPriceMKD > 100000000))) return null;
+    if (![purchasePrice, exchangeRate, supplierDiscountPct, sellingMarkupPct].every(Number.isFinite) || purchasePrice < 0 || purchasePrice > 100000000 || exchangeRate <= 0 || exchangeRate > 100000 || supplierDiscountPct < 0 || supplierDiscountPct > 100 || sellingMarkupPct < 0 || sellingMarkupPct > 500 || (manualSellingPriceMKD !== null && (!Number.isFinite(manualSellingPriceMKD) || manualSellingPriceMKD < 0 || manualSellingPriceMKD > 100000000))) return null;
     if (p.currency !== 'EUR' && p.currency !== 'MKD') return null;
-    output[id] = { cfsRegularPrice, currency: p.currency, exchangeRate, supplierDiscountPct, sellingMarkupPct, manualSellingPriceMKD };
+    output[id] = { purchasePrice, currency: p.currency, exchangeRate, supplierDiscountPct, sellingMarkupPct, manualSellingPriceMKD };
   }
   return output;
 }
 function publicCatalogPrices(raw: Record<string, any>) {
   const result: Record<string, number> = {};
   for (const [id, p] of Object.entries(raw || {})) {
-    if (!p || Number(p.cfsRegularPrice) <= 0) continue;
-    const baseMKD = Number(p.cfsRegularPrice) * (p.currency === 'EUR' ? Number(p.exchangeRate) : 1);
+    if (!p || Number(p.purchasePrice) <= 0) continue;
+    const baseMKD = Number(p.purchasePrice) * (p.currency === 'EUR' ? Number(p.exchangeRate) : 1);
     const suggested = baseMKD * (1 + Number(p.sellingMarkupPct ?? 10) / 100);
     const selling = p.manualSellingPriceMKD === null || p.manualSellingPriceMKD === undefined ? suggested : Number(p.manualSellingPriceMKD);
     if (Number.isFinite(selling) && selling > 0) result[id] = Math.round(selling);
@@ -128,8 +128,8 @@ function publicCatalogPrices(raw: Record<string, any>) {
 function publicWrapCatalogPrices(raw: Record<string, any>) {
   const result: Record<string, number> = {};
   for (const [id, p] of Object.entries(raw || {})) {
-    if (!p || Number(p.cfsRegularPriceRSD) <= 0 || Number(p.eurRsdRate) <= 0) continue;
-    const baseEUR = Number(p.cfsRegularPriceRSD) / Number(p.eurRsdRate);
+    if (!p || Number(p.purchasePriceRSD) <= 0 || Number(p.eurRsdRate) <= 0) continue;
+    const baseEUR = Number(p.purchasePriceRSD) / Number(p.eurRsdRate);
     const suggested = baseEUR * (1 + Number(p.sellingMarkupPct ?? 5) / 100);
     const selling = p.manualSellingPriceEUR === null || p.manualSellingPriceEUR === undefined ? suggested : Number(p.manualSellingPriceEUR);
     if (Number.isFinite(selling) && selling > 0) result[id] = Math.round((selling + Number.EPSILON) * 100) / 100;
