@@ -7,7 +7,7 @@ type ProductCategory = 'all' | 'automotive-tint' | 'ppf' | 'wrap' | 'architectur
 type Product = {
   id: string; name: string; brand: string; series: string; code?: string;
   category: Exclude<ProductCategory, 'all'>; description: string; specs: string[];
-  image?: string; color?: string; swatch?: string; finish?: string; techUrl?: string;
+  image?: string; additionalImages?: string[]; color?: string; swatch?: string; finish?: string; techUrl?: string;
 };
 
 const ALL_PRODUCTS: Product[] = [
@@ -85,7 +85,33 @@ export default function ProductCatalog() {
           const brandCount=filtered.filter(item=>item.brand===p.brand).length;
           return <React.Fragment key={p.id}>{showBrandHeading&&<div className="flex w-48 shrink-0 snap-start flex-col justify-end rounded-2xl border border-[#293448] bg-gradient-to-br from-[#14243a] to-[#0b1019] p-5"><p className="text-[10px] font-bold uppercase tracking-[.2em] text-blue-400">TINTOLOGY WRAP COLLECTION</p><h3 className="mt-2 text-xl font-extrabold text-white">{publicBrandLabel(p.brand)}</h3><span className="mt-2 text-xs font-semibold text-slate-400">{brandCount} варијанти</span><span className="mt-5 text-[11px] text-slate-500">Повлечи лево или десно</span></div>}<article className="w-[min(82vw,320px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#252b39] bg-[#11151e] hover:border-blue-500/50 transition-colors">
             <div className="relative h-44 flex items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,_rgba(37,99,235,.18),_rgba(10,14,22,.2)_65%)]">
-              {p.image?<img src={p.image} alt={`${publicBrandLabel(p.brand)} ${p.name}`} className="h-full w-full object-cover" loading="lazy"/>:p.swatch?<div className="h-full w-full" style={{background:p.swatch}}><div className="h-full w-full bg-gradient-to-br from-white/15 via-transparent to-black/30"/></div>:<Icon className="h-12 w-12 text-blue-300/80"/>}
+              {p.image?(
+                <a href={p.image} target="_blank" rel="noreferrer" className="block h-full w-full">
+                  <img
+                    src={p.image}
+                    alt={`${publicBrandLabel(p.brand)} ${p.name}`}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </a>
+              ):p.swatch?(
+                <div className="h-full w-full" style={{background:p.swatch}}><div className="h-full w-full bg-gradient-to-br from-white/15 via-transparent to-black/30"/></div>
+              ):(
+                <Icon className="h-12 w-12 text-blue-300/80"/>
+              )}
+              {p.additionalImages && p.additionalImages.length > 0 && (
+                <div className="absolute bottom-2 right-2 flex gap-2 text-xs">
+                  {p.additionalImages.map((img, i) => (
+                    <a key={i} href={img} target="_blank" rel="noreferrer" className="block" onClick={(e) => e.stopPropagation()}>
+                      <img
+                        src={img}
+                        alt={`${publicBrandLabel(p.brand)} ${p.name} dodatna ${i+1}`}
+                        className="h-10 w-14 rounded-md border border-white/20 bg-black/65 p-1 object-cover hover:opacity-90"
+                      />
+                    </a>
+                  ))}
+                </div>
+              )}
               {p.category==='wrap'&&p.image&&<span className="absolute top-3 left-3 rounded-full border border-white/20 bg-black/65 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-white backdrop-blur">Пример на автомобил</span>}
               {p.finish&&<span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-black/65 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur">{p.finish}</span>}
             </div>
