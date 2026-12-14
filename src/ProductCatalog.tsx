@@ -27,8 +27,8 @@ const ALL_PRODUCTS: Product[] = [
 
 export const PRODUCTS: Product[] = ALL_PRODUCTS.filter((product) => product.category === 'wrap');
 
-// Metamark is the most affordable wrap line, so it leads the catalogue.
-export const WRAP_BRAND_ORDER = ['Metamark', '3M', 'Avery Dennison', 'KPMF', 'ORAFOL', 'Arlon', 'Mactac'] as const;
+// Catalogue brand order (wrap catalogue display).
+export const WRAP_BRAND_ORDER = ['KPMF', 'Avery Dennison', 'ORAFOL', 'Metamark', '3M', 'Mactac', 'Arlon'] as const;
 export const WRAP_FINISH_ORDER = ['Gloss', 'High Gloss', 'Gloss Metallic', 'Gloss Pearl', 'Gloss Metallic Pearl', 'Gloss Chrome', 'ColorFlow Gloss', 'ColorFlow Matte', 'ColorFlow Satin', 'Satin', 'Satin Metallic', 'Satin Pearl', 'Matte', 'Matte Metallic', 'Matte Pearl', 'Matte Chrome', 'Glitter Gloss', 'Glitter Matte', 'Brushed Aluminium Gloss', 'Brushed Aluminium Matte', '3D Carbon'] as const;
 const wrapBrandRank = (brand: string) => { const index = WRAP_BRAND_ORDER.indexOf(brand as typeof WRAP_BRAND_ORDER[number]); return index < 0 ? 999 : index; };
 const wrapFinishRank = (finish?: string) => { const index = WRAP_FINISH_ORDER.indexOf((finish || '') as typeof WRAP_FINISH_ORDER[number]); return index < 0 ? 999 : index; };
