@@ -576,18 +576,50 @@ export default function CarStudio({ content, onBook }: Props) {
 // Only glass tint + body wrap remain.
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const studioLayoutRef = useRef<HTMLDivElement | null>(null);
-  const [isStudioFullscreen, setIsStudioFullscreen] = useState(false);
+  const [isNativeFullscreen, setIsNativeFullscreen] = useState(false);
+  const [isPseudoFullscreen, setIsPseudoFullscreen] = useState(false);
+  const isStudioFullscreen = isNativeFullscreen || isPseudoFullscreen;
   useEffect(() => {
-    const syncFullscreen = () => setIsStudioFullscreen(document.fullscreenElement === studioLayoutRef.current);
+    const el = () => studioLayoutRef.current as any;
+    const getFsEl = () => document.fullscreenElement || (document as any).webkitFullscreenElement || (document as any).msFullscreenElement || null;
+    const syncFullscreen = () => setIsNativeFullscreen(getFsEl() === el());
     document.addEventListener('fullscreenchange', syncFullscreen);
-    return () => document.removeEventListener('fullscreenchange', syncFullscreen);
+    document.addEventListener('webkitfullscreenchange', syncFullscreen as any);
+    return () => {
+      document.removeEventListener('fullscreenchange', syncFullscreen);
+      document.removeEventListener('webkitfullscreenchange', syncFullscreen as any);
+    };
   }, []);
   const toggleStudioFullscreen = async () => {
+    const el = studioLayoutRef.current as any;
+    if (!el) return;
+    if (isPseudoFullscreen) { setIsPseudoFullscreen(false); return; }
+    const getFsEl = () => document.fullscreenElement || (document as any).webkitFullscreenElement || (document as any).msFullscreenElement || null;
+    const exit = (document as any).exitFullscreen || (document as any).webkitExitFullscreen || (document as any).msExitFullscreen;
+    const request = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitEnterFullscreen || el.msRequestFullscreen;
     try {
-      if (document.fullscreenElement === studioLayoutRef.current) await document.exitFullscreen();
-      else await studioLayoutRef.current?.requestFullscreen();
-    } catch (error) { console.error('Tintology simulator fullscreen failed', error); }
+      if (getFsEl() === el) {
+        if (exit) await exit.call(document);
+        else setIsNativeFullscreen(false);
+        return;
+      }
+      if (request) {
+        await request.call(el);
+        return;
+      }
+    } catch (error) {
+      console.error('Tintology simulator fullscreen failed', error);
+    }
+    setIsPseudoFullscreen((v) => !v);
   };
+  useEffect(() => {
+    if (!isPseudoFullscreen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsPseudoFullscreen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+  }, [isPseudoFullscreen]);
   const apiRef = useRef<SketchfabApi | null>(null);
   const originalMaterialsRef = useRef<SketchfabMaterial[]>([]);
   const materialUpdateRunRef = useRef(0);
@@ -874,7 +906,7 @@ export default function CarStudio({ content, onBook }: Props) {
         <p className="mt-4 text-[15px] leading-relaxed text-fg-2">Избери автомобил, ротирај го во 3D и спореди нијанси и бои пред да закажеш. Стаклото без фолија е 18%, а избраниот процент е вкупното затемнување.</p>
       </div>
 
-      <div ref={studioLayoutRef} className={`grid grid-cols-1 items-start gap-4 lg:grid-cols-12 ${isStudioFullscreen ? 'overflow-y-auto bg-ink-900 p-4 sm:p-6' : ''}`} style={isStudioFullscreen ? { width: '100vw', height: '100vh', gridTemplateColumns: 'minmax(0, 1.45fr) minmax(340px, .85fr)', alignItems: 'stretch' } : undefined}>
+      <div ref={studioLayoutRef} className={`grid grid-cols-1 items-start gap-4 ${isStudioFullscreen ? 'overflow-y-auto bg-ink-900 p-4 sm:p-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(340px,.85fr)] lg:items-stretch' : 'lg:grid-cols-12'} ${isPseudoFullscreen ? 'fixed inset-0 z-[200]' : ''}`} style={isStudioFullscreen ? { width: '100vw', height: '100dvh' } : undefined}>
         <div className={`${isStudioFullscreen ? 'min-h-0 min-w-0 lg:col-span-1' : 'lg:col-span-7'} rounded-2xl border border-line bg-ink-850 p-4 sm:p-6`}>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
